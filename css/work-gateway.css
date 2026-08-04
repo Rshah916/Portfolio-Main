@@ -73,7 +73,7 @@
   left: 0; right: 0;
   top: 26px;   /* gap for tab */
   bottom: 0;
-  background: #1d35bd;
+  background: #15803d;
   border-radius: 3px 20px 20px 20px;
   z-index: 1;
 }
@@ -86,7 +86,7 @@
   left: 0;
   width: 38%;
   height: 24px;
-  background: #1d35bd;
+  background: #15803d;
   border-radius: 8px 8px 0 0;
 }
 
@@ -128,7 +128,7 @@
   left: 0; right: 0;
   top: 35%;              /* papers visible in the top 35% zone */
   bottom: 0;
-  background: #3d5af1;
+  background: #2d6a4f;
   border-radius: 4px 18px 18px 18px;
   z-index: 3;
   display: flex;
@@ -136,7 +136,7 @@
   justify-content: space-between;
   padding: 20px 24px;
   box-shadow:
-    0 32px 64px rgba(61, 90, 241, .32),
+    0 32px 64px rgba(45, 106, 79, .32),
     0 10px 24px rgba(0, 0, 0, .12);
   transition: transform .55s cubic-bezier(.2, .75, .25, 1),
               box-shadow .55s;
@@ -194,18 +194,18 @@
 }
 
 /* Curiosity-led gateway */
-.work-gateway{min-height:100svh;padding:8vw 5vw;background:#f2efe7}
+.work-gateway{min-height:100svh;padding:8vw 5vw;background:#f2efe7;margin-left:-3.5vw;margin-right:-3.5vw;width:calc(100% + 7vw)}
 .work-gateway .work-bg{font-size:34vw;color:rgba(195,179,159,.16)}
 .work-gateway__inner{width:min(1500px,100%);display:grid;grid-template-columns:.78fr 1.22fr;gap:7vw;align-items:center;text-align:left}
 .work-gateway__copy{position:relative;z-index:5;max-width:520px}
 .work-gateway .work-gateway__copy .eyebrow{margin:0 0 24px;color:#66615b}
 .work-gateway__copy h2{margin:0;font:700 clamp(60px,7vw,118px)/.84 Manrope,sans-serif;letter-spacing:-.075em;color:#18181a}
-.work-gateway__copy h2 em{font-family:"Playfair Display",serif;font-weight:600;color:#3d5af1}
+.work-gateway__copy h2 em{font-family:"Playfair Display",serif;font-weight:600;color:#15803d}
 .work-gateway__copy>p:not(.eyebrow){max-width:430px;margin:34px 0 28px;color:#67625d;font-size:15px;line-height:1.55}
 .work-gateway__copy>span{display:inline-flex;align-items:center;gap:36px;padding:12px 16px;border:1px solid rgba(24,24,26,.35);border-radius:999px;font:600 11px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:#18181a;transition:all .35s cubic-bezier(.25,.8,.25,1);animation:box-breath 4s ease-in-out infinite;cursor:pointer}
 .work-gateway__copy>span:hover{transform:translateY(-5px) scale(1.04);border-color:#18181a;background:#18181a;color:#fff;box-shadow:0 12px 24px rgba(24,24,26,.15);animation-play-state:paused}
 .work-gateway__copy>span:hover i{color:#c8ff64}
-.work-gateway__copy>span i{font-style:normal;font-size:18px;color:#3d5af1;animation:gateway-point 1.5s ease-in-out infinite}
+.work-gateway__copy>span i{font-style:normal;font-size:18px;color:#15803d;animation:gateway-point 1.5s ease-in-out infinite}
 @keyframes box-breath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.01);box-shadow:0 6px 15px rgba(24,24,26,.05)}}
 .work-folder{justify-self:center;width:clamp(340px,38vw,570px);filter:drop-shadow(0 35px 45px rgba(49,64,155,.12));transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s}
 .work-folder:hover{transform:translateY(-14px) rotate(-1deg);filter:drop-shadow(0 55px 55px rgba(49,64,155,.22))}
@@ -215,9 +215,9 @@
 .work-folder:hover .paper-one{transform:rotate(-13deg) translate(-10px,-42px)}
 .work-folder:hover .paper-two{transform:rotate(12deg) translate(12px,-34px)}
 .work-folder:hover .paper-three{transform:rotate(-1deg) translateY(-48px)}
-.folder-front{overflow:visible;background:linear-gradient(145deg,#4866ff,#2946dc);padding:25px 28px}
+.folder-front{overflow:visible;background:linear-gradient(145deg,#2d6a4f,#1b4332);padding:25px 28px}
 .folder-front:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,rgba(255,255,255,.16),transparent 45%);pointer-events:none}
-.folder-front small{align-self:flex-end;background:#fff;color:#2946dc;padding:9px 15px}
+.folder-front small{align-self:flex-end;background:#fff;color:#1b4332;padding:9px 15px}
 .folder-front>b{position:absolute;left:28px;top:34px;color:rgba(255,255,255,.56);font:500 clamp(18px,1.7vw,27px)/1.12 Manrope,sans-serif;letter-spacing:-.04em}
 .folder-front i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#c8ff64;color:#161719;font-size:24px;transform:rotate(0);box-shadow:0 12px 28px rgba(15,18,35,.2)}
 .work-folder:hover .folder-front i{color:#161719;transform:translate(4px,-4px) rotate(8deg)}

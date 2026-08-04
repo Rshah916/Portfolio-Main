@@ -357,6 +357,8 @@
 
 .case-study-intro h2 .split-word{
   display:inline-block;
+  color: var(--rose);
+  transition: color .3s;
 }
 
 .case-study-intro p{

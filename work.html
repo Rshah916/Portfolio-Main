@@ -14,14 +14,26 @@
   <link rel="stylesheet" href="css/footer-connect.css">
   <link rel="stylesheet" href="css/juan-nav.css">
   <link rel="stylesheet" href="css/work-archive.css">
+  <link rel="stylesheet" href="css/cta-banner.css">
 </head>
 
 <body class="archive-body work-launch-body">
   <div class="grain"></div>
 
   <header class="nav">
-    <a class="wordmark magnetic" href="index.html#top"><img src="assets/rs-logo.svg" alt="Rishi Shah logo"><span class="wm-text">Rishi</span><span class="wm-dot">·</span><span class="wm-text">Shah</span></a>
-    <nav><a href="about.html">About</a><a href="index.html#work">Home</a><a href="index.html#contact">Connect</a></nav>
+    <a class="wordmark magnetic" href="index.html"><span class="wm-text">Rishi</span><span class="wm-dot">·</span><span class="wm-text">Shah</span></a>
+    <nav class="jm-pill" aria-label="Main navigation">
+      <span class="jm-indicator" aria-hidden="true"></span>
+      <a href="about.html">About</a>
+      <a class="jm-home" href="index.html" aria-label="Home"><img src="assets/rs-logo.svg" alt=""></a>
+      <a href="work.html" class="is-current" aria-current="page">Work</a>
+    </nav>
+    <div class="jm-social">
+      <a href="assets/Rishi-Shah-CV.pdf" target="_blank" rel="noreferrer">Resume</a>
+      <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer">in</a>
+      <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">Gh</a>
+      <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">Be</a>
+    </div>
   </header>
 
   <main class="launch-main">
@@ -81,30 +93,70 @@
         <b>Open Figma ↗</b>
       </a>
     </section>
+
+    <!-- Pre-Footer CTA Banner -->
+    <section class="cta-banner-wrapper" data-reveal>
+      <div class="cta-banner">
+        <div class="cta-banner__content">
+          <h2 class="cta-banner__heading">
+            Let’s build<br>something people<br>remember
+          </h2>
+          <div class="cta-banner__email-giant">
+            shahrishi2020<span class="at-symbol">@</span>gmail.com
+          </div>
+          <p class="cta-banner__sub">from early ideas to living interfaces.</p>
+        </div>
+        <div class="cta-banner__bottom">
+          <a href="mailto:shahrishi2020@gmail.com" class="cta-banner__arrow-btn" aria-label="Contact Rishi">
+            <span>&rarr;</span>
+          </a>
+          <a href="mailto:shahrishi2020@gmail.com" class="cta-banner__talk-link">
+            Let’s <u>talk</u>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer id="contact" class="archive-footer student-footer">
-    <p class="eyebrow">Student designer / open to internships</p>
-    <h2 class="student-footer-title">If you're still here is<br>for a good reason</h2>
-    <p class="student-footer-sub">I help make your projects clear and hard to forget.</p>
-    <form class="connect-form" data-contact-form novalidate>
-      <label><span>Full name</span><input type="text" name="from_name" placeholder="Your full name" autocomplete="name" required></label>
-      <label><span>Email address</span><input type="email" name="from_email" placeholder="your@email.com" autocomplete="email" required></label>
-      <label><span>Subject</span><input type="text" name="subject" placeholder="Internship, project, collaboration..." required></label>
-      <label><span>Message</span><textarea name="message" rows="4" placeholder="Tell me about the opportunity..." required></textarea></label>
-      <button type="submit" data-contact-submit>Send message ↗</button>
-      <p class="contact-status" data-contact-status aria-live="polite" hidden></p>
-    </form>
-    <div class="connect-links">
-      <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
-      <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">Behance <span>↗</span></a>
-      <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
-    </div>
-    <div class="footer-bottom"><span>Based in Pune, studying UX/UI design at MIT-WPU.</span><span>© <span id="year"></span> Rishi Shah</span></div>
-  </footer>
+    <!-- Juan Mora Inspired Cinematic Footer (Acid Green Theme) -->
+    <footer id="contact" class="jm-site-footer">
+      <!-- Cinematic Background Layers -->
+      <div class="jm-footer-bg" aria-hidden="true">
+        <img class="jm-footer-bg-img" src="assets/rishi-portrait.jpg" alt="">
+      </div>
+      <div class="jm-footer-vignette" aria-hidden="true"></div>
+      <div class="jm-footer-screen-glow" aria-hidden="true"></div>
+      <div class="jm-footer-lamp" aria-hidden="true"></div>
+      <div class="jm-footer-grain" aria-hidden="true"></div>
+
+      <!-- Content -->
+      <div class="jm-footer-container">
+        <div class="jm-footer-top">
+          <div class="jm-footer-brand">
+            <span class="jm-fb-name">Rishi</span><span class="jm-fb-dot">&middot;</span><span class="jm-fb-name">Shah</span>
+          </div>
+          <div class="jm-footer-socials">
+            <a href="mailto:shahrishi2020@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">Behance</a>
+          </div>
+        </div>
+
+        <div class="jm-footer-giant-name">
+          <span>Rishi</span>
+          <span>Shah</span>
+        </div>
+
+        <div class="jm-footer-bottom-bar">
+          <span>Student &amp; UI/UX Designer 2026</span>
+          <span>Based in Pune &middot; Open to Internships</span>
+        </div>
+      </div>
+    </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="js/script.js"></script>
+  <script src="js/about-page.js"></script>
   <script src="js/emailjs-config.js"></script>
   <script src="js/emailjs-contact.js"></script>
 </body>

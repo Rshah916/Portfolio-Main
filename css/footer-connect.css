@@ -1,244 +1,224 @@
-/* Logo */
-.wordmark{
-  display:inline-flex!important;
-  align-items:center;
-  gap:8px;
+/* ─────────────────────────────────────────────
+   Juan Mora Inspired Dark Grand Finale Footer
+   Customized for Rishi Shah (Acid Green Theme)
+───────────────────────────────────────────── */
+
+/* Logo / Wordmark — needed by about.html nav */
+.wordmark {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
 }
 
-.wordmark img{
-  width:28px;
-  height:28px;
-  border-radius:9px;
-  display:block;
+.wordmark img {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: block;
 }
 
-/* Clean connect footer */
-.connect-footer{
-  background:var(--acid);
-  color:var(--ink);
-  padding:110px 3.5vw 28px;
+.jm-site-footer {
+  background: #070709;
+  color: #f4f1ea;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  min-height: 100svh;
 }
 
-.footer-top{
-  border:0;
-  padding:0;
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
+/* ── Full-Bleed Portrait as Cinematic Background ── */
+.jm-footer-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 }
 
-.footer-top img{
-  width:58px;
-  height:58px;
-  border-radius:16px;
-  box-shadow:0 0 0 1px rgba(25,25,25,.16);
+.jm-footer-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  filter: saturate(0.3) brightness(0.4) contrast(1.1);
+  transform: scale(1.08);
+  animation: jm-bg-drift 14s ease-in-out infinite alternate;
 }
 
-.connect-copy{
-  max-width:980px;
-  margin:48px 0 86px;
-  font-size:0;
-  line-height:0;
+@keyframes jm-bg-drift {
+  0%   { transform: scale(1.08) translateY(0px);   object-position: 50% 20%; }
+  50%  { transform: scale(1.11) translateY(-6px);  object-position: 52% 22%; }
+  100% { transform: scale(1.08) translateY(-2px);  object-position: 50% 18%; }
 }
 
-.connect-copy::before{
-  content:"Let’s stay\A connected";
-  white-space:pre-line;
-  display:block;
-  font:italic 600 clamp(56px,11vw,168px)/.86 'Playfair Display',serif;
-  letter-spacing:-.08em;
+/* Vignette overlay - heavy dark edges like a cinema frame */
+.jm-footer-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 80% 80% at 50% 50%, transparent 30%, rgba(8, 7, 11, 0.85) 100%),
+    linear-gradient(180deg, rgba(8, 7, 11, 0.5) 0%, transparent 20%, transparent 65%, rgba(8, 7, 11, 0.9) 100%);
+  pointer-events: none;
 }
 
-.connect-form{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
-  align-items:end;
-  margin:-44px 0 58px;
-  max-width:1040px;
+/* Glowing "screen light" from below — simulates monitor glow */
+.jm-footer-screen-glow {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  width: 55%;
+  height: 35%;
+  background: radial-gradient(ellipse at 50% 100%,
+    rgba(199, 243, 128, 0.22) 0%,
+    rgba(199, 243, 128, 0.08) 45%,
+    transparent 75%
+  );
+  animation: jm-screen-pulse 4s ease-in-out infinite;
+  pointer-events: none;
 }
 
-.connect-form label{
-  display:block;
+@keyframes jm-screen-pulse {
+  0%, 100% { opacity: 0.9; transform: translateX(-50%) scaleX(1); }
+  50%       { opacity: 0.55; transform: translateX(-50%) scaleX(0.92); }
 }
 
-.connect-form label:nth-child(3),
-.connect-form label:nth-child(4),
-.connect-form button,
-.connect-form .contact-status{
-  grid-column:1/-1;
+/* Ambient warm side light — like a desk lamp */
+.jm-footer-lamp {
+  position: absolute;
+  top: 20%;
+  right: 8%;
+  z-index: 1;
+  width: 28%;
+  height: 50%;
+  background: radial-gradient(ellipse at 80% 20%,
+    rgba(255, 200, 120, 0.12) 0%,
+    rgba(255, 200, 120, 0.04) 50%,
+    transparent 75%
+  );
+  animation: jm-lamp-flicker 7s ease-in-out infinite;
+  pointer-events: none;
 }
 
-.connect-form label span{
-  display:block;
-  margin-bottom:8px;
-  font:10px 'DM Mono',monospace;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:rgba(25,25,25,.66);
+@keyframes jm-lamp-flicker {
+  0%, 100% { opacity: 1; }
+  35%       { opacity: 0.72; }
+  65%       { opacity: 0.88; }
 }
 
-.connect-form input,
-.connect-form textarea{
-  width:100%;
-  border:1px solid rgba(25,25,25,.24);
-  border-radius:18px;
-  background:rgba(244,241,234,.48);
-  color:var(--ink);
-  padding:16px 17px;
-  font:14px Manrope,Arial,sans-serif;
-  outline:none;
-  resize:none;
-  transform:translateY(0);
-  transition:border-color .25s,background .25s,box-shadow .25s,transform .25s;
+/* Film grain overlay */
+.jm-footer-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  animation: jm-grain-shift 0.4s steps(3) infinite;
 }
 
-.connect-form textarea{
-  min-height:138px;
+@keyframes jm-grain-shift {
+  0%   { background-position: 0 0; }
+  33%  { background-position: 40px -20px; }
+  66%  { background-position: -30px 10px; }
+  100% { background-position: 0 0; }
 }
 
-.connect-form input:focus,
-.connect-form textarea:focus{
-  border-color:rgba(25,25,25,.72);
-  background:rgba(244,241,234,.75);
-  box-shadow:0 0 0 3px rgba(25,25,25,.08);
-  transform:translateY(-2px);
+.jm-footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 90px 3.5vw 40px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  justify-content: space-between;
+  position: relative;
+  z-index: 3;
 }
 
-.connect-form input.is-invalid,
-.connect-form textarea.is-invalid{
-  border-color:#d8334a;
-  background:rgba(255,255,255,.62);
-  box-shadow:0 0 0 3px rgba(216,51,74,.12);
+.jm-footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 60px;
 }
 
-.connect-form button{
-  border:0;
-  border-radius:999px;
-  background:var(--ink);
-  color:var(--paper);
-  justify-self:start;
-  padding:18px 26px;
-  font:10px 'DM Mono',monospace;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  cursor:pointer;
-  white-space:nowrap;
-  transition:transform .25s,background .25s,opacity .25s,box-shadow .25s;
+.jm-footer-brand {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  color: #f4f1ea;
 }
 
-.connect-form button:hover:not(:disabled){
-  transform:translateY(-3px);
-  background:#000;
-  box-shadow:0 16px 28px rgba(25,25,25,.18);
+.jm-footer-brand .jm-fb-dot {
+  color: var(--acid, #c7f380);
+  margin: 0 4px;
 }
 
-.connect-form button:disabled{
-  cursor:not-allowed;
-  opacity:.62;
+.jm-footer-socials {
+  display: flex;
+  gap: 24px;
 }
 
-.connect-form button.is-sending{
-  animation:send-pulse 1s ease-in-out infinite;
+.jm-footer-socials a {
+  color: #f4f1ea !important;
+  text-decoration: none !important;
+  font-size: 13px;
+  font-weight: 700;
+  transition: color 0.3s ease, opacity 0.3s ease;
 }
 
-.contact-status{
-  margin:0;
-  border-radius:18px;
-  padding:15px 17px;
-  font:700 13px/1.4 Manrope,Arial,sans-serif;
-  animation:status-pop .35s cubic-bezier(.2,.75,.25,1);
+.jm-footer-socials a:hover {
+  color: var(--acid, #c7f380) !important;
 }
 
-.contact-status--success{
-  background:#191919;
-  color:var(--acid);
-  box-shadow:0 20px 40px rgba(25,25,25,.16);
+/* Giant Name Spanning Bottom */
+.jm-footer-giant-name {
+  display: flex;
+  justify-content: space-between;
+  font-family: Manrope, Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(80px, 17.5vw, 290px);
+  line-height: 0.82;
+  letter-spacing: -0.075em;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--acid, #c7f380);
+  text-stroke: 2px var(--acid, #c7f380);
+  mix-blend-mode: screen;
+  margin: 20px 0 30px;
+  user-select: none;
+  text-shadow: 0 0 80px rgba(199, 243, 128, 0.25);
 }
 
-.contact-status--error{
-  background:#fff2f3;
-  color:#9e1f34;
-  border:1px solid rgba(158,31,52,.2);
+.jm-footer-bottom-bar {
+  border-top: 1px solid rgba(199, 243, 128, 0.2);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 11px 'DM Mono', monospace;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.65);
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.8);
 }
 
-@keyframes send-pulse{
-  50%{transform:translateY(-2px) scale(.985)}
-}
-
-@keyframes status-pop{
-  from{opacity:0;transform:translateY(8px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-.connect-links{
-  border-top:1px solid rgba(25,25,25,.24);
-  display:flex;
-  gap:22px;
-  padding-top:16px;
-  margin:0;
-  font:10px 'DM Mono',monospace;
-  text-transform:uppercase;
-}
-
-.connect-links a{
-  min-height:0;
-  border:0;
-  border-radius:0;
-  background:transparent;
-  padding:0;
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  color:inherit;
-  text-decoration:none;
-}
-
-.connect-links a:hover{
-  transform:none;
-  background:transparent;
-  color:inherit;
-  opacity:.58;
-}
-
-.connect-links small,
-.connect-links b{
-  display:none;
-}
-
-.connect-links span{
-  margin:0;
-  font:inherit;
-  letter-spacing:inherit;
-}
-
-.footer-bottom{
-  border:0;
-  padding:18px 0 0;
-  display:flex;
-  justify-content:space-between;
-  gap:22px;
-  font:10px 'DM Mono',monospace;
-  text-transform:uppercase;
-  color:rgba(25,25,25,.64);
-}
-
-.footer-bottom span{margin:0}
-
-@media(max-width:700px){
-  .wordmark img{width:25px;height:25px}
-  .connect-footer{padding:82px 5vw 28px}
-  .footer-top img{width:46px;height:46px}
-  .connect-copy{font-size:0;margin:38px 0 66px}
-  .connect-copy::before{font-size:16vw}
-  .connect-form{grid-template-columns:1fr;margin:-35px 0 44px}
-  .connect-form label,
-  .connect-form label:nth-child(3),
-  .connect-form label:nth-child(4),
-  .connect-form button,
-  .connect-form .contact-status{grid-column:1}
-  .connect-form button{width:100%;justify-self:stretch}
-  .connect-links{flex-wrap:wrap}
-  .footer-bottom{display:block}
-  .footer-bottom span{display:block;margin-top:10px}
+@media(max-width: 850px) {
+  .jm-site-footer {
+    padding: 0;
+  }
+  .jm-footer-container {
+    padding: 60px 5vw 28px;
+  }
+  .jm-footer-giant-name {
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 0.88;
+  }
+  .jm-footer-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
 }

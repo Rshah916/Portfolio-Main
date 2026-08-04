@@ -9,67 +9,59 @@ const loader = document.querySelector('.loader');
 window.addEventListener('load', () => setTimeout(() => loader.classList.add('done'), 1150));
 
 /* ── Year ── */
-document.querySelector('#year').textContent = new Date().getFullYear();
+const yearEl2 = document.querySelector('#year'); if (yearEl2) yearEl2.textContent = new Date().getFullYear();
 
-/* ── Juan Mora style nav pill + hover indicator ── */
-const siteHeader = document.querySelector('.nav');
-const originalNav = siteHeader ? siteHeader.querySelector('nav') : null;
+/* ── Juan Mora style nav pill — indicator animation ── */
+const pill = document.querySelector('.jm-pill');
+const indicator = pill ? pill.querySelector('.jm-indicator') : null;
+const pillLinks = pill ? Array.from(pill.querySelectorAll('a')) : [];
+const homeLink = pill ? pill.querySelector('.jm-home') : null;
 
-if (siteHeader && originalNav) {
-  originalNav.classList.add('jm-pill');
-  originalNav.setAttribute('data-nav-pill', '');
-  originalNav.innerHTML = `
-    <span class="jm-indicator" aria-hidden="true"></span>
-    <a href="about.html" data-section-link="about">About</a>
-    <a class="jm-home" href="#top" aria-label="Back to top"><img src="assets/rs-logo.svg" alt=""></a>
-    <a href="work.html" data-section-link="work">Work</a>
-  `;
+const moveIndicator = (target) => {
+  if (!target || !indicator || !pill) return;
+  const pillRect = pill.getBoundingClientRect();
+  const targetRect = target.getBoundingClientRect();
+  indicator.style.width = `${targetRect.width}px`;
+  indicator.style.transform = `translateX(${targetRect.left - pillRect.left}px)`;
+  indicator.style.opacity = '1';
+};
 
-  if (!siteHeader.querySelector('.jm-social')) {
-    siteHeader.insertAdjacentHTML('beforeend', `
-      <div class="jm-social">
-        <a href="#contact">Connect</a>
-        <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer">in</a>
-        <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">Gh</a>
-        <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">Be</a>
-      </div>
-    `);
+const defaultPillTarget = () => {
+  /* On scroll: highlight About or Work if their section is in view, else highlight home RS logo */
+  const aboutSec = document.querySelector('#about');
+  const workSec = document.querySelector('#work');
+  const threshold = window.innerHeight * 0.5;
+
+  if (aboutSec) {
+    const rect = aboutSec.getBoundingClientRect();
+    if (rect.top < threshold && rect.bottom > 100) {
+      return pill.querySelector('a[href="about.html"]') || pill.querySelector('a[href*="about"]');
+    }
   }
 
-  const pill = originalNav;
-  const indicator = pill.querySelector('.jm-indicator');
-  const pillLinks = Array.from(pill.querySelectorAll('a'));
+  if (workSec) {
+    const rect = workSec.getBoundingClientRect();
+    if (rect.top < threshold && rect.bottom > 100) {
+      return pill.querySelector('a[href="work.html"]') || pill.querySelector('a[href*="work"]');
+    }
+  }
 
-  const moveIndicator = (target) => {
-    if (!target || !indicator) return;
-    const pillRect = pill.getBoundingClientRect();
-    const targetRect = target.getBoundingClientRect();
-    indicator.style.width = `${targetRect.width}px`;
-    indicator.style.transform = `translateX(${targetRect.left - pillRect.left}px)`;
-    indicator.style.opacity = '1';
-  };
+  const current = pill.querySelector('.is-current');
+  if (current && current.offsetParent !== null) return current;
+  return homeLink && homeLink.offsetParent !== null ? homeLink : pill.querySelector('a:not(.jm-home)');
+};
 
-  const sectionForScroll = () => {
-    const aboutTop = document.querySelector('#about')?.getBoundingClientRect().top ?? Infinity;
-    const workTop = document.querySelector('#work')?.getBoundingClientRect().top ?? Infinity;
-    if (aboutTop < window.innerHeight * 0.45) return pill.querySelector('[data-section-link="about"]');
-    if (workTop < window.innerHeight * 0.55) return pill.querySelector('[data-section-link="work"]');
-    const homeLink = pill.querySelector('.jm-home');
-    return homeLink && homeLink.offsetParent !== null ? homeLink : pill.querySelector('[data-section-link="about"]');
-  };
+const settleIndicator = () => moveIndicator(defaultPillTarget());
 
-  const settleIndicator = () => moveIndicator(sectionForScroll());
-
-  pillLinks.forEach(link => {
-    link.addEventListener('mouseenter', () => moveIndicator(link));
-    link.addEventListener('focus', () => moveIndicator(link));
-  });
-  pill.addEventListener('mouseleave', settleIndicator);
-  window.addEventListener('scroll', settleIndicator, { passive: true });
-  window.addEventListener('resize', settleIndicator);
-  window.addEventListener('load', settleIndicator);
-  requestAnimationFrame(settleIndicator);
-}
+pillLinks.forEach(link => {
+  link.addEventListener('mouseenter', () => moveIndicator(link));
+  link.addEventListener('focus',      () => moveIndicator(link));
+});
+if (pill) pill.addEventListener('mouseleave', settleIndicator);
+window.addEventListener('scroll', settleIndicator, { passive: true });
+window.addEventListener('resize', settleIndicator);
+window.addEventListener('load',   settleIndicator);
+requestAnimationFrame(settleIndicator);
 
 /* Contact form handling lives in js/emailjs-contact.js */
 
@@ -264,7 +256,7 @@ if (!matchMedia('(max-width: 700px)').matches && !matchMedia('(prefers-reduced-m
       transformPerspective: 1400,
     });
 
-    gsap.set(studyWords, { color: 'var(--muted)' });
+    gsap.set(studyWords, { color: 'var(--rose)' });
 
     // Scrub the animation as the card rail scrolls from the viewport bottom to 30% from top.
     // This means the full animation plays while the cards are actually on screen.
@@ -297,4 +289,128 @@ if (!matchMedia('(max-width: 700px)').matches && !matchMedia('(prefers-reduced-m
       }, 0.05);
     }
   }
+
+  /* ── 7. Pre-footer CTA Banner 3D Scroll Stand Animation ── */
+  const ctaBanner = document.querySelector('.cta-banner');
+  if (ctaBanner) {
+    gsap.set(ctaBanner, {
+      rotateX: 18,
+      y: 70,
+      scale: 0.94,
+      transformOrigin: '50% 100%',
+      transformPerspective: 1400,
+    });
+
+    gsap.to(ctaBanner, {
+      rotateX: 0,
+      y: 0,
+      scale: 1,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '.cta-banner-wrapper',
+        start: 'top 85%',
+        end: 'top 30%',
+        scrub: 1.2,
+      }
+    });
+  }
 }
+
+/* ── 8. Pre-footer CTA Banner Hover & Custom Cursor Dialog (Juan Mora Style) ── */
+(function initCtaBannerCursor() {
+  const ctaBanners = document.querySelectorAll('.cta-banner');
+  if (!ctaBanners.length) return;
+
+  // Create floating cursor dialog pill badge if not already in DOM
+  let dialog = document.querySelector('.cta-cursor-dialog');
+  if (!dialog) {
+    dialog = document.createElement('div');
+    dialog.className = 'cta-cursor-dialog';
+    dialog.setAttribute('aria-hidden', 'true');
+    dialog.innerHTML = `
+      <div class="cta-cursor-dialog__box">
+        <span class="cta-cursor-dialog__text">Copy my Email</span>
+      </div>
+    `;
+    document.body.appendChild(dialog);
+  } else {
+    dialog.innerHTML = `
+      <div class="cta-cursor-dialog__box">
+        <span class="cta-cursor-dialog__text">Copy my Email</span>
+      </div>
+    `;
+  }
+
+  const dialogText = dialog.querySelector('.cta-cursor-dialog__text');
+  let copyTimeout = null;
+
+  let targetX = 0, targetY = 0;
+  let currentX = 0, currentY = 0;
+  let isTracking = false;
+
+  const updateCursorPos = () => {
+    if (!isTracking) return;
+    currentX += (targetX - currentX) * 0.25;
+    currentY += (targetY - currentY) * 0.25;
+    dialog.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+    requestAnimationFrame(updateCursorPos);
+  };
+
+  ctaBanners.forEach(banner => {
+    banner.addEventListener('mouseenter', (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      currentX = targetX;
+      currentY = targetY;
+      dialog.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+      dialog.classList.add('is-visible');
+      if (!isTracking) {
+        isTracking = true;
+        requestAnimationFrame(updateCursorPos);
+      }
+    });
+
+    banner.addEventListener('mousemove', (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+    });
+
+    banner.addEventListener('mouseleave', () => {
+      dialog.classList.remove('is-visible');
+      isTracking = false;
+    });
+
+    banner.addEventListener('click', (e) => {
+      const email = 'shahrishi2020@gmail.com';
+      
+      // Copy email to clipboard
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(() => {});
+      } else {
+        const textArea = document.createElement('textarea');
+        textArea.value = email;
+        document.body.appendChild(textArea);
+        textArea.select();
+        try { document.execCommand('copy'); } catch(err) {}
+        document.body.removeChild(textArea);
+      }
+
+      // Visual feedback on the blue pill badge
+      dialog.classList.add('is-copied');
+      if (dialogText) dialogText.textContent = 'Email Copied! ✉️';
+
+      if (copyTimeout) clearTimeout(copyTimeout);
+      copyTimeout = setTimeout(() => {
+        dialog.classList.remove('is-copied');
+        if (dialogText) dialogText.textContent = 'Copy my Email';
+      }, 2400);
+
+      // Open mail client
+      setTimeout(() => {
+        window.location.href = `mailto:${email}`;
+      }, 150);
+    });
+  });
+})();
+
+

@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/footer-connect.css">
   <link rel="stylesheet" href="css/juan-nav.css">
   <link rel="stylesheet" href="css/about-page.css">
+  <link rel="stylesheet" href="css/cta-banner.css">
 </head>
 <body class="about-page">
   <div class="grain"></div>
@@ -20,12 +21,12 @@
     <a class="wordmark magnetic" href="index.html"><span class="wm-text">Rishi</span><span class="wm-dot">·</span><span class="wm-text">Shah</span></a>
     <nav class="jm-pill" aria-label="Main navigation">
       <span class="jm-indicator" aria-hidden="true"></span>
-      <a class="is-current" href="about.html">About</a>
+      <a href="about.html" class="is-current" aria-current="page">About</a>
       <a class="jm-home" href="index.html" aria-label="Home"><img src="assets/rs-logo.svg" alt=""></a>
       <a href="work.html">Work</a>
     </nav>
     <div class="jm-social">
-      <a href="#contact">Connect</a>
+      <a href="assets/Rishi-Shah-CV.pdf" target="_blank" rel="noreferrer">Resume</a>
       <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer">in</a>
       <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">Gh</a>
       <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">Be</a>
@@ -40,14 +41,13 @@
         <p class="about-deck">I’m a second-year UI/UX design student at MIT World Peace University, turning research, interaction and visual systems into experiences that feel clear, useful and alive.</p>
         <div class="about-actions">
           <a href="work.html">Explore my work <span>↗</span></a>
-          <a href="#story">Read my story <span>↓</span></a>
+          <a href="assets/Rishi-Shah-CV.pdf" download="Rishi-Shah-CV.pdf" target="_blank" rel="noreferrer">Download CV <span>↓</span></a>
         </div>
       </div>
       <div class="identity-stage" aria-label="Rishi Shah, designer and student" data-reveal>
         <span class="identity-note identity-note--one">UI / UX</span>
         <span class="identity-note identity-note--two">Student</span>
         <span class="identity-note identity-note--three">Curious maker</span>
-        <div class="identity-orbit"><span>research · prototype · test · learn · </span></div>
         <figure class="identity-disc identity-portrait">
           <img src="assets/rishi-profile.jpg" alt="Portrait of Rishi Shah">
           <figcaption><b>Rishi Shah</b><small>Designer / student<br>Pune, India</small></figcaption>
@@ -114,42 +114,77 @@
       </div>
     </section>
 
-    <section class="award-feature" data-reveal>
-      <div class="award-rank">3<sup>rd</sup></div>
-      <div class="award-text">
-        <p class="eyebrow">Honor / February 2026</p>
-        <h2>First-year rank holder.</h2>
-        <p>Awarded third rank in the first year of the B.Des UI/UX Design program for strong academic performance and consistent excellence across coursework and design projects.</p>
+    <div class="award-card" data-reveal>
+      <p class="eyebrow">Honors &amp; awards</p>
+      <div class="award-number">03</div>
+      <div class="award-copy">
+        <p class="profile-label">MIT World Peace University / February 2026</p>
+        <h2>3rd Rank<br>Holder</h2>
+        <p>Recognised for outstanding first-year academic performance in the B.Des UX/UI Design program and a consistent level of excellence across coursework and design projects.</p>
       </div>
-      <span>MIT World Peace<br>University</span>
-    </section>
+      <span class="award-note">First year<br>B.Des UX/UI</span>
+    </div>
 
-    <section class="now-strip" data-reveal>
-      <p class="eyebrow">Right now</p>
-      <h2>Studying. Experimenting.<br>Open to what’s next.</h2>
-      <p>I’m looking for internships, junior design opportunities and collaborations where I can learn fast and contribute thoughtfully.</p>
-      <a href="#contact">Start a conversation ↘</a>
+    <!-- Pre-Footer CTA Banner -->
+    <section class="cta-banner-wrapper" data-reveal>
+      <div class="cta-banner">
+        <div class="cta-banner__content">
+          <h2 class="cta-banner__heading">
+            Let’s build<br>something people<br>remember
+          </h2>
+          <div class="cta-banner__email-giant">
+            shahrishi2020<span class="at-symbol">@</span>gmail.com
+          </div>
+          <p class="cta-banner__sub">from early ideas to living interfaces.</p>
+        </div>
+        <div class="cta-banner__bottom">
+          <a href="mailto:shahrishi2020@gmail.com" class="cta-banner__arrow-btn" aria-label="Contact Rishi">
+            <span>&rarr;</span>
+          </a>
+          <a href="mailto:shahrishi2020@gmail.com" class="cta-banner__talk-link">
+            Let’s <u>talk</u>
+          </a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer id="contact" class="connect-footer about-footer">
-    <div class="footer-top"><p class="eyebrow">Connect with me</p><span class="footer-monogram">RS</span></div>
-    <p class="connect-copy">Have an internship, project or curious idea? I’d love to hear about it.</p>
-    <form class="connect-form" data-contact-form novalidate>
-      <label><span>Full name</span><input type="text" name="from_name" placeholder="Your full name" autocomplete="name" required></label>
-      <label><span>Email address</span><input type="email" name="from_email" placeholder="your@email.com" autocomplete="email" required></label>
-      <label><span>Subject</span><input type="text" name="subject" placeholder="Internship, project, collaboration..." required></label>
-      <label><span>Message</span><textarea name="message" rows="4" placeholder="Tell me what you're working on..." required></textarea></label>
-      <button type="submit" data-contact-submit>Send message ↗</button>
-      <p class="contact-status" data-contact-status aria-live="polite" hidden></p>
-    </form>
-    <div class="connect-links">
-      <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer"><small>01</small><span>LinkedIn</span><b>Connect ↗</b></a>
-      <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer"><small>02</small><span>Behance</span><b>View case studies ↗</b></a>
-      <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer"><small>03</small><span>GitHub</span><b>See experiments ↗</b></a>
-    </div>
-    <div class="footer-bottom"><span>Available for internships and collaborations.</span><span>© <span id="year"></span> Rishi Shah</span></div>
-  </footer>
+    <!-- Juan Mora Inspired Cinematic Footer (Acid Green Theme) -->
+    <footer id="contact" class="jm-site-footer">
+      <!-- Cinematic Background Layers -->
+      <div class="jm-footer-bg" aria-hidden="true">
+        <img class="jm-footer-bg-img" src="assets/rishi-portrait.jpg" alt="">
+      </div>
+      <div class="jm-footer-vignette" aria-hidden="true"></div>
+      <div class="jm-footer-screen-glow" aria-hidden="true"></div>
+      <div class="jm-footer-lamp" aria-hidden="true"></div>
+      <div class="jm-footer-grain" aria-hidden="true"></div>
+
+      <!-- Content -->
+      <div class="jm-footer-container">
+        <div class="jm-footer-top">
+          <div class="jm-footer-brand">
+            <span class="jm-fb-name">Rishi</span><span class="jm-fb-dot">&middot;</span><span class="jm-fb-name">Shah</span>
+          </div>
+          <div class="jm-footer-socials">
+            <a href="mailto:shahrishi2020@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">Behance</a>
+          </div>
+        </div>
+
+        <div class="jm-footer-giant-name">
+          <span>Rishi</span>
+          <span>Shah</span>
+        </div>
+
+        <div class="jm-footer-bottom-bar">
+          <span>Student &amp; UI/UX Designer 2026</span>
+          <span>Based in Pune &middot; Open to Internships</span>
+        </div>
+      </div>
+    </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="js/about-page.js"></script>

@@ -1,0 +1,288 @@
+/* Pre-footer Call-To-Action Banner — Juan Mora style Hover Reveal */
+.cta-banner-wrapper {
+  position: relative;
+  margin: 0 calc(50% - 50vw);
+  width: 100vw;
+  padding: 110px 3.5vw 70px;
+  background: #070709;
+  perspective: 1200px;
+}
+
+.cta-banner {
+  position: relative;
+  min-height: min(78svh, 680px);
+  background: var(--acid, #c7f380);
+  color: #191919;
+  border-radius: 36px;
+  padding: 75px 65px 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow: 0 35px 90px rgba(0, 0, 0, 0.35);
+  border: 1.5px solid transparent;
+  transition: background 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+              color 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+              border-color 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+              transform 0.6s cubic-bezier(0.2, 0.75, 0.25, 1),
+              box-shadow 0.6s;
+  cursor: pointer;
+}
+
+/* Hover state: background turns to deep pitch black */
+.cta-banner:hover {
+  background: #0a0a0c;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 45px 110px rgba(0, 0, 0, 0.95), 0 0 50px rgba(199, 243, 128, 0.18);
+}
+
+.cta-banner__content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Default Heading: visible when NOT hovered, fades out on hover */
+.cta-banner__heading {
+  font-size: clamp(48px, 7.2vw, 115px);
+  line-height: .88;
+  letter-spacing: -.075em;
+  font-weight: 700;
+  margin: 0;
+  color: #191919;
+  max-width: 1000px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+              transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+              max-height 0.4s ease,
+              margin 0.4s ease;
+  max-height: 400px;
+}
+
+.cta-banner:hover .cta-banner__heading {
+  opacity: 0;
+  transform: translateY(-20px);
+  max-height: 0;
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Giant Email Display: HIDDEN by default, REVEALS in giant font on hover */
+.cta-banner__email-giant {
+  font-size: clamp(34px, 6vw, 98px);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: var(--acid, #c7f380);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.02em;
+  word-break: break-all;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transform: translateY(30px);
+  pointer-events: none;
+  transition: opacity 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+              transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+              max-height 0.45s ease;
+}
+
+.cta-banner:hover .cta-banner__email-giant {
+  opacity: 1;
+  max-height: 350px;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.cta-banner__email-giant .at-symbol {
+  display: inline-grid;
+  place-items: center;
+  width: 1.1em;
+  height: 1.1em;
+  border-radius: 50%;
+  border: 0.08em solid currentColor;
+  margin: 0 0.04em;
+  font-weight: 700;
+  font-size: 0.85em;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.cta-banner__sub {
+  font-size: clamp(14px, 1.25vw, 20px);
+  font-weight: 600;
+  color: #4a543b;
+  margin: 24px 0 0;
+  letter-spacing: -.02em;
+  transition: color 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cta-banner:hover .cta-banner__sub {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.cta-banner__bottom {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(25, 25, 25, 0.22);
+  padding-top: 35px;
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  transition: border-color 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cta-banner:hover .cta-banner__bottom {
+  border-top-color: rgba(255, 255, 255, 0.15);
+}
+
+.cta-banner__arrow-btn {
+  display: inline-grid;
+  place-items: center;
+  width: clamp(56px, 5vw, 84px);
+  height: clamp(56px, 5vw, 84px);
+  border-radius: 50%;
+  border: 1.5px solid rgba(25, 25, 25, 0.35);
+  background: rgba(25, 25, 25, 0.08);
+  color: #191919;
+  text-decoration: none;
+  font-size: clamp(24px, 2.5vw, 42px);
+  transition: transform 0.4s cubic-bezier(0.2, 0.75, 0.25, 1), background 0.4s, color 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+
+.cta-banner:hover .cta-banner__arrow-btn {
+  background: #111113;
+  border-color: rgba(199, 243, 128, 0.4);
+  color: var(--acid, #c7f380);
+}
+
+.cta-banner__arrow-btn:hover,
+.cta-banner:hover .cta-banner__arrow-btn:hover {
+  transform: scale(1.1) rotate(-45deg);
+  background: var(--acid, #c7f380);
+  color: #111113;
+  border-color: var(--acid, #c7f380);
+  box-shadow: 0 0 25px rgba(199, 243, 128, 0.5);
+}
+
+.cta-banner__talk-link {
+  font-size: clamp(38px, 6vw, 95px);
+  line-height: 1;
+  letter-spacing: -.065em;
+  font-weight: 700;
+  color: #191919;
+  text-decoration: none;
+  transition: transform 0.4s cubic-bezier(0.2, 0.75, 0.25, 1), color 0.5s;
+}
+
+.cta-banner:hover .cta-banner__talk-link {
+  color: #ffffff;
+}
+
+.cta-banner__talk-link u {
+  text-decoration: none;
+  border-bottom: 4px solid #191919;
+  padding-bottom: 2px;
+  transition: border-color 0.5s, color 0.5s;
+}
+
+.cta-banner:hover .cta-banner__talk-link u {
+  border-bottom-color: var(--acid, #c7f380);
+  color: var(--acid, #c7f380);
+}
+
+.cta-banner__talk-link:hover {
+  transform: translateX(6px);
+}
+
+/* ────────────────────────────────────────────
+   Floating Cursor Dialog Pill Badge (Juan Mora Style)
+──────────────────────────────────────────── */
+.cta-cursor-dialog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 999999;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(-50%, -50%, 0) scale(0.8);
+  transition: opacity 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+              transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+              visibility 0.2s;
+  will-change: transform, opacity;
+}
+
+.cta-cursor-dialog.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cta-cursor-dialog__box {
+  background: #141415;
+  color: var(--acid, #c7f380);
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(199, 243, 128, 0.45);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 20px rgba(199, 243, 128, 0.28);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.cta-cursor-dialog.is-copied .cta-cursor-dialog__box {
+  background: #10b981;
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.5);
+  transform: scale(1.08);
+}
+
+@media (max-width: 760px) {
+  .cta-banner-wrapper {
+    padding: 50px 5vw 50px;
+  }
+
+  .cta-banner {
+    padding: 45px 30px 30px;
+    border-radius: 26px;
+    min-height: 480px;
+  }
+
+  .cta-banner__heading {
+    font-size: 11.5vw;
+  }
+
+  .cta-banner__email-giant {
+    font-size: 7.5vw;
+  }
+
+  .cta-banner__sub {
+    font-size: 14px;
+    margin-top: 15px;
+  }
+
+  .cta-banner__bottom {
+    margin-top: 35px;
+    padding-top: 25px;
+  }
+
+  .cta-banner__talk-link {
+    font-size: 11vw;
+  }
+
+  .cta-cursor-dialog {
+    display: none !important;
+  }
+}
