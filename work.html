@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/rs-logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/footer-connect.css">
   <link rel="stylesheet" href="css/juan-nav.css">
@@ -38,60 +38,86 @@
 
   <main class="launch-main">
     <section class="launch-hero">
-      <p class="eyebrow">Work launchpad / choose a destination</p>
-      <h1>Open the<br>right work.</h1>
-      <p>This page is a shortcut board. Pick where you want to go — Behance case studies, GitHub projects, or Figma experiments.</p>
+      <p class="eyebrow">Work Selector / Dial A Project</p>
+      <h1>It’s time to call<br>for a work upgrade.</h1>
+      <p>Click or spin any slot on the rotary dial below to inspect case studies, personal projects, Figma prototypes, and code builds.</p>
     </section>
 
-    <section class="launch-board" aria-label="Work links">
-      <a class="launch-card launch-card--behance" href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">
-        <div class="launch-video" aria-hidden="true">
-          <img src="assets/case-saucer.png" alt="">
-          <img src="assets/case-fintech.png" alt="">
-          <img src="assets/case-fitedge.png" alt="">
+    <!-- Rotary Phone Dialer Hero Section -->
+    <section class="rotary-section" aria-label="Rotary Phone Project Selector">
+      <div class="rotary-split-layout">
+        <!-- Cinematic Projector Light Beam -->
+        <div class="projector-light-beam" aria-hidden="true"></div>
+
+        <!-- Left Side: Rotary Phone Dialer Wheel -->
+        <div class="rotary-dial-stage">
+          <div class="rotary-wheel-outer">
+            <div class="rotary-wheel" id="rotaryWheel">
+              <!-- 12 Project Cutout Holes -->
+              <div class="rotary-hole is-active" data-index="0">
+                <span class="rotary-hole-num">01</span>
+                <img src="assets/case-saucer.png" alt="Saucer">
+              </div>
+              <div class="rotary-hole" data-index="1">
+                <span class="rotary-hole-num">02</span>
+                <img src="assets/case-fintech.png" alt="Fintech">
+              </div>
+              <div class="rotary-hole" data-index="2">
+                <span class="rotary-hole-num">03</span>
+                <img src="assets/case-nuccad.png" alt="Nuccad">
+              </div>
+              <div class="rotary-hole" data-index="3">
+                <span class="rotary-hole-num">04</span>
+                <img src="assets/case-pulse.png" alt="Pulse Watch">
+              </div>
+              <div class="rotary-hole" data-index="4">
+                <span class="rotary-hole-num">05</span>
+                <img src="assets/case-fitedge.png" alt="FitEdge">
+              </div>
+              <div class="rotary-hole" data-index="5">
+                <span class="rotary-hole-num">06</span>
+                <img src="assets/landing-tattoo.png" alt="Tattoo Saloon">
+              </div>
+              <div class="rotary-hole" data-index="6">
+                <span class="rotary-hole-num">07</span>
+                <img src="assets/landing-plant.png" alt="Plant Haven">
+              </div>
+              <div class="rotary-hole" data-index="7">
+                <span class="rotary-hole-num">08</span>
+                <img src="assets/landing-shoe.png" alt="Shoe Website">
+              </div>
+              <div class="rotary-hole" data-index="8">
+                <span class="rotary-hole-num">09</span>
+                <img src="assets/landing-02.png" alt="More Minimalist">
+              </div>
+              <div class="rotary-hole" data-index="9">
+                <span class="rotary-hole-num">10</span>
+                <img src="assets/landing-03.png" alt="Collect More">
+              </div>
+              <div class="rotary-hole" data-index="10">
+                <span class="rotary-hole-num">11</span>
+                <img src="assets/landing-02.png" alt="Parallax Website">
+              </div>
+              <div class="rotary-hole" data-index="11">
+                <span class="rotary-hole-num">12</span>
+                <img src="assets/case-pulse.png" alt="Stream Redesign">
+              </div>
+            </div>
+          </div>
+
+          <!-- Central Display Screen -->
+          <div class="rotary-center-display">
+            <h3 id="rotaryDisplayHeading">Saucer — Smarter Cooking Companion</h3>
+            <p id="rotaryDisplaySub">01 / UX Case Study</p>
+          </div>
+
+          <!-- Finger Stop Hook -->
+          <div class="rotary-stop-hook" aria-hidden="true"></div>
         </div>
-        <small>Behance / case studies</small>
-        <h2>Open<br>Behance</h2>
-        <p>Full UX case-study files, process stories, and published portfolio work.</p>
-        <b>View portfolio ↗</b>
-      </a>
 
-      <a class="launch-card launch-card--github" href="https://github.com/Rshah916" target="_blank" rel="noreferrer">
-        <div class="code-video" aria-hidden="true">
-          <span>const designer = "Rishi Shah";</span>
-          <span>prototype.motion = true;</span>
-          <span>push("front-end experiments");</span>
-          <span>open(GitHub);</span>
-        </div>
-        <small>GitHub / builds</small>
-        <h2>Open<br>GitHub</h2>
-        <p>Code experiments, front-end builds, repositories, and live project links.</p>
-        <b>View repositories ↗</b>
-      </a>
-
-      <a class="launch-card launch-card--figma" href="https://www.figma.com/design/Yw2gxfVDNiEwDnZQHgYI2B/Plant-Website?node-id=0-1&t=hVEab21GTHW6l5WK-1" target="_blank" rel="noreferrer">
-        <div class="figma-video figma-video--plant" aria-hidden="true"><i></i><i></i><i></i></div>
-        <small>Figma / experiment 01</small>
-        <h2>Plant<br>Website</h2>
-        <p>Nature-inspired web interface and landing-page layout exploration.</p>
-        <b>Open Figma ↗</b>
-      </a>
-
-      <a class="launch-card launch-card--figma" href="https://www.figma.com/design/0aAbnsCE2XvwowFiwFeeRv/Parallx-Website?node-id=0-1&t=Su7IBi3Ejgdiib8U-1" target="_blank" rel="noreferrer">
-        <div class="figma-video figma-video--parallax" aria-hidden="true"><i></i><i></i><i></i></div>
-        <small>Figma / experiment 02</small>
-        <h2>Parallax<br>Website</h2>
-        <p>Layered scroll movement, immersive page depth, and motion layout study.</p>
-        <b>Open Figma ↗</b>
-      </a>
-
-      <a class="launch-card launch-card--figma" href="https://www.figma.com/design/xnyBs0YLnm5MSKDJtUVJGZ/Stream-Redesigned-improved?node-id=0-1&t=XMuy23wHDvshLIqT-1" target="_blank" rel="noreferrer">
-        <div class="figma-video figma-video--stream" aria-hidden="true"><i></i><i></i><i></i></div>
-        <small>Figma / experiment 03</small>
-        <h2>Stream<br>Redesign</h2>
-        <p>Streaming app redesign, improved visual hierarchy, and interface polish.</p>
-        <b>Open Figma ↗</b>
-      </a>
+        <!-- Right Side: Selected Project Details/Preview Card -->
+        <div id="rotaryActiveCard" class="rotary-active-container"></div>
+      </div>
     </section>
 
     <!-- Pre-Footer CTA Banner -->
@@ -118,47 +144,43 @@
     </section>
   </main>
 
-    <!-- Juan Mora Inspired Cinematic Footer (Acid Green Theme) -->
-    <footer id="contact" class="jm-site-footer">
-      <!-- Cinematic Background Layers -->
-      <div class="jm-footer-bg" aria-hidden="true">
-        <img class="jm-footer-bg-img" src="assets/rishi-portrait.jpg" alt="">
-      </div>
-      <div class="jm-footer-vignette" aria-hidden="true"></div>
-      <div class="jm-footer-screen-glow" aria-hidden="true"></div>
-      <div class="jm-footer-lamp" aria-hidden="true"></div>
-      <div class="jm-footer-grain" aria-hidden="true"></div>
+  <!-- Juan Mora Inspired Cinematic Footer -->
+  <footer id="contact" class="jm-site-footer">
+    <div class="jm-footer-bg" aria-hidden="true">
+      <img class="jm-footer-bg-img" src="assets/rishi-portrait.jpg" alt="">
+    </div>
+    <div class="jm-footer-vignette" aria-hidden="true"></div>
+    <div class="jm-footer-screen-glow" aria-hidden="true"></div>
+    <div class="jm-footer-lamp" aria-hidden="true"></div>
+    <div class="jm-footer-grain" aria-hidden="true"></div>
 
-      <!-- Content -->
-      <div class="jm-footer-container">
-        <div class="jm-footer-top">
-          <div class="jm-footer-brand">
-            <span class="jm-fb-name">Rishi</span><span class="jm-fb-dot">&middot;</span><span class="jm-fb-name">Shah</span>
-          </div>
-          <div class="jm-footer-socials">
-            <a href="mailto:shahrishi2020@gmail.com">Email</a>
-            <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">Behance</a>
-          </div>
+    <div class="jm-footer-container">
+      <div class="jm-footer-top">
+        <div class="jm-footer-brand">
+          <span class="jm-fb-name">Rishi</span><span class="jm-fb-dot">&middot;</span><span class="jm-fb-name">Shah</span>
         </div>
-
-        <div class="jm-footer-giant-name">
-          <span>Rishi</span>
-          <span>Shah</span>
-        </div>
-
-        <div class="jm-footer-bottom-bar">
-          <span>Student &amp; UI/UX Designer 2026</span>
-          <span>Based in Pune &middot; Open to Internships</span>
+        <div class="jm-footer-socials">
+          <a href="mailto:shahrishi2020@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">Behance</a>
         </div>
       </div>
-    </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+      <div class="jm-footer-giant-name">
+        <span>Rishi</span>
+        <span>Shah</span>
+      </div>
+
+      <div class="jm-footer-bottom-bar">
+        <span>Student &amp; UI/UX Designer 2026</span>
+        <span>Based in Pune &middot; Open to Internships</span>
+      </div>
+    </div>
+  </footer>
+
   <script src="js/about-page.js"></script>
-  <script src="js/emailjs-config.js"></script>
-  <script src="js/emailjs-contact.js"></script>
+  <script src="js/rotary-dial.js"></script>
 </body>
 
 </html>

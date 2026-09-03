@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/rs-logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/footer-connect.css">
   <link rel="stylesheet" href="css/juan-nav.css">
@@ -34,24 +34,61 @@
   </header>
 
   <main>
-    <section class="about-hero">
-      <div class="about-hero__copy" data-reveal>
-        <p class="eyebrow">About / Rishi Shah / Pune, India</p>
-        <h1>I design for the<br><em>human</em> in the loop.</h1>
-        <p class="about-deck">I’m a second-year UI/UX design student at MIT World Peace University, turning research, interaction and visual systems into experiences that feel clear, useful and alive.</p>
+    <section class="about-hero poster-hero" data-reveal>
+      <!-- Main Poster Frame -->
+      <div class="poster-frame">
+        <!-- Top Meta Line -->
+        <div class="poster-meta poster-meta--top">
+          <span class="poster-meta__item">RISHI SHAH <i class="meta-dot"></i></span>
+          <span class="poster-line"></span>
+          <span class="poster-meta__item"><i class="meta-dot"></i> 2026</span>
+        </div>
+
+        <!-- Big Display Grid with Center Cutout Character -->
+        <div class="poster-display">
+          <div class="poster-text-row poster-text-row--top">
+            <span class="poster-word">PO</span>
+            <span class="poster-word">RT</span>
+          </div>
+
+          <!-- Central Character / Portrait Cutout -->
+          <div class="poster-character">
+            <div class="character-wrapper">
+              <img src="assets/rishi-profile.jpg" alt="Rishi Shah" class="character-img">
+            </div>
+          </div>
+
+          <div class="poster-text-row poster-text-row--bottom">
+            <span class="poster-word">FO</span>
+            <span class="poster-word">LIO</span>
+          </div>
+        </div>
+
+        <!-- Bottom Meta Line -->
+        <div class="poster-meta poster-meta--bottom">
+          <span class="poster-meta__item">GRAPHIC &amp; UI DESIGNER <i class="meta-dot"></i></span>
+          <span class="poster-line"></span>
+          <span class="poster-meta__item"><i class="meta-dot"></i> STUDENT &amp; MAKER</span>
+        </div>
+      </div>
+
+      <!-- Hand-drawn Style Stamp Badge -->
+      <div class="poster-stamp">
+        <svg class="stamp-spark" width="28" height="14" viewBox="0 0 28 14" fill="none">
+          <path d="M4 12C9 5 12 2 14 2M24 12C19 5 16 2 14 2" stroke="#c8ff64" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div class="stamp-badge">
+          <span>RISHI</span>
+        </div>
+      </div>
+
+      <!-- Sub-deck & CTAs below hero poster -->
+      <div class="poster-subdeck">
+        <p class="about-deck">I’m a UI/UX design student at MIT World Peace University, turning research, interaction and visual systems into experiences that feel clear, useful and alive.</p>
         <div class="about-actions">
           <a href="work.html">Explore my work <span>↗</span></a>
           <a href="assets/Rishi-Shah-CV.pdf" download="Rishi-Shah-CV.pdf" target="_blank" rel="noreferrer">Download CV <span>↓</span></a>
         </div>
-      </div>
-      <div class="identity-stage" aria-label="Rishi Shah, designer and student" data-reveal>
-        <span class="identity-note identity-note--one">UI / UX</span>
-        <span class="identity-note identity-note--two">Student</span>
-        <span class="identity-note identity-note--three">Curious maker</span>
-        <figure class="identity-disc identity-portrait">
-          <img src="assets/rishi-profile.jpg" alt="Portrait of Rishi Shah">
-          <figcaption><b>Rishi Shah</b><small>Designer / student<br>Pune, India</small></figcaption>
-        </figure>
       </div>
     </section>
 

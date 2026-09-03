@@ -5,25 +5,16 @@
 
 
 .case-study-intro {
-  max-width: 580px;
-  margin-bottom: 48px;
-  padding-top: 40px
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 56px;
 }
 
 .case-study-intro .eyebrow {
-  margin-bottom: .6em
-}
-
-.case-study-intro h2 {
-  font-size: min(5rem, 8vw);
-  letter-spacing: -.06em;
-  line-height: 1.08;
-  margin-bottom: 24px
-}
-
-.case-study-intro p {
-  font-size: clamp(18px, 2vw, 20px);
-  color: var(--dim)
+  text-align: left;
+  width: 100%;
+  margin-bottom: 24px;
 }
 
 .case-cards {

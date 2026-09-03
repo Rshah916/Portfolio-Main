@@ -162,71 +162,33 @@ if (!matchMedia('(max-width: 700px)').matches && !matchMedia('(prefers-reduced-m
     return Array.from(el.querySelectorAll('.split-word'));
   }
 
-  /* ── 2. Starting 3D angles — outer cards tilt most, centre is flat ── */
-  const cardStarts = [
-    { rotateX: 58, rotateY: 18, y: 48 },
-    { rotateX: 74, rotateY: 5, y: 32 },
-    { rotateX: 90, rotateY: 0, y: 18 },
-    { rotateX: 74, rotateY: -5, y: 32 },
-    { rotateX: 58, rotateY: -18, y: 48 },
-  ];
+  /* ── 3. Split-heading scroll animations ── */
+  document.querySelectorAll('.landing-pages, .hero-explorations, .ux-case-studies').forEach(landingSection => {
+    const headingEl = landingSection.querySelector('.js-split-heading');
+    if (!headingEl) return;
+    const words = splitWords(headingEl);
+    gsap.set(words, { color: 'var(--rose)' });
 
-  /* ── 3. Set initial 3D state immediately (before scroll) ── */
-  const landingSection = document.querySelector('.landing-pages');
-  const cards = landingSection ? Array.from(landingSection.querySelectorAll('.landing-card')) : [];
-
-  cards.forEach((card, i) => {
-    const s = cardStarts[i] || cardStarts[2]; // fallback to flat if more than 5 cards
-    gsap.set(card, {
-      rotateX: s.rotateX,
-      rotateY: s.rotateY,
-      y: s.y,
-      transformOrigin: '50% 100%',
-      transformPerspective: 1560,
-    });
-  });
-
-  /* ── 4. Split the heading words and set initial colour ── */
-  const headingEl = landingSection ? landingSection.querySelector('.js-split-heading') : null;
-  const words = splitWords(headingEl);
-  gsap.set(words, { color: 'var(--rose)' });
-
-  /* ── 5. GSAP timeline scrubbed to scroll ── */
-  if (landingSection && cards.length) {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: landingSection,
-        start: 'top 55%',   // animation starts when section top hits 55% of viewport
-        end: 'top 5%',    // animation completes when section top hits 5% of viewport
-        scrub: 1.2,          // smooth tie to scroll position
+        start: 'top 65%',
+        end: 'top 20%',
+        scrub: 1.2,
       }
     });
 
-    // Cards rotate upright
-    tl.to(cards, {
-      rotateX: 0,
-      rotateY: 0,
-      y: 0,
-      ease: 'power2.inOut',
-      duration: 1,
-      stagger: 0.05,
-    }, 0);
-
-    // Words colour-shift from accent → ink, staggered
     if (words.length) {
       tl.to(words, {
         color: 'var(--ink)',
         ease: 'none',
         stagger: 0.15,
         duration: 0.6,
-      }, 0.1);
+      }, 0);
     }
-  }
 
-  /* ── 6. Subtle parallax on the intro heading ── */
-  if (headingEl) {
     gsap.to(headingEl, {
-      yPercent: -12,
+      yPercent: -10,
       ease: 'none',
       scrollTrigger: {
         trigger: landingSection,
@@ -235,85 +197,105 @@ if (!matchMedia('(max-width: 700px)').matches && !matchMedia('(prefers-reduced-m
         scrub: true,
       }
     });
-  }
+  });
 
-  const studySection = document.querySelector('.ux-case-studies');
-  const studyCards = studySection ? Array.from(studySection.querySelectorAll('.study-card')) : [];
-  const studyHeading = studySection ? studySection.querySelector('.js-split-heading') : null;
-  const studyWords = splitWords(studyHeading);
+  /* ── 4. Live Big Rectangle Box Preview on Click & Marquee Hover Controller ── */
+  const liveBox = document.getElementById('live-big-preview-box');
+  const liveOverlay = document.getElementById('livePrevOverlay');
+  const liveClose = document.getElementById('livePrevClose');
+  const liveImg = document.getElementById('livePrevImg');
+  const liveVideo = document.getElementById('livePrevVideo');
+  const liveTitle = document.getElementById('livePrevTitle');
+  const liveUrl = document.getElementById('livePrevUrl');
+  const liveBtn = document.getElementById('livePrevBtn');
+  const liveBtnText = document.getElementById('livePrevBtnText');
 
-  if (studySection && studyCards.length) {
-    // Trigger off the CARD RAIL, not the section header —
-    // this ensures the animation fires exactly when the cards enter view.
-    const studyRail = studySection.querySelector('.case-study-rail') || studySection;
+  function openBigPreview(card) {
+    if (!liveBox) return;
+    const img = card.querySelector('img');
+    const titleEl = card.querySelector('b');
+    const href = card.getAttribute('href') || '#';
+    const videoSrc = card.getAttribute('data-video');
 
-    // Cards start hidden below, tilted back
-    gsap.set(studyCards, {
-      y: 120,
-      rotateX: 28,
-      opacity: 0,
-      transformOrigin: '50% 100%',
-      transformPerspective: 1400,
-    });
+    const title = titleEl ? titleEl.textContent.trim() : (img?.alt || 'Project Preview');
+    const isBehance = href.includes('behance');
+    const cleanUrl = isBehance ? 'behance.net/gallery/' + title.toLowerCase().replace(/\s+/g, '-') : 'figma.com/proto/' + title.toLowerCase().replace(/\s+/g, '-');
+    const btnLabel = isBehance ? 'Open Behance Study' : 'Open Prototype';
 
-    gsap.set(studyWords, { color: 'var(--rose)' });
-
-    // Scrub the animation as the card rail scrolls from the viewport bottom to 30% from top.
-    // This means the full animation plays while the cards are actually on screen.
-    const studyTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: studyRail,
-        start: 'top bottom',   // fires the moment the card rail enters the viewport
-        end: 'top 30%',        // completes when the rail is 30% from top (cards well in view)
-        scrub: 2,              // smooth lag tied to scroll speed
+    if (videoSrc && liveVideo) {
+      if (liveImg) liveImg.style.display = 'none';
+      liveVideo.style.display = 'block';
+      liveVideo.src = videoSrc;
+      liveVideo.currentTime = 0;
+      liveVideo.play().catch(() => {});
+    } else {
+      if (liveVideo) {
+        liveVideo.pause();
+        liveVideo.style.display = 'none';
+        liveVideo.removeAttribute('src');
       }
-    });
+      if (liveImg && img) {
+        liveImg.style.display = 'block';
+        liveImg.src = img.src;
+      }
+    }
 
-    // Phase 1: cards rise + rotate upright + fade in, staggered left-to-right
-    studyTl.to(studyCards, {
-      y: 0,
-      rotateX: 0,
-      opacity: 1,
-      ease: 'power3.out',
-      duration: 1,
-      stagger: 0.1,
-    }, 0);
+    if (liveTitle) liveTitle.textContent = title;
+    if (liveUrl) liveUrl.textContent = cleanUrl;
+    if (liveBtn) liveBtn.href = href;
+    if (liveBtnText) liveBtnText.textContent = btnLabel;
 
-    // Phase 2: heading words colour-shift from muted → full ink
-    if (studyWords.length) {
-      studyTl.to(studyWords, {
-        color: 'var(--ink)',
-        ease: 'none',
-        stagger: 0.14,
-        duration: 0.7,
-      }, 0.05);
+    liveBox.classList.add('is-active');
+    liveBox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    if (window.lenis && typeof window.lenis.stop === 'function') {
+      window.lenis.stop();
     }
   }
 
-  /* ── 7. Pre-footer CTA Banner 3D Scroll Stand Animation ── */
-  const ctaBanner = document.querySelector('.cta-banner');
-  if (ctaBanner) {
-    gsap.set(ctaBanner, {
-      rotateX: 18,
-      y: 70,
-      scale: 0.94,
-      transformOrigin: '50% 100%',
-      transformPerspective: 1400,
+  function closeBigPreview() {
+    if (!liveBox || !liveBox.classList.contains('is-active')) return;
+
+    if (liveVideo) {
+      liveVideo.pause();
+      liveVideo.currentTime = 0;
+    }
+
+    liveBox.classList.remove('is-active');
+    liveBox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+
+    if (window.lenis && typeof window.lenis.start === 'function') {
+      window.lenis.start();
+    }
+  }
+
+  document.querySelectorAll('.landing-card, .study-card').forEach(card => {
+    // Hover: pause marquee rail
+    card.addEventListener('mouseenter', () => {
+      const track = card.closest('.marquee-rail-track');
+      if (track) track.classList.add('is-paused');
     });
 
-    gsap.to(ctaBanner, {
-      rotateX: 0,
-      y: 0,
-      scale: 1,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: '.cta-banner-wrapper',
-        start: 'top 85%',
-        end: 'top 30%',
-        scrub: 1.2,
-      }
+    card.addEventListener('mouseleave', () => {
+      const track = card.closest('.marquee-rail-track');
+      if (track) track.classList.remove('is-paused');
     });
-  }
+
+    // Click: open Big Rectangle Box Preview
+    card.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openBigPreview(card);
+    });
+  });
+
+  if (liveClose) liveClose.addEventListener('click', closeBigPreview);
+  if (liveOverlay) liveOverlay.addEventListener('click', closeBigPreview);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeBigPreview();
+  });
 }
 
 /* ── 8. Pre-footer CTA Banner Hover & Custom Cursor Dialog (Juan Mora Style) ── */
