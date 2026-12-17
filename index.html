@@ -4,358 +4,571 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Rishi Shah — Designer & Student.">
-  <title>Rishi Shah | Design Student - Web and Brand Design Student</title>
+  <meta name="description" content="Rishi Shah — UI/UX & Brand Designer. Designing and building products from research to code.">
+  <title>Rishi Shah — UI/UX &amp; Brand Designer</title>
   <link rel="icon" href="assets/rs-logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/case-studies.css">
-  <link rel="stylesheet" href="css/landing-pages.css">
-  <link rel="stylesheet" href="css/smooth-scroll.css">
-  <link rel="stylesheet" href="css/profile.css">
-  <link rel="stylesheet" href="css/about-flow.css">
-  <link rel="stylesheet" href="css/footer-connect.css">
-  <link rel="stylesheet" href="css/juan-nav.css">
-  <link rel="stylesheet" href="css/work-archive.css">
-  <link rel="stylesheet" href="css/work-gateway.css">
-  <link rel="stylesheet" href="css/cta-banner.css">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&family=League+Gothic&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <script>if(sessionStorage.getItem('ly_nav_vt')==='1'){document.documentElement.classList.add('ly-skip-loader');}if(sessionStorage.getItem('ly_page_enter')==='1'){document.documentElement.classList.add('ly-page-entering');}</script>
+  <link rel="stylesheet" href="css/lanyard-shell.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/lanyard-home.css">
 </head>
 
 <body>
-  <div class="loader">
-    <div class="loader-mark">RS</div>
-    <div class="loader-bar"><i></i></div><small>LOADING PORTFOLIO</small>
-  </div>
-  <div class="grain"></div>
-  <header class="nav">
-    <a class="wordmark magnetic" href="#top"><span class="wm-text">Rishi</span><span class="wm-dot">·</span><span
-        class="wm-text">Shah</span></a>
-    <nav class="jm-pill" aria-label="Main navigation">
-      <span class="jm-indicator" aria-hidden="true"></span>
-      <a href="about.html">About</a>
-      <a class="jm-home is-current" href="index.html" aria-label="Home" aria-current="page"><img
-          src="assets/rs-logo.svg" alt=""></a>
-      <a href="work.html">Work</a>
-    </nav>
-    <div class="jm-social">
-      <a href="assets/Rishi-Shah-CV.pdf" target="_blank" rel="noreferrer">Resume</a>
-      <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer">in</a>
-      <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">Gh</a>
-      <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">Be</a>
+  <div class="ly-grain" aria-hidden="true"></div>
+  <!-- Minimalist Reel Preloader ("Welcome to my world") -->
+  <div class="loader" id="siteLoader" role="status" aria-live="polite" aria-label="Loading Rishi Shah portfolio">
+    <div class="loader-stage">
+      <div class="loader-reel">
+        <img id="loaderReelImg" src="assets/case-saucer.png" alt="Rishi Shah project preview">
+      </div>
+      <div class="loader-meta">
+        <span class="loader-welcome">Welcome to my world</span>
+        <span class="loader-line" aria-hidden="true"><i id="loaderTrackFill"></i></span>
+        <span class="loader-percent"><span id="loaderCount">00</span>%</span>
+      </div>
     </div>
-  </header>
+  </div>
+
+  <!-- Persistent Header Controls -->
+  <a class="ly-avatar-home" href="#top" aria-label="Home">
+    <img src="assets/rishi-avatar.png" alt="Rishi Shah illustrated avatar">
+  </a>
+
+  <button class="ly-menu-btn" id="lyMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lyDrawer">
+    <span>MENU</span>
+    <span class="ly-menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+  </button>
+
+  <div class="ly-page-stage" id="lyPageStage">
   <main id="top">
-    <section class="hero">
-      <p class="eyebrow">Rishi Shah — Portfolio '26</p>
-      <h1><span>Rishi Shah</span><em>makes things</em><span>worth looking at.</span></h1>
-      <div class="hero-foot">
-        <p>Web and brand design student crafting crisp, characterful digital experiences.</p><a
-          class="circle-link magnetic" href="#work">SCROLL<br>TO WORK &darr;</a>
+    <!-- 1. HERO WITH INTERACTIVE 3D PHYSICS LANYARD -->
+    <header class="ly-hero" id="hero">
+      <div class="ly-hero__backdrop" aria-hidden="true">
+        <img class="ly-hero__portrait" src="assets/rishi-hero-bg.jpg" alt="">
+      </div>
+      <div class="ly-hero__lighting" aria-hidden="true"></div>
+
+      <!-- Interactive Lanyard Layer -->
+      <div class="ly-lanyard-layer" id="lyLanyardLayer">
+        <svg class="ly-lanyard-svg" aria-hidden="true">
+          <defs>
+            <path id="lyStrapMain" d="M 720 -12 Q 720 100 720 175" />
+            <pattern id="lyStrapRib" width="4" height="8" patternUnits="userSpaceOnUse">
+              <rect width="4" height="8" fill="#c7f380" />
+              <rect x="0" width="1.2" height="8" fill="rgba(25,25,25,0.14)" />
+              <rect x="2" width="0.8" height="8" fill="rgba(255,255,255,0.16)" />
+            </pattern>
+            <linearGradient id="lyClampGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#333735" />
+              <stop offset="45%" stop-color="#141615" />
+              <stop offset="100%" stop-color="#090a0a" />
+            </linearGradient>
+            <linearGradient id="lyRingGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8b9490" />
+              <stop offset="35%" stop-color="#181b1a" />
+              <stop offset="70%" stop-color="#5d6562" />
+              <stop offset="100%" stop-color="#101211" />
+            </linearGradient>
+          </defs>
+          <path id="lyStrapBack" d="M 720 -12 Q 720 100 720 175" fill="none" stroke="#1b4332" stroke-width="34" stroke-linecap="butt" />
+          <use href="#lyStrapMain" fill="none" stroke="url(#lyStrapRib)" stroke-width="30" stroke-linecap="butt" />
+          <use href="#lyStrapMain" fill="none" stroke="rgba(25,25,25,0.28)" stroke-width="30" stroke-dasharray="1 0" opacity="0.12" />
+          <text fill="#191919" font-family="'Geist Mono', monospace" font-size="9.5" font-weight="600" letter-spacing="3" dy="3.5" opacity="0.92">
+            <textPath id="lyStrapTextPath" href="#lyStrapMain" startOffset="48%" text-anchor="middle">RISHI     RISHI</textPath>
+          </text>
+        </svg>
+
+        <div class="ly-lanyard-card-wrap" id="lyLanyardWrap" role="button" tabindex="0" aria-label="Interactive Rishi Shah lanyard badge. Drag to swing or click to flip.">
+          <div class="ly-lanyard-card" id="lyLanyardCard">
+            <!-- Front Face -->
+            <div class="ly-lanyard-face ly-lanyard-face--front">
+              <div class="ly-lanyard-slot" aria-hidden="true"></div>
+              <div class="ly-lanyard-top">
+                <span>RS // Portfolio</span>
+                <span>2026</span>
+              </div>
+              <div class="ly-lanyard-photo">
+                <img src="assets/rishi-portrait.jpg" alt="Rishi Shah portrait on lanyard pass">
+              </div>
+              <div class="ly-lanyard-info">
+                <span class="ly-lanyard-badge">OPEN TO INTERNSHIPS</span>
+                <p class="ly-lanyard-name">Rishi</p>
+                <p class="ly-lanyard-role">UI / UX DESIGNER</p>
+              </div>
+              <div class="ly-lanyard-foot">
+                <span>BEHANCE / RISHISHAH11</span>
+                <span class="ly-lanyard-barcode" aria-hidden="true">
+                  <i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i>
+                  <i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i>
+                  <i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i>
+                  <i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i>
+                  <i style="width:1px"></i><i style="width:1px"></i>
+                </span>
+              </div>
+              <div class="ly-lanyard-glint" id="lyLanyardGlint"></div>
+              <div class="ly-lanyard-texture" aria-hidden="true"></div>
+            </div>
+
+            <!-- Back Face -->
+            <div class="ly-lanyard-face ly-lanyard-face--back">
+              <div class="ly-lanyard-slot" aria-hidden="true"></div>
+              <div class="ly-lanyard-back-center">
+                <p class="ly-lanyard-back-title">Rishi Shah</p>
+                <p class="ly-lanyard-back-note">
+                  UI / UX &amp; BRAND DESIGNER.<br>
+                  SHAHRISHI2020@GMAIL.COM · PUNE, IN
+                </p>
+              </div>
+              <div class="ly-lanyard-back-foot">
+                <span class="ly-lanyard-barcode ly-lanyard-barcode--lg" aria-hidden="true">
+                  <i style="width:2px"></i><i style="width:1px"></i><i style="width:4px"></i>
+                  <i style="width:1px"></i><i style="width:2px"></i><i style="width:3px"></i>
+                  <i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i>
+                  <i style="width:3px"></i><i style="width:1px"></i><i style="width:2px"></i>
+                  <i style="width:4px"></i><i style="width:1px"></i><i style="width:2px"></i>
+                  <i style="width:1px"></i><i style="width:2px"></i>
+                </span>
+                <span>BEHANCE / RISHISHAH11</span>
+              </div>
+              <div class="ly-lanyard-glint"></div>
+              <div class="ly-lanyard-texture" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Foreground Hardware Overlay (Clamp + Double Metallic Ring looping over card top into grommet) -->
+        <svg class="ly-lanyard-hardware" aria-hidden="true">
+          <g id="lyClipGroup" transform="translate(720, 190)">
+            <!-- Wide Matte Metal Clamp -->
+            <rect x="-18" y="-34" width="36" height="11" rx="2.5" fill="url(#lyClampGrad)" stroke="#3e4441" stroke-width="0.9" />
+            <line x1="-16" y1="-31" x2="16" y2="-31" stroke="rgba(255,255,255,0.18)" stroke-width="0.8" />
+            <!-- Clamp Connector Lug -->
+            <rect x="-4.5" y="-23" width="9" height="6" rx="1.5" fill="#181b1a" stroke="#464d4a" stroke-width="0.8" />
+            <!-- Glossy Double Split Ring looping down into eyelet center (y = +2) -->
+            <ellipse cx="0" cy="-8" rx="6.5" ry="13.5" fill="none" stroke="#080a09" stroke-width="5.5" />
+            <ellipse cx="0" cy="-8" rx="6.5" ry="13.5" fill="none" stroke="url(#lyRingGrad)" stroke-width="3.4" />
+            <path d="M -4.2 -17 A 5 11 0 0 1 -4.2 1" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.1" stroke-linecap="round" />
+            <path d="M 4.2 -15 A 5 11 0 0 1 4.2 2" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.9" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="ly-hero__mid">
+        <div class="ly-location-pill">
+          <div class="ly-location-pill__icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/>
+            </svg>
+          </div>
+          <div class="ly-location-pill__text">
+            BASED IN PUNE,<br>WORKING GLOBALLY
+          </div>
+        </div>
+
+        <p class="ly-hero__bio">
+          UI/UX &amp; brand designer. I design and build, from research to code. Crafting products that look sharp and work sharper.
+        </p>
+      </div>
+
+      <h1 class="ly-hero__wordmark">
+        <span class="ly-hero__first">RISHI</span>
+        <span class="ly-hero__last">SHAH</span>
+      </h1>
+    </header>
+
+    <!-- Tilted Acid-Lime Ticker (Original Portfolio Transition) -->
+    <section class="ly-ticker" aria-label="Capabilities ticker">
+      <div class="ly-ticker__track">
+        Digital design <i>✦</i> Creative direction <i>✦</i> Product thinking <i>✦</i> Front-end experiments <i>✦</i>
+        Digital design <i>✦</i> Creative direction <i>✦</i> Product thinking <i>✦</i> Front-end experiments <i>✦</i>
       </div>
     </section>
-    <section class="ticker">
-      <div>Digital design <i>✦</i> Creative direction <i>✦</i> Product thinking <i>✦</i> Front-end experiments <i>✦</i>
-        Digital design <i>✦</i></div>
-    </section>
-    <section class="work" id="work">
-      <div class="heading">
-        <p class="eyebrow">Selected work <sup>(01—15)</sup></p>
-        <p>Playful and precise.<br>Always made to move.</p>
+
+    <!-- 2. (01) WORK STATEMENT + BENTO PREVIEW -->
+    <section class="ly-section" id="work">
+      <div class="ly-work-statement">
+        <p class="ly-eyebrow">(01) WORK</p>
+        <div class="ly-statement-lines">
+          <div class="ly-statement-row">
+            <span>EXPERIENCES</span>
+            <span class="ly-inline-pill ly-inline-pill--silk"><img src="assets/lanyard-silk-bg.jpg" alt="Flowing emerald and acid-lime silk texture"></span>
+            <span>PEOPLE</span>
+          </div>
+          <div class="ly-statement-row">
+            <span>LOVE</span>
+            <span class="ly-inline-pill ly-inline-pill--portrait"><img src="assets/rishi-portrait.jpg" alt="Studio portrait detail"></span>
+            <span>TO SCROLL</span>
+          </div>
+        </div>
       </div>
-      <section class="landing-pages" aria-label="Websites and landing pages">
-        <div class="landing-intro">
-          <p class="eyebrow">Websites &amp; landing pages</p>
-          <h2 class="js-split-heading">Websites &amp;<br>Landing pages</h2>
-          <p>Selected landing-page explorations.<br>Hover to inspect &bull; Click to open preview.</p>
-        </div>
-        <div class="marquee-rail-wrapper">
-          <div class="marquee-rail-track">
-            <!-- Set 1 -->
-            <a class="landing-card" href="https://www.figma.com/proto/RiMATq19voakmx8siSYm0R/Tatoo-Saloon?node-id=5-18357&viewport=103%2C83%2C0.12&t=kiXuIT8lL9qbYs4F-1&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1" target="_blank" rel="noreferrer" data-video="assets/tattoo-preview.mp4"><img src="assets/landing-tattoo.png" alt="Tattoo Saloon landing page"><span><b>Tattoo Saloon</b><i>Preview &rarr;</i></span></a>
-            <a class="landing-card" href="https://www.figma.com/proto/Yw2gxfVDNiEwDnZQHgYI2B/Plant-Website?node-id=0-1520&p=f&viewport=45%2C253%2C0.04&t=l11rlNmLF6SeNFye-1&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1" target="_blank" rel="noreferrer" data-video="assets/plant-preview.mp4"><img src="assets/landing-plant.png" alt="Plant Haven landing page"><span><b>Plant Haven</b><i>Preview &rarr;</i></span></a>
-            <a class="landing-card" href="https://www.figma.com/proto/sW938jrpdM74uezz7LB1J5/Shoe-website?node-id=39-3&viewport=-760%2C341%2C0.31&t=wVZKNzkcyWnaoIVx-1&scaling=min-zoom&content-scaling=fixed&page-id=12%3A2" target="_blank" rel="noreferrer"><img src="assets/landing-shoe.png" alt="Shoe Website landing page"><span><b>Shoe Website</b><i>Preview &rarr;</i></span></a>
-            <a class="landing-card" href="https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=47-27&viewport=547%2C81%2C0.11&t=ZmXXO8raAyymu8RP-1&scaling=min-zoom&content-scaling=fixed&page-id=47%3A26" target="_blank" rel="noreferrer"><img src="assets/landing-02.png" alt="Minimalist interiors landing page"><span><b>More Minimalist</b><i>Preview &rarr;</i></span></a>
-            <a class="landing-card" href="https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=1-8222&viewport=331%2C100%2C0.02&t=3TdGT4yowgYHworz-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1%3A10954&page-id=1%3A8219" target="_blank" rel="noreferrer"><img src="assets/landing-03.png" alt="Sneaker collection landing page"><span><b>Collect More</b><i>Preview &rarr;</i></span></a>
-            <!-- Set 2 (Duplicate for Seamless Loop) -->
-            <a class="landing-card" href="https://www.figma.com/proto/RiMATq19voakmx8siSYm0R/Tatoo-Saloon?node-id=5-18357&viewport=103%2C83%2C0.12&t=kiXuIT8lL9qbYs4F-1&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1" target="_blank" rel="noreferrer" data-video="assets/tattoo-preview.mp4"><img src="assets/landing-tattoo.png" alt="Tattoo Saloon landing page"><span><b>Tattoo Saloon</b><i>Preview &rarr;</i></span></a>
-            <a class="landing-card" href="https://www.figma.com/proto/Yw2gxfVDNiEwDnZQHgYI2B/Plant-Website?node-id=0-1520&p=f&viewport=45%2C253%2C0.04&t=l11rlNmLF6SeNFye-1&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1" target="_blank" rel="noreferrer" data-video="assets/plant-preview.mp4"><img src="assets/landing-plant.png" alt="Plant Haven landing page"><span><b>Plant Haven</b><i>Preview &rarr;</i></span></a>
-            <a class="landing-card" href="https://www.figma.com/proto/sW938jrpdM74uezz7LB1J5/Shoe-website?node-id=39-3&viewport=-760%2C341%2C0.31&t=wVZKNzkcyWnaoIVx-1&scaling=min-zoom&content-scaling=fixed&page-id=12%3A2" target="_blank" rel="noreferrer"><img src="assets/landing-shoe.png" alt="Shoe Website landing page"><span><b>Shoe Website</b><i>Preview &rarr;</i></span></a>
-            <a class="landing-card" href="https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=47-27&viewport=547%2C81%2C0.11&t=ZmXXO8raAyymu8RP-1&scaling=min-zoom&content-scaling=fixed&page-id=47%3A26" target="_blank" rel="noreferrer"><img src="assets/landing-02.png" alt="Minimalist interiors landing page"><span><b>More Minimalist</b><i>Preview &rarr;</i></span></a>
-            <a class="landing-card" href="https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=1-8222&viewport=331%2C100%2C0.02&t=3TdGT4yowgYHworz-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1%3A10954&page-id=1%3A8219" target="_blank" rel="noreferrer"><img src="assets/landing-03.png" alt="Sneaker collection landing page"><span><b>Collect More</b><i>Preview &rarr;</i></span></a>
-          </div>
-        </div>
-      </section>
 
-      <!-- Hero Sections -->
-      <section class="hero-explorations" aria-label="Hero Sections">
-        <div class="landing-intro">
-          <p class="eyebrow">Visual explorations</p>
-          <h2 class="js-split-heading">Hero<br>Sections</h2>
-          <p>High-impact digital hero concepts.<br>Hover to inspect &bull; Click to open preview.</p>
-        </div>
-        <div class="marquee-rail-wrapper">
-          <div class="marquee-rail-track">
-            <!-- Set 1 -->
-            <a class="landing-card" href="https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=228-26&page-id=208%3A26&scaling=scale-down-width&content-scaling=fixed&t=bGBQT0EvLo7ADzyk-1" target="_blank" rel="noreferrer"><img src="assets/hero-eqt.png" alt="EQT Cushion ADV Shoes hero section"><span><b>EQT Cushion ADV</b><i>Preview &rarr;</i></span></a>
-            <a class="landing-card" href="https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=228-104&page-id=208%3A26&scaling=scale-down-width&content-scaling=fixed&t=bGBQT0EvLo7ADzyk-1" target="_blank" rel="noreferrer"><img src="assets/hero-cloche.png" alt="Cloche Lamp hero section"><span><b>Cloche Lamp</b><i>Preview &rarr;</i></span></a>
-            <a class="landing-card" href="https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=228-301&page-id=208%3A26&scaling=scale-down-width&content-scaling=fixed&t=bGBQT0EvLo7ADzyk-1" target="_blank" rel="noreferrer"><img src="assets/hero-spring.png" alt="Spring Reunion SS18 hero section"><span><b>Spring Reunion</b><i>Preview &rarr;</i></span></a>
-            <a class="landing-card" href="https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=228-179&page-id=208%3A26&scaling=scale-down-width&content-scaling=fixed&t=bGBQT0EvLo7ADzyk-1" target="_blank" rel="noreferrer"><img src="assets/hero-nomos.png" alt="Nomos Glashütte watch hero section"><span><b>Nomos Glashütte</b><i>Preview &rarr;</i></span></a>
-            <a class="landing-card" href="https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=228-529&page-id=208%3A26&scaling=scale-down-width&content-scaling=fixed&t=bGBQT0EvLo7ADzyk-1" target="_blank" rel="noreferrer"><img src="assets/hero-demobaza.png" alt="Demobaza Nomad fashion hero section"><span><b>Demobaza Nomad</b><i>Preview &rarr;</i></span></a>
-            <!-- Set 2 (Duplicate for Seamless Loop) -->
-            <a class="landing-card" href="https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=228-26&page-id=208%3A26&scaling=scale-down-width&content-scaling=fixed&t=bGBQT0EvLo7ADzyk-1" target="_blank" rel="noreferrer"><img src="assets/hero-eqt.png" alt="EQT Cushion ADV Shoes hero section"><span><b>EQT Cushion ADV</b><i>Preview &rarr;</i></span></a>
-            <a class="landing-card" href="https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=228-104&page-id=208%3A26&scaling=scale-down-width&content-scaling=fixed&t=bGBQT0EvLo7ADzyk-1" target="_blank" rel="noreferrer"><img src="assets/hero-cloche.png" alt="Cloche Lamp hero section"><span><b>Cloche Lamp</b><i>Preview &rarr;</i></span></a>
-            <a class="landing-card" href="https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=228-301&page-id=208%3A26&scaling=scale-down-width&content-scaling=fixed&t=bGBQT0EvLo7ADzyk-1" target="_blank" rel="noreferrer"><img src="assets/hero-spring.png" alt="Spring Reunion SS18 hero section"><span><b>Spring Reunion</b><i>Preview &rarr;</i></span></a>
-            <a class="landing-card" href="https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=228-179&page-id=208%3A26&scaling=scale-down-width&content-scaling=fixed&t=bGBQT0EvLo7ADzyk-1" target="_blank" rel="noreferrer"><img src="assets/hero-nomos.png" alt="Nomos Glashütte watch hero section"><span><b>Nomos Glashütte</b><i>Preview &rarr;</i></span></a>
-            <a class="landing-card" href="https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=228-529&page-id=208%3A26&scaling=scale-down-width&content-scaling=fixed&t=bGBQT0EvLo7ADzyk-1" target="_blank" rel="noreferrer"><img src="assets/hero-demobaza.png" alt="Demobaza Nomad fashion hero section"><span><b>Demobaza Nomad</b><i>Preview &rarr;</i></span></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="ux-case-studies" aria-label="UX case studies">
-        <div class="case-study-intro">
-          <p class="eyebrow">UX case studies</p>
-          <h2 class="js-split-heading">Case<br>Studies</h2>
-          <p>Research-led product stories, interface systems, and prototypes.<br>Hover to inspect &bull; Click to open preview.</p>
-        </div>
-        <div class="marquee-rail-wrapper">
-          <div class="marquee-rail-track">
-            <!-- Set 1 -->
-            <a class="study-card" href="https://www.behance.net/gallery/251138849/SAUCER-A-Smarter-Cooking-Companion-App" target="_blank" rel="noreferrer"><img src="assets/case-saucer.png" alt="Saucer smarter cooking companion case study"><span><b>Saucer</b><i>Preview &rarr;</i></span></a>
-            <a class="study-card" href="https://www.behance.net/gallery/247076405/Fintech-UX-Case-Study-Website-Redesign" target="_blank" rel="noreferrer"><img src="assets/case-fintech.png" alt="Fintech travel insurance website redesign case study"><span><b>Fintech Redesign</b><i>Preview &rarr;</i></span></a>
-            <a class="study-card" href="https://www.behance.net/gallery/245405945/Nuccad-Connection-is-where-community-begins" target="_blank" rel="noreferrer"><img src="assets/case-nuccad.png" alt="Nuccad UX studio social cause project"><span><b>Nuccad</b><i>Preview &rarr;</i></span></a>
-            <a class="study-card" href="https://www.behance.net/gallery/244216907/Pulse-Watch-UXUI-Case-Study-Smartwatch-Design" target="_blank" rel="noreferrer"><img src="assets/case-pulse.png" alt="Pulse Watch smartwatch UX UI case study"><span><b>Pulse Watch</b><i>Preview &rarr;</i></span></a>
-            <a class="study-card" href="https://www.behance.net/gallery/238937095/Your-Own-Way-to-Be-Fit" target="_blank" rel="noreferrer"><img src="assets/case-fitedge.png" alt="FitEdge fitness app UX UI case study"><span><b>FitEdge</b><i>Preview &rarr;</i></span></a>
-            <!-- Set 2 (Duplicate for Seamless Loop) -->
-            <a class="study-card" href="https://www.behance.net/gallery/251138849/SAUCER-A-Smarter-Cooking-Companion-App" target="_blank" rel="noreferrer"><img src="assets/case-saucer.png" alt="Saucer smarter cooking companion case study"><span><b>Saucer</b><i>Preview &rarr;</i></span></a>
-            <a class="study-card" href="https://www.behance.net/gallery/247076405/Fintech-UX-Case-Study-Website-Redesign" target="_blank" rel="noreferrer"><img src="assets/case-fintech.png" alt="Fintech travel insurance website redesign case study"><span><b>Fintech Redesign</b><i>Preview &rarr;</i></span></a>
-            <a class="study-card" href="https://www.behance.net/gallery/245405945/Nuccad-Connection-is-where-community-begins" target="_blank" rel="noreferrer"><img src="assets/case-nuccad.png" alt="Nuccad UX studio social cause project"><span><b>Nuccad</b><i>Preview &rarr;</i></span></a>
-            <a class="study-card" href="https://www.behance.net/gallery/244216907/Pulse-Watch-UXUI-Case-Study-Smartwatch-Design" target="_blank" rel="noreferrer"><img src="assets/case-pulse.png" alt="Pulse Watch smartwatch UX UI case study"><span><b>Pulse Watch</b><i>Preview &rarr;</i></span></a>
-            <a class="study-card" href="https://www.behance.net/gallery/238937095/Your-Own-Way-to-Be-Fit" target="_blank" rel="noreferrer"><img src="assets/case-fitedge.png" alt="FitEdge fitness app UX UI case study"><span><b>FitEdge</b><i>Preview &rarr;</i></span></a>
-          </div>
-        </div>
-      </section>
-      <section class="work-gateway" aria-label="Open full work archive">
-        <span class="work-bg" aria-hidden="true">Work</span>
-        <div class="work-gateway__inner">
-          <div class="work-gateway__copy">
-            <p class="eyebrow">You’ve only seen the shortlist</p>
-            <h2>There’s more<br><em>inside.</em></h2>
-            <p>Open the folder to explore my Behance case studies, GitHub builds and Figma experiments.</p>
-            <span>Click the folder <i>↘</i></span>
-          </div>
-          <a class="work-folder" href="work.html" aria-label="Open work page">
-            <span class="folder-back"></span>
-            <span class="folder-paper paper-one"><img src="assets/case-saucer.png" alt=""></span>
-            <span class="folder-paper paper-two"><img src="assets/landing-03.png" alt=""></span>
-            <span class="folder-paper paper-three"><img src="assets/case-fitedge.png" alt=""></span>
-            <span class="folder-front"><small>Open full portfolio</small><i>↗</i><b>Case
-                studies<br>Code<br>Experiments</b></span>
-            <span class="folder-prompt">Open the work archive</span>
+      <div class="ly-mosaic-grid" id="lyMosaicGrid">
+        <!-- Column 1 (far left, tucked cleanly beside LOVE TO SCROLL) -->
+        <div class="ly-mosaic-col ly-mosaic-col--edge" data-speed="-32">
+          <a class="ly-bento-card ly-bento-card--sq" href="https://www.behance.net/gallery/259350507/NexGrip-Your-Hand-The-Robots-Movement" target="_blank" rel="noreferrer">
+            <img src="assets/case-nexgrip.png" alt="NexGrip tangible robotics interface project">
+            <div class="ly-bento-card__info">
+              <div><small>01 · TANGIBLE UX / ROBOTICS</small><h3>NexGrip — Robot Control</h3></div>
+              <span class="ly-bento-card__btn" aria-hidden="true">&nearr;</span>
+            </div>
+          </a>
+          <a class="ly-bento-card ly-bento-card--wide" href="https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=228-26&page-id=208%3A26&scaling=scale-down-width&content-scaling=fixed&t=bGBQT0EvLo7ADzyk-1" target="_blank" rel="noreferrer">
+            <img src="assets/hero-eqt.png" alt="EQT Cushion ADV hero exploration">
+            <div class="ly-bento-card__info">
+              <div><small>06 · HERO UI</small><h3>EQT Cushion ADV</h3></div>
+              <span class="ly-bento-card__btn" aria-hidden="true">&nearr;</span>
+            </div>
           </a>
         </div>
-      </section>
-      <div class="case-cards">
-        <article class="case-card"><img
-            src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/0ab247238937095.691eaff228c90.png"
-            alt="Your Own Way to Be Fit preview">
-          <div class="case-overlay"><small>01 / UX case study</small><b>Your Own Way<br>to Be Fit</b><i>Choose a
-              destination</i>
-            <nav class="case-actions"><a href="https://www.behance.net/gallery/238937095/Your-Own-Way-to-Be-Fit"
-                target="_blank" rel="noreferrer">Case study <strong>&rarr;</strong></a><a
-                href="https://www.figma.com/proto/jUpS8G6kVioR6BzMl6b4cC/Fitness-App?node-id=158-6749&viewport=383%2C215%2C0.04&t=UcfTN67jsjdbZwN2-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=158%3A6777&page-id=0%3A1"
-                target="_blank" rel="noreferrer">Prototype <strong>&rarr;</strong></a></nav>
-          </div>
-        </article>
-        <article class="case-card"><img
-            src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/d0d782251138849.6a2fe41dd9f46.png"
-            alt="Saucer cooking companion preview">
-          <div class="case-overlay"><small>02 / Product design</small><b>Saucer &mdash; a smarter<br>cooking
-              companion</b><i>Choose a destination</i>
-            <nav class="case-actions"><a
-                href="https://www.behance.net/gallery/251138849/SAUCER-A-Smarter-Cooking-Companion-App" target="_blank"
-                rel="noreferrer">Case study <strong>&rarr;</strong></a><a
-                href="https://www.figma.com/proto/Ri51hD9hvr0TAmnC9CKl79/Saucer--Recipe-App?node-id=9192-3221&viewport=761%2C411%2C0.11&t=XUtixiIDZJPOruR1-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=9262%3A6708&page-id=7020%3A3894"
-                target="_blank" rel="noreferrer">Prototype <strong>&rarr;</strong></a></nav>
-          </div>
-        </article>
-        <article class="case-card"><img
-            src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/ea6f74247076405.69d35b1098829.png"
-            alt="Fintech website redesign preview">
-          <div class="case-overlay"><small>03 / Website redesign</small><b>Fintech UX<br>case study</b><i>Choose a
-              destination</i>
-            <nav class="case-actions"><a
-                href="https://www.behance.net/gallery/247076405/Fintech-UX-Case-Study-Website-Redesign" target="_blank"
-                rel="noreferrer">Case study <strong>&rarr;</strong></a></nav>
-          </div>
-        </article>
+
+        <!-- Column 2 (inner left, stepped down) -->
+        <div class="ly-mosaic-col ly-mosaic-col--deep" data-speed="22">
+          <a class="ly-bento-card ly-bento-card--tall" href="https://www.behance.net/gallery/247076405/Fintech-UX-Case-Study-Website-Redesign" target="_blank" rel="noreferrer">
+            <img src="assets/case-fintech.png" alt="Fintech travel insurance website redesign">
+            <div class="ly-bento-card__info">
+              <div><small>02 · WEBSITE REDESIGN</small><h3>Fintech Travel Insurance</h3></div>
+              <span class="ly-bento-card__btn" aria-hidden="true">&nearr;</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Column 3 (center beneath LOVE TO SCROLL — 2 stacked cards matching reference) -->
+        <div class="ly-mosaic-col ly-mosaic-col--mid" data-speed="-12">
+          <a class="ly-bento-card ly-bento-card--sq" href="https://www.behance.net/gallery/255732605/PosturX-A-Footrest-That-Prompts-Movement" target="_blank" rel="noreferrer">
+            <img src="assets/case-posturx.png" alt="PosturX smart ergonomic footrest UX">
+            <div class="ly-bento-card__info">
+              <div><small>04 · HARDWARE UX</small><h3>PosturX — Smart Footrest</h3></div>
+              <span class="ly-bento-card__btn" aria-hidden="true">&nearr;</span>
+            </div>
+          </a>
+          <a class="ly-bento-card ly-bento-card--wide" href="https://www.behance.net/gallery/251138849/SAUCER-A-Smarter-Cooking-Companion-App" target="_blank" rel="noreferrer">
+            <img src="assets/case-saucer.png" alt="Saucer smart cooking companion app">
+            <div class="ly-bento-card__info">
+              <div><small>08 · UX CASE STUDY</small><h3>Saucer — Smarter Cooking</h3></div>
+              <span class="ly-bento-card__btn" aria-hidden="true">&nearr;</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Column 4 (inner right, stepped down) -->
+        <div class="ly-mosaic-col ly-mosaic-col--deep" data-speed="22">
+          <a class="ly-bento-card ly-bento-card--tall" href="https://www.behance.net/gallery/244216907/Pulse-Watch-UXUI-Case-Study-Smartwatch-Design" target="_blank" rel="noreferrer">
+            <img src="assets/case-pulse.png" alt="Pulse Watch smartwatch UX">
+            <div class="ly-bento-card__info">
+              <div><small>07 · SMARTWATCH UX</small><h3>Pulse Watch</h3></div>
+              <span class="ly-bento-card__btn" aria-hidden="true">&nearr;</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Column 5 (far right, tucked cleanly beside LOVE TO SCROLL) -->
+        <div class="ly-mosaic-col ly-mosaic-col--edge" data-speed="-32">
+          <a class="ly-bento-card ly-bento-card--sq" href="https://www.figma.com/proto/RiMATq19voakmx8siSYm0R/Tatoo-Saloon?node-id=5-18357&viewport=103%2C83%2C0.12&t=kiXuIT8lL9qbYs4F-1&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1" target="_blank" rel="noreferrer">
+            <img src="assets/landing-tattoo.png" alt="Tattoo Saloon landing page">
+            <div class="ly-bento-card__info">
+              <div><small>03 · LANDING PAGE</small><h3>Tattoo Saloon</h3></div>
+              <span class="ly-bento-card__btn" aria-hidden="true">&nearr;</span>
+            </div>
+          </a>
+          <a class="ly-bento-card ly-bento-card--wide" href="https://www.behance.net/gallery/238937095/Your-Own-Way-to-Be-Fit" target="_blank" rel="noreferrer">
+            <img src="assets/case-fitedge.png" alt="FitEdge fitness app case study">
+            <div class="ly-bento-card__info">
+              <div><small>05 · GAMIFIED UX</small><h3>FitEdge Fitness</h3></div>
+              <span class="ly-bento-card__btn" aria-hidden="true">&nearr;</span>
+            </div>
+          </a>
+        </div>
       </div>
-      <div class="projects"><a class="project rose" href="https://www.behance.net/rishishah11" target="_blank"
-          rel="noreferrer">
-          <div class="art orbit"><i></i><b></b><strong>VIEW CASE<br>STUDY</strong></div>
-          <div class="meta">
-            <h2>Behance<br>Portfolio</h2><span>Visual design / 2025</span><b>↗</b>
-          </div>
-        </a><a class="project blue" href="https://github.com/Rshah916" target="_blank" rel="noreferrer">
-          <div class="art code">
-            <div>RSH/916 <small>● ● ●</small></div>
-            <p></p><strong>building ideas<br>in public</strong>
-          </div>
-          <div class="meta">
-            <h2>Open source<br>experiments</h2><span>Code / GitHub</span><b>↗</b>
-          </div>
-        </a></div>
-      <div class="repo-heading">
-        <p class="eyebrow">Fresh from GitHub</p>
-        <p>Live repositories, pulled directly from my workbench.</p>
-      </div>
-      <div id="repos" class="repos">
-        <p>Collecting recent repositories…</p>
+
+      <div class="ly-work-cta-row">
+        <a class="ly-pill-cta" href="work.html">EXPLORE ALL 19 PROJECTS ON CANVAS &rarr;</a>
       </div>
     </section>
-    <section class="about" id="about">
-      <p class="eyebrow">About Rishi <sup>(02)</sup></p>
-      <div class="about-copy">
-        <p class="lead">I'm Rishi, a <em>designer</em> and student turning curious ideas into memorable screens and
-          useful experiences.</p>
+
+    <!-- 3. (03) ABOUT (Charcoal #272727 Band matching reference layout) -->
+    <section class="ly-about-band" id="about">
+      <div class="ly-section">
+        <p class="ly-eyebrow ly-eyebrow--acid">(03) ABOUT</p>
+        <h2 class="ly-about-lead">
+          I build products around ideas. Each project is shaped end to end, from research and interface to interactive prototypes and front-end code, by a designer who cares about every pixel and interaction.
+        </h2>
+
+        <div class="ly-crosshair-divider" aria-hidden="true">
+          <span></span><i>+</i><span></span>
+        </div>
+
+        <div class="ly-about-columns">
+          <div class="ly-est-card">
+            <div class="ly-est-card__left">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/>
+              </svg>
+              <span>EST. 2024</span>
+            </div>
+            <div class="ly-est-card__right">
+              B.DES UX &amp; UI · MIT-WPU<br>
+              DESIGN XPO 2026
+            </div>
+          </div>
+
+          <div class="ly-about-right">
+            <p class="ly-about-sub">
+              I’ve grown through experimentation, observation and iteration—shaping a practice focused on clarity, craft and useful digital experiences.
+            </p>
+            <p class="ly-about-sub">
+              Currently studying at MIT World Peace University in Pune, turning user research, sharp grids and playful prototypes into interfaces people remember.
+            </p>
+            <div class="ly-about-links">
+              <a class="ly-underlined-cta" href="#contact"><span>LET’S CONNECT</span><span>&rarr;</span></a>
+              <a class="ly-underlined-cta ly-underlined-cta--muted" href="about.html"><span>FULL STORY</span><span>&nearr;</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. (04) STUDIO FOCUS — INTERACTIVE TOPIC + RELATED PROJECTS -->
+    <section class="ly-section" id="focus">
+      <div class="ly-services-wrap">
+        <div class="ly-services-head">
+          <p class="ly-eyebrow">(04) STUDIO FOCUS</p>
+          <h2 class="ly-services-title">PRACTICE</h2>
+          <p class="ly-services-sub">SIX CORE AREAS EXPLORED ACROSS MY B.DES UX/UI STUDIO WORK &amp; BUILDS.</p>
+        </div>
+
+        <div class="ly-services-list" id="lyServicesList" role="list">
+          <button class="ly-service-item" type="button" data-preview="assets/case-nexgrip.png" data-topic="UX Case Studies" data-projects='[{"title":"NexGrip — Robot Control","url":"https://www.behance.net/gallery/259350507/NexGrip-Your-Hand-The-Robots-Movement","tag":"Behance"},{"title":"Saucer — Smarter Cooking","url":"https://www.behance.net/gallery/251138849/SAUCER-A-Smarter-Cooking-Companion-App","tag":"Behance"},{"title":"Fintech Travel Insurance","url":"https://www.behance.net/gallery/247076405/Fintech-UX-Case-Study-Website-Redesign","tag":"Behance"}]'>
+            <i></i><i></i><i></i><i></i>UX Case Studies
+          </button>
+          <button class="ly-service-item" type="button" data-preview="assets/case-posturx.png" data-topic="Product Design" data-projects='[{"title":"PosturX — Smart Footrest","url":"https://www.behance.net/gallery/255732605/PosturX-A-Footrest-That-Prompts-Movement","tag":"Behance"},{"title":"FitEdge Fitness App","url":"https://www.behance.net/gallery/238937095/Your-Own-Way-to-Be-Fit","tag":"Behance"},{"title":"Pulse Watch UX","url":"https://www.behance.net/gallery/244216907/Pulse-Watch-UXUI-Case-Study-Smartwatch-Design","tag":"Behance"}]'>
+            <i></i><i></i><i></i><i></i>Product Design
+          </button>
+          <button class="ly-service-item" type="button" data-preview="assets/landing-tattoo.png" data-topic="Web &amp; Landing UI" data-projects='[{"title":"Tattoo Saloon","url":"https://www.figma.com/proto/RiMATq19voakmx8siSYm0R/Tatoo-Saloon?node-id=5-18357&viewport=103%2C83%2C0.12&t=kiXuIT8lL9qbYs4F-1&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1","tag":"Figma"},{"title":"Meesho — Build for Bharat","url":"https://www.figma.com/design/xnyBs0YLnm5MSKDJtUVJGZ/Stream-Redesigned-improved?node-id=0-1&t=XMuy23wHDvshLIqT-1","tag":"Figma"},{"title":"More Minimalist Interiors","url":"https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=47-27&viewport=547%2C81%2C0.11&t=ZmXXO8raAyymu8RP-1&scaling=min-zoom&content-scaling=fixed&page-id=47%3A26","tag":"Figma"}]'>
+            <i></i><i></i><i></i><i></i>Web &amp; Landing UI
+          </button>
+          <button class="ly-service-item" type="button" data-preview="assets/hero-cloche.png" data-topic="Hero Explorations" data-projects='[{"title":"Cloche Lamp Hero","url":"https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=228-104&page-id=208%3A26&scaling=scale-down-width&content-scaling=fixed&t=bGBQT0EvLo7ADzyk-1","tag":"Figma"},{"title":"Nomos Glashütte","url":"https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=228-179&page-id=208%3A26&scaling=scale-down-width&content-scaling=fixed&t=bGBQT0EvLo7ADzyk-1","tag":"Figma"},{"title":"Spring Reunion SS18","url":"https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=228-301&page-id=208%3A26&scaling=scale-down-width&content-scaling=fixed&t=bGBQT0EvLo7ADzyk-1","tag":"Figma"}]'>
+            <i></i><i></i><i></i><i></i>Hero Explorations
+          </button>
+          <button class="ly-service-item" type="button" data-preview="assets/landing-01.png" data-topic="Motion &amp; Flow" data-projects='[{"title":"Dark Weather Forecast UI","url":"https://www.figma.com/design/0aAbnsCE2XvwowFiwFeeRv/Parallx-Website?node-id=0-1&t=Su7IBi3Ejgdiib8U-1","tag":"Figma"},{"title":"Nike Air Max III","url":"https://www.figma.com/proto/sW938jrpdM74uezz7LB1J5/Shoe-website?node-id=39-3&viewport=-760%2C341%2C0.31&t=wVZKNzkcyWnaoIVx-1&scaling=min-zoom&content-scaling=fixed&page-id=12%3A2","tag":"Figma"},{"title":"Demobaza Nomad","url":"https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=228-529&page-id=208%3A26&scaling=scale-down-width&content-scaling=fixed&t=bGBQT0EvLo7ADzyk-1","tag":"Figma"}]'>
+            <i></i><i></i><i></i><i></i>Motion &amp; Flow
+          </button>
+          <button class="ly-service-item" type="button" data-preview="assets/case-coffee.png" data-topic="Brand &amp; Commerce" data-projects='[{"title":"Coffee App UX/UI","url":"https://www.behance.net/gallery/245171115/Coffee-App-UXUI-Case-Study-UXUI-Portfolio-Project","tag":"Behance"},{"title":"Collers Sneaker Vault","url":"https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=1-8222&viewport=331%2C100%2C0.02&t=3TdGT4yowgYHworz-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1%3A10954&page-id=1%3A8219","tag":"Figma"},{"title":"EQT Cushion ADV","url":"https://www.figma.com/proto/lke6ARmaH7IUrKe8hvTm0L/Landing-Page?node-id=228-26&page-id=208%3A26&scaling=scale-down-width&content-scaling=fixed&t=bGBQT0EvLo7ADzyk-1","tag":"Figma"}]'>
+            <i></i><i></i><i></i><i></i>Brand &amp; Commerce
+          </button>
+        </div>
+
+        <div class="ly-services-preview" id="lyServicesPreview">
+          <img id="lyServicePreviewImg" src="assets/case-nexgrip.png" alt="Project preview for selected studio focus">
+          <div class="ly-preview-meta">
+            <span class="ly-preview-eyebrow" id="lyPreviewTopic">RELATED PROJECTS</span>
+            <div class="ly-preview-links" id="lyPreviewLinks"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HONORS & AWARDS CARD (ON #f4f1ea PAPER) -->
+    <section class="ly-section ly-award-section" id="awards">
+      <!-- Original Dark #202020 Award Card -->
+      <div class="ly-award-dark-card">
+        <p class="ly-eyebrow ly-eyebrow--acid">HONORS &amp; AWARDS</p>
+        <div class="ly-award-dark-card__num">03</div>
         <div>
-          <p>Currently studying, observing, and making. I enjoy a sharp grid, unexpected type, and the moment a
-            prototype starts to feel alive.</p><a href="#contact">Let's work together&nbsp; ↗</a>
+          <p class="ly-eyebrow" style="color:rgba(244,241,234,0.65);">MIT WORLD PEACE UNIVERSITY / FEBRUARY 2026</p>
+          <h3>3rd Rank Holder</h3>
+          <p>Recognised for outstanding first-year academic performance in the B.Des UX/UI Design program and a consistent level of craft across studio projects.</p>
         </div>
+        <span class="ly-award-dark-card__note">FIRST YEAR<br>B.DES UX/UI</span>
       </div>
-      <div class="blob">RS</div>
     </section>
-    <section class="profile-section" aria-label="Experience, education and awards">
-      <div class="profile-kicker">
-        <p class="eyebrow">Experience &amp; education</p>
-        <p>Learning by making, contributing, and showing up for the design community.</p>
-      </div>
-      <div class="profile-list">
-        <article class="profile-row"><span class="profile-year">2026 - now</span>
+
+    <!-- 6. (05) MY VALUES (Dark #171719 Band matching 6-card sticky reference) -->
+    <section class="ly-values-band" id="values">
+      <div class="ly-section">
+        <div class="ly-values-grid">
+          <div class="ly-values-sticky">
+            <p class="ly-eyebrow ly-eyebrow--acid">(05) VALUES</p>
+            <h2>MY<br>VALUES</h2>
+          </div>
+
           <div>
-            <p class="profile-label">Volunteer / MIT-WPU Design XPO 2026</p>
-            <h2>Design XPO 2026</h2>
-            <p>Contributing to a celebration of creativity, innovation, and design thinking in Pune; engaging with
-              students, professionals, interactive exhibits, and conversations around meaningful user experiences.</p>
-          </div><span class="profile-place">Pune, India</span>
-        </article>
-        <article class="profile-row"><span class="profile-year">2024 - 2028</span>
+            <p class="ly-values-lead">
+              I’m proud to be the kind of designer teams come back to: driven by purpose, clarity, and bold ideas.
+            </p>
+
+            <div class="ly-values-cards">
+              <article class="ly-value-card">
+                <h3>Driven by craft</h3>
+                <p>Every detail matters. High standards, continuous learning, and deep respect for the work push each project beyond the expected.</p>
+              </article>
+              <article class="ly-value-card">
+                <h3>Honest by default</h3>
+                <p>No inflated clutter. Clear communication, a transparent process, and flows people can immediately trust.</p>
+              </article>
+              <article class="ly-value-card">
+                <h3>Designs that last</h3>
+                <p>Systems, products, and brands built to endure—balancing creativity, technology, and purpose for long-term impact.</p>
+              </article>
+              <article class="ly-value-card">
+                <h3>Purposeful decisions</h3>
+                <p>Every choice has a reason. I put real value for people ahead of trends, noise, and decoration.</p>
+              </article>
+              <article class="ly-value-card">
+                <h3>Creativity with impact</h3>
+                <p>I don’t chase trends. An idea only matters when it solves a real problem and holds up over time.</p>
+              </article>
+              <article class="ly-value-card">
+                <h3>Built, not just designed</h3>
+                <p>From early research to interactive prototypes and shipped code, I let working builds answer back.</p>
+              </article>
+            </div>
+
+            <p class="ly-values-footnote">&#10022; WHAT I BELIEVE SHAPES BETTER WORK.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. BLACK PRE-FOOTER CTA BAND + CONTACT (#070709 — Original .cta-banner-wrapper) -->
+    <div class="ly-black-cta-band" id="contact">
+      <div class="ly-black-cta-inner">
+        <a class="ly-next-banner ly-next-banner--full" href="mailto:shahrishi2020@gmail.com">
           <div>
-            <p class="profile-label">Bachelor of Design / UX &amp; UI Design</p>
-            <h2>MIT World Peace University</h2>
-            <p>Building a foundation in user-centred product thinking, interface design, and visual systems. Active in
-              the UX/UI Design Society.</p>
-          </div><span class="profile-place">Pune, India</span>
-        </article>
-      </div>
-      <div class="award-card">
-        <p class="eyebrow">Honors &amp; awards</p>
-        <div class="award-number">03</div>
-        <div class="award-copy">
-          <p class="profile-label">MIT World Peace University / February 2026</p>
-          <h2>3rd Rank Holder</h2>
-          <p>Recognised for outstanding first-year academic performance in the B.Des UX/UI Design program and a
-            consistent level of excellence across coursework and design projects.</p>
-        </div><span class="award-note">First year<br>B.Des UX/UI</span>
-      </div>
-    </section>
-
-    <!-- Pre-Footer CTA Banner -->
-    <section class="cta-banner-wrapper">
-      <div class="cta-banner">
-        <div class="cta-banner__content">
-          <h2 class="cta-banner__heading js-split-heading">
-            Let’s build<br>something people<br>remember
-          </h2>
-          <div class="cta-banner__email-giant">
-            shahrishi2020<span class="at-symbol">@</span>gmail.com
+            <small>+ (YOUR PROJECT) · SHAHRISHI2020@GMAIL.COM</small>
+            <strong>LET’S BUILD SOMETHING<br>PEOPLE REMEMBER</strong>
           </div>
-          <p class="cta-banner__sub">from early ideas to living interfaces.</p>
-        </div>
-        <div class="cta-banner__bottom">
-          <a href="mailto:shahrishi2020@gmail.com" class="cta-banner__arrow-btn" aria-label="Contact Rishi">
-            <span>&rarr;</span>
-          </a>
-          <a href="mailto:shahrishi2020@gmail.com" class="cta-banner__talk-link">
-            Let’s <u>talk</u>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Juan Mora Inspired Cinematic Footer (Acid Green Theme) -->
-    <footer id="contact" class="jm-site-footer">
-      <!-- Cinematic Background Layers -->
-      <div class="jm-footer-bg" aria-hidden="true">
-        <img class="jm-footer-bg-img" src="assets/rishi-portrait.jpg" alt="">
-      </div>
-      <div class="jm-footer-vignette" aria-hidden="true"></div>
-      <div class="jm-footer-screen-glow" aria-hidden="true"></div>
-      <div class="jm-footer-lamp" aria-hidden="true"></div>
-      <div class="jm-footer-grain" aria-hidden="true"></div>
-
-      <!-- Content -->
-      <div class="jm-footer-container">
-        <div class="jm-footer-top">
-          <div class="jm-footer-brand">
-            <span class="jm-fb-name">Rishi</span><span class="jm-fb-dot">&middot;</span><span
-              class="jm-fb-name">Shah</span>
-          </div>
-          <div class="jm-footer-socials">
-            <a href="mailto:shahrishi2020@gmail.com">Email</a>
-            <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">Behance</a>
-          </div>
-        </div>
-
-        <div class="jm-footer-giant-name">
-          <span>Rishi</span>
-          <span>Shah</span>
-        </div>
-
-        <div class="jm-footer-bottom-bar">
-          <span>Student &amp; UI/UX Designer 2026</span>
-          <span>Based in Pune &middot; Open to Internships</span>
-        </div>
-      </div>
-    </footer>
-  </main>
-
-  <!-- Live Big Rectangle Box Modal (Opens on Click) -->
-  <div id="live-big-preview-box" class="live-big-preview-box" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="live-preview-overlay" id="livePrevOverlay"></div>
-    <div class="live-preview-window">
-      <div class="live-preview-topbar">
-        <div class="live-preview-dots">
-          <span></span><span></span><span></span>
-        </div>
-        <div class="live-preview-url" id="livePrevUrl">figma.com/proto/preview</div>
-        <button class="live-preview-close" id="livePrevClose" aria-label="Close preview">&times;</button>
-      </div>
-      <div class="live-preview-media">
-        <img id="livePrevImg" src="assets/landing-tattoo.png" alt="Project Preview">
-        <video id="livePrevVideo" src="" muted loop playsinline controls style="display:none;"></video>
-      </div>
-      <div class="live-preview-bottombar">
-        <div class="live-preview-title" id="livePrevTitle">Project Preview</div>
-        <a href="#" target="_blank" rel="noreferrer" class="live-preview-action-btn" id="livePrevBtn">
-          <span id="livePrevBtnText">Open Prototype</span> &rarr;
+          <span class="ly-next-banner__circle" aria-hidden="true">&nearr;</span>
         </a>
       </div>
+
+      <section class="ly-section ly-contact-block">
+        <div class="ly-contact-head">
+          <p class="ly-eyebrow">(06) GET IN TOUCH</p>
+          <h2>LET’S TALK</h2>
+        </div>
+
+        <form class="ly-contact-form" id="lyContactForm">
+          <div class="ly-field">
+            <label for="lyName">WHAT’S YOUR NAME</label>
+            <input id="lyName" name="from_name" type="text" placeholder="Jane Smith" required>
+          </div>
+          <div class="ly-field">
+            <label for="lyEmail">YOUR E-MAIL</label>
+            <input id="lyEmail" name="reply_to" type="email" placeholder="jane@studio.com" required>
+          </div>
+          <div class="ly-field ly-field--full">
+            <label for="lyMsg">TELL ME ABOUT YOUR PROJECT</label>
+            <textarea id="lyMsg" name="message" rows="3" placeholder="Internship role, website concept, or product collaboration..." required></textarea>
+          </div>
+          <div class="ly-contact-submit-row">
+            <button class="ly-submit-btn" type="submit">SEND MESSAGE &rarr;</button>
+            <button class="ly-copy-email" id="lyCopyEmailBtn" type="button">COPY: SHAHRISHI2020@GMAIL.COM</button>
+          </div>
+          <p class="ly-form-status" id="lyFormStatus" role="status"></p>
+        </form>
+      </section>
     </div>
+  </main>
+
+  <!-- Red Architectural Full-Bleed Footer -->
+  <footer class="ly-footer">
+    <div class="ly-footer__grid">
+      <div class="ly-footer__col">
+        <div class="ly-footer__col-head"><span>SITEMAP</span><i class="ly-footer__sq" aria-hidden="true"></i></div>
+        <div class="ly-footer__links">
+          <a href="#top">Home</a>
+          <a href="about.html">About</a>
+          <a href="work.html">Work</a>
+          <a href="#focus">Practice</a>
+          <a href="#contact">Contact</a>
+          <a href="#values">Values</a>
+        </div>
+      </div>
+
+      <div class="ly-footer__col">
+        <div class="ly-footer__col-head"><span>DETAILS</span><i class="ly-footer__sq" aria-hidden="true"></i></div>
+        <div class="ly-footer__links ly-footer__links--single">
+          <a href="mailto:shahrishi2020@gmail.com">shahrishi2020@gmail.com</a>
+          <a href="assets/Rishi-Shah-CV.pdf" target="_blank" rel="noreferrer">Download Resume (CV) &nearr;</a>
+          <span>Based in Pune, working globally</span>
+          <a href="#contact">Open to internships &amp; projects</a>
+        </div>
+      </div>
+
+      <div class="ly-footer__col">
+        <div class="ly-footer__col-head"><span>SOCIALS</span><i class="ly-footer__sq" aria-hidden="true"></i></div>
+        <div class="ly-footer__links ly-footer__links--single">
+          <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">Behance</a>
+          <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="mailto:shahrishi2020@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ly-footer__wordmark">RISHI SHAH</div>
+
+    <div class="ly-footer__bottom">
+      <span>&copy;2026 RISHI SHAH</span>
+      <span>UI / UX &amp; BRAND DESIGNER</span>
+      <span>OPEN TO INTERNSHIPS</span>
+      <span>DESIGNED &amp; BUILT BY RISHI</span>
+    </div>
+  </footer>
   </div>
 
+  <!-- Red Slide-Over Navigation Drawer -->
+  <div class="ly-drawer-backdrop" id="lyDrawerBackdrop"></div>
+  <aside class="ly-drawer" id="lyDrawer" aria-hidden="true" aria-label="Site navigation">
+    <div>
+      <div class="ly-drawer__top">
+        <button class="ly-close-btn" id="lyCloseBtn" type="button" aria-label="Close menu">
+          <span>CLOSE</span>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <nav class="ly-drawer__links" aria-label="Primary pages">
+        <a href="index.html" class="is-current" aria-current="page">Home</a>
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="ly-drawer__pill">&#10022; OPEN TO INTERNSHIPS</div>
+    </div>
+
+    <div class="ly-drawer__meta">
+      <div>
+        <p class="ly-drawer__label">BUSINESS ENQUIRY</p>
+        <div class="ly-drawer__contact">
+          <a href="mailto:shahrishi2020@gmail.com">E. shahrishi2020@gmail.com</a>
+          <a href="assets/Rishi-Shah-CV.pdf" target="_blank" rel="noreferrer">CV. Download Resume &nearr;</a>
+        </div>
+      </div>
+
+      <div>
+        <p class="ly-drawer__label">SOCIAL</p>
+        <div class="ly-drawer__socials">
+          <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">Behance</a>
+          <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="mailto:shahrishi2020@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="js/script.js"></script>
-  <script src="js/emailjs-config.js"></script>
-  <script src="js/emailjs-contact.js"></script>
+  <script src="js/lanyard-nav.js"></script>
+  <script src="js/lanyard-physics.js"></script>
+  <script src="js/lanyard-home.js"></script>
+  <script src="js/lanyard-scroll.js"></script>
 </body>
 
 </html>

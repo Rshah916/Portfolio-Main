@@ -4,9 +4,77 @@
    Stack: Lenis smooth scroll + GSAP ScrollTrigger
 ───────────────────────────────────────────── */
 
-/* ── Loader ── */
-const loader = document.querySelector('.loader');
-window.addEventListener('load', () => setTimeout(() => loader.classList.add('done'), 1150));
+/* ── Loader (Kinetic counter + staggered curtain reveal) ── */
+(function initPreloader() {
+  const loader = document.querySelector('#siteLoader') || document.querySelector('.loader');
+  if (!loader) return;
+
+  const countEl = document.getElementById('loaderCount');
+  const fillEl = document.getElementById('loaderTrackFill');
+  const statusEl = document.getElementById('loaderStatus');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const stages = [
+    [0, 'INITIALIZING STUDIO'],
+    [28, 'CALIBRATING GRID'],
+    [62, 'MOUNTING CASE STUDIES'],
+    [88, 'POLISHING INTERACTIONS'],
+    [100, 'READY']
+  ];
+
+  let pageLoaded = document.readyState === 'complete';
+  window.addEventListener('load', () => { pageLoaded = true; });
+  // Safety net so slow external images/fonts never stall the loader
+  setTimeout(() => { pageLoaded = true; }, 2200);
+
+  const duration = prefersReduced ? 300 : 1450;
+  const start = performance.now();
+
+  function easeOutQuart(t) {
+    return 1 - Math.pow(1 - t, 4);
+  }
+
+  function finishLoader() {
+    loader.classList.add('is-ready');
+    setTimeout(() => {
+      loader.classList.add('is-exiting');
+      setTimeout(() => {
+        loader.classList.add('is-finished');
+      }, prefersReduced ? 300 : 1150);
+    }, prefersReduced ? 50 : 180);
+  }
+
+  function tick(now) {
+    const elapsed = now - start;
+    const rawProgress = Math.min(elapsed / duration, 1);
+    let value = Math.round(easeOutQuart(rawProgress) * 100);
+
+    // Hold briefly at 94% until page resources finish (or safety timeout fires)
+    if (!pageLoaded && value > 94) {
+      value = 94;
+    }
+
+    if (countEl) countEl.textContent = String(value).padStart(2, '0');
+    if (fillEl) fillEl.style.width = `${value}%`;
+
+    if (statusEl) {
+      for (let i = stages.length - 1; i >= 0; i--) {
+        if (value >= stages[i][0]) {
+          statusEl.textContent = stages[i][1];
+          break;
+        }
+      }
+    }
+
+    if (value >= 100 && pageLoaded) {
+      finishLoader();
+    } else {
+      requestAnimationFrame(tick);
+    }
+  }
+
+  requestAnimationFrame(tick);
+})();
 
 /* ── Year ── */
 const yearEl2 = document.querySelector('#year'); if (yearEl2) yearEl2.textContent = new Date().getFullYear();

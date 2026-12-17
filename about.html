@@ -1,231 +1,276 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="About Rishi Shah — UI/UX design student, human-centred designer, and curious maker in Pune, India.">
-  <title>About Rishi Shah | UI/UX Design Student</title>
+  <title>About — Rishi Shah</title>
   <link rel="icon" href="assets/rs-logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/footer-connect.css">
-  <link rel="stylesheet" href="css/juan-nav.css">
-  <link rel="stylesheet" href="css/about-page.css">
-  <link rel="stylesheet" href="css/cta-banner.css">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&family=League+Gothic&display=swap" rel="stylesheet">
+  <script>if(sessionStorage.getItem('ly_nav_vt')==='1'){document.documentElement.classList.add('ly-skip-loader');}if(sessionStorage.getItem('ly_page_enter')==='1'){document.documentElement.classList.add('ly-page-entering');}</script>
+  <link rel="stylesheet" href="css/lanyard-shell.css">
+  <link rel="stylesheet" href="css/lanyard-about.css">
 </head>
-<body class="about-page">
-  <div class="grain"></div>
-  <header class="nav">
-    <a class="wordmark magnetic" href="index.html"><span class="wm-text">Rishi</span><span class="wm-dot">·</span><span class="wm-text">Shah</span></a>
-    <nav class="jm-pill" aria-label="Main navigation">
-      <span class="jm-indicator" aria-hidden="true"></span>
-      <a href="about.html" class="is-current" aria-current="page">About</a>
-      <a class="jm-home" href="index.html" aria-label="Home"><img src="assets/rs-logo.svg" alt=""></a>
-      <a href="work.html">Work</a>
-    </nav>
-    <div class="jm-social">
-      <a href="assets/Rishi-Shah-CV.pdf" target="_blank" rel="noreferrer">Resume</a>
-      <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer">in</a>
-      <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">Gh</a>
-      <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">Be</a>
-    </div>
-  </header>
 
+<body>
+  <div class="ly-grain" aria-hidden="true"></div>
+  <!-- Persistent Header Controls -->
+  <a class="ly-avatar-home" href="index.html" aria-label="Home">
+    <img src="assets/rishi-avatar.png" alt="Rishi Shah illustrated avatar">
+  </a>
+
+  <button class="ly-menu-btn" id="lyMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lyDrawer">
+    <span>MENU</span>
+    <span class="ly-menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+  </button>
+
+  <div class="ly-page-stage" id="lyPageStage">
   <main>
-    <section class="about-hero poster-hero" data-reveal>
-      <!-- Main Poster Frame -->
-      <div class="poster-frame">
-        <!-- Top Meta Line -->
-        <div class="poster-meta poster-meta--top">
-          <span class="poster-meta__item">RISHI SHAH <i class="meta-dot"></i></span>
-          <span class="poster-line"></span>
-          <span class="poster-meta__item"><i class="meta-dot"></i> 2026</span>
+    <!-- 1. SLICED PORTRAIT HERO -->
+    <section class="ly-about-hero">
+      <div class="ly-about-hero__grid">
+        <div>
+          <p class="ly-eyebrow">(01) ABOUT</p>
+          <p class="ly-about-hero__intro">
+            I’m Rishi Shah, <strong>a UI/UX designer who also builds.</strong> At MIT World Peace University, I take products from early user research to interactive prototypes and front-end code.
+          </p>
+          <h1 class="ly-about-hero__title">
+            <span>DESIGNS IT.</span>
+            <span>BUILDS IT.</span>
+          </h1>
         </div>
 
-        <!-- Big Display Grid with Center Cutout Character -->
-        <div class="poster-display">
-          <div class="poster-text-row poster-text-row--top">
-            <span class="poster-word">PO</span>
-            <span class="poster-word">RT</span>
+        <div class="ly-portrait-strips" role="img" aria-label="Sliced portrait of Rishi Shah">
+          <div class="ly-strip"></div>
+          <div class="ly-strip"></div>
+          <div class="ly-strip"></div>
+          <div class="ly-strip"></div>
+          <div class="ly-strip"></div>
+        </div>
+      </div>
+
+      <div class="ly-about-hero__foot">
+        <span>PUNE, INDIA</span>
+        <span>B.DES UX/UI · 2024–2028</span>
+        <span>SCROLL &darr;</span>
+      </div>
+    </section>
+
+    <!-- 2. NOTE FROM RISHI (Black Division #171719) -->
+    <div class="ly-about-band--dark">
+      <section class="ly-about-sec">
+        <p class="ly-eyebrow">(02) A NOTE FROM RISHI</p>
+        <div class="ly-note-grid">
+          <div class="ly-note-media">
+            <img src="assets/rishi-portrait.jpg" alt="Rishi Shah portrait">
+            <div class="ly-note-caption">From Pune, India · Designing interfaces &amp; prototypes that feel alive.</div>
           </div>
 
-          <!-- Central Character / Portrait Cutout -->
-          <div class="poster-character">
-            <div class="character-wrapper">
-              <img src="assets/rishi-profile.jpg" alt="Rishi Shah" class="character-img">
-            </div>
-          </div>
-
-          <div class="poster-text-row poster-text-row--bottom">
-            <span class="poster-word">FO</span>
-            <span class="poster-word">LIO</span>
+          <div class="ly-note-copy">
+            <h2>I care about the point where a good idea becomes <span>easy to use.</span></h2>
+            <p>My work moves between mobile apps, editorial websites, interactive prototypes, and design systems. I enjoy understanding why people hesitate, where a flow becomes confusing, and how thoughtful interaction can make the whole experience feel natural.</p>
+            <p>I’m constantly expanding my toolkit with Figma, Framer, Adobe Creative Suite, and front-end experiments. Beyond coursework, I explore gamification and interactive design—using playful mechanics to create digital products that engage without losing clarity.</p>
           </div>
         </div>
-
-        <!-- Bottom Meta Line -->
-        <div class="poster-meta poster-meta--bottom">
-          <span class="poster-meta__item">GRAPHIC &amp; UI DESIGNER <i class="meta-dot"></i></span>
-          <span class="poster-line"></span>
-          <span class="poster-meta__item"><i class="meta-dot"></i> STUDENT &amp; MAKER</span>
-        </div>
-      </div>
-
-      <!-- Hand-drawn Style Stamp Badge -->
-      <div class="poster-stamp">
-        <svg class="stamp-spark" width="28" height="14" viewBox="0 0 28 14" fill="none">
-          <path d="M4 12C9 5 12 2 14 2M24 12C19 5 16 2 14 2" stroke="#c8ff64" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
-        <div class="stamp-badge">
-          <span>RISHI</span>
-        </div>
-      </div>
-
-      <!-- Sub-deck & CTAs below hero poster -->
-      <div class="poster-subdeck">
-        <p class="about-deck">I’m a UI/UX design student at MIT World Peace University, turning research, interaction and visual systems into experiences that feel clear, useful and alive.</p>
-        <div class="about-actions">
-          <a href="work.html">Explore my work <span>↗</span></a>
-          <a href="assets/Rishi-Shah-CV.pdf" download="Rishi-Shah-CV.pdf" target="_blank" rel="noreferrer">Download CV <span>↓</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="story-grid" id="story">
-      <p class="eyebrow">A little more about me</p>
-      <div class="story-lead" data-reveal>
-        <p>I care about the point where a good idea becomes <em>easy to use.</em></p>
-      </div>
-      <div class="story-body" data-reveal>
-        <p>My work moves between apps, websites, prototypes and design systems. I enjoy understanding why people hesitate, where a flow becomes confusing, and how thoughtful interaction can make the whole experience feel natural.</p>
-        <p>I’m constantly expanding my toolkit with Figma, Framer, Adobe Creative Suite and front-end experiments. Beyond coursework, I explore gamification and interactive design—using digital and social play to create experiences that are engaging without losing their purpose.</p>
-      </div>
-    </section>
-
-    <section class="principles" aria-label="Design principles">
-      <div class="principles-head">
-        <p class="eyebrow">How I approach design</p>
-        <p>Three things I bring to every brief.</p>
-      </div>
-      <div class="principle-list">
-        <article data-reveal><span>Observe</span><h2>Start with<br>the person.</h2><p>Research the context before polishing the screen.</p></article>
-        <article data-reveal><span>Shape</span><h2>Make complexity<br>feel obvious.</h2><p>Build hierarchy, systems and flows people can trust.</p></article>
-        <article data-reveal><span>Test</span><h2>Let the prototype<br>answer back.</h2><p>Learn through motion, feedback and iteration.</p></article>
-      </div>
-    </section>
-
-    <section class="skills-section">
-      <div class="skills-title" data-reveal>
-        <p class="eyebrow">Selected toolkit</p>
-        <h2>Things I’m<br>good at<span>.</span></h2>
-      </div>
-      <div class="skills-cloud" data-reveal>
-        <span>User research</span><span>Wireframing</span><span>Figma</span><span>Prototyping</span>
-        <span>Interaction design</span><span>Design systems</span><span>Visual design</span><span>Usability testing</span>
-        <span>Adobe Creative Suite</span><span>Framer</span><span>Gamification</span><span>HTML / CSS</span>
-      </div>
-    </section>
-
-    <section class="journey-section">
-      <div class="journey-intro">
-        <p class="eyebrow">Experience &amp; education</p>
-        <h2>Learning by<br><em>showing up.</em></h2>
-      </div>
-      <div class="journey-list">
-        <article class="journey-row" data-reveal>
-          <span class="journey-date">Apr 2026 — now</span>
-          <div><small>Experience</small><h3>Volunteer, Design XPO 2026</h3><p>MIT-WPU Design XPO · Pune, India</p></div>
-          <b>Connecting with designers, students and creative professionals while supporting a celebration of design thinking and innovation.</b>
-        </article>
-        <article class="journey-row" data-reveal>
-          <span class="journey-date">2024 — 2028</span>
-          <div><small>Education</small><h3>Bachelor of Design, UX/UI</h3><p>MIT World Peace University · Pune</p></div>
-          <b>Developing user-centred solutions through research, interaction design, visual systems and collaborative projects.</b>
-        </article>
-        <article class="journey-row" data-reveal>
-          <span class="journey-date">Completed</span>
-          <div><small>Education</small><h3>Science stream</h3><p>Central Board of Secondary Education</p></div>
-          <b>A foundation in analytical thinking that continues to shape how I approach design problems.</b>
-        </article>
-      </div>
-    </section>
-
-    <div class="award-card" data-reveal>
-      <p class="eyebrow">Honors &amp; awards</p>
-      <div class="award-number">03</div>
-      <div class="award-copy">
-        <p class="profile-label">MIT World Peace University / February 2026</p>
-        <h2>3rd Rank<br>Holder</h2>
-        <p>Recognised for outstanding first-year academic performance in the B.Des UX/UI Design program and a consistent level of excellence across coursework and design projects.</p>
-      </div>
-      <span class="award-note">First year<br>B.Des UX/UI</span>
+      </section>
     </div>
 
-    <!-- Pre-Footer CTA Banner -->
-    <section class="cta-banner-wrapper" data-reveal>
-      <div class="cta-banner">
-        <div class="cta-banner__content">
-          <h2 class="cta-banner__heading">
-            Let’s build<br>something people<br>remember
-          </h2>
-          <div class="cta-banner__email-giant">
-            shahrishi2020<span class="at-symbol">@</span>gmail.com
+    <!-- 3. APPROACH / PRINCIPLES -->
+    <section class="ly-about-sec">
+      <p class="ly-eyebrow">(03) HOW I APPROACH DESIGN</p>
+      <div class="ly-principles-grid">
+        <article class="ly-principle-card">
+          <small>01 · OBSERVE</small>
+          <h3>Start with the person.</h3>
+          <p>Research the context, motivations, and edge cases before polishing a single frame on screen.</p>
+        </article>
+        <article class="ly-principle-card">
+          <small>02 · SHAPE</small>
+          <h3>Make complexity feel obvious.</h3>
+          <p>Build sharp visual hierarchy, dependable component systems, and flows people trust at a glance.</p>
+        </article>
+        <article class="ly-principle-card">
+          <small>03 · TEST</small>
+          <h3>Let prototypes answer back.</h3>
+          <p>Learn rapidly through motion, tactile feedback, usability tests, and honest iteration.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. TOOLKIT (Deep Forest Green Division #1b4332) -->
+    <div class="ly-about-band--forest">
+      <section class="ly-about-sec">
+        <p class="ly-eyebrow">(04) SELECTED TOOLKIT</p>
+        <div class="ly-skills-grid">
+          <span class="ly-skill-pill">User Research</span>
+          <span class="ly-skill-pill">Wireframing</span>
+          <span class="ly-skill-pill">Figma</span>
+          <span class="ly-skill-pill">Prototyping</span>
+          <span class="ly-skill-pill">Interaction Design</span>
+          <span class="ly-skill-pill">Design Systems</span>
+          <span class="ly-skill-pill">Visual Design</span>
+          <span class="ly-skill-pill">Usability Testing</span>
+          <span class="ly-skill-pill">Adobe Creative Suite</span>
+          <span class="ly-skill-pill">Framer</span>
+          <span class="ly-skill-pill">Gamification</span>
+          <span class="ly-skill-pill">HTML / CSS / JS</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- 5. EXPERIENCE, EDUCATION & AWARD -->
+    <section class="ly-about-sec">
+      <p class="ly-eyebrow">(05) EXPERIENCE &amp; EDUCATION</p>
+      <div class="ly-journey-list">
+        <article class="ly-journey-row">
+          <span>APR 2026 — NOW</span>
+          <div>
+            <small>EXPERIENCE</small>
+            <h3>Volunteer, Design XPO 2026</h3>
+            <small>MIT-WPU Design XPO · Pune, India</small>
           </div>
-          <p class="cta-banner__sub">from early ideas to living interfaces.</p>
+          <p>Connecting with designers, students, and creative professionals while supporting a celebration of design thinking and interactive exhibits.</p>
+        </article>
+
+        <article class="ly-journey-row">
+          <span>2024 — 2028</span>
+          <div>
+            <small>EDUCATION</small>
+            <h3>Bachelor of Design, UX/UI</h3>
+            <small>MIT World Peace University · Pune</small>
+          </div>
+          <p>Developing user-centred solutions through research, interaction design, visual systems, and collaborative studio projects.</p>
+        </article>
+
+        <article class="ly-journey-row">
+          <span>COMPLETED</span>
+          <div>
+            <small>EDUCATION</small>
+            <h3>Science Stream</h3>
+            <small>Central Board of Secondary Education</small>
+          </div>
+          <p>A foundation in analytical problem-solving that continues to shape how I structure complex product flows.</p>
+        </article>
+      </div>
+
+      <div class="ly-award-banner">
+        <div class="ly-award-num">03</div>
+        <div>
+          <p class="ly-eyebrow">HONORS &amp; AWARDS · FEB 2026</p>
+          <h3>3rd Rank Holder — B.Des UX/UI Design</h3>
+          <p>Recognised by MIT World Peace University for outstanding first-year academic performance and consistent craft across coursework and design projects.</p>
         </div>
-        <div class="cta-banner__bottom">
-          <a href="mailto:shahrishi2020@gmail.com" class="cta-banner__arrow-btn" aria-label="Contact Rishi">
-            <span>&rarr;</span>
-          </a>
-          <a href="mailto:shahrishi2020@gmail.com" class="cta-banner__talk-link">
-            Let’s <u>talk</u>
-          </a>
-        </div>
+        <a class="ly-btn-ghost" href="assets/Rishi-Shah-CV.pdf" target="_blank" rel="noreferrer">VIEW CV &nearr;</a>
+      </div>
+    </section>
+
+    <!-- 6. WHAT'S NEXT CTA -->
+    <section class="ly-whats-next">
+      <p class="ly-eyebrow">(06) WHAT’S NEXT · OPEN TO INTERNSHIPS</p>
+      <h2>YOUR MOVE.</h2>
+      <p>Tell me what you’re building—or let’s explore how I can contribute to your design team.</p>
+      <div class="ly-whats-next__actions">
+        <a class="ly-btn-solid" href="work.html">EXPLORE MY WORK &nearr;</a>
+        <a class="ly-btn-ghost" href="mailto:shahrishi2020@gmail.com">SHAHRISHI2020@GMAIL.COM</a>
       </div>
     </section>
   </main>
 
-    <!-- Juan Mora Inspired Cinematic Footer (Acid Green Theme) -->
-    <footer id="contact" class="jm-site-footer">
-      <!-- Cinematic Background Layers -->
-      <div class="jm-footer-bg" aria-hidden="true">
-        <img class="jm-footer-bg-img" src="assets/rishi-portrait.jpg" alt="">
-      </div>
-      <div class="jm-footer-vignette" aria-hidden="true"></div>
-      <div class="jm-footer-screen-glow" aria-hidden="true"></div>
-      <div class="jm-footer-lamp" aria-hidden="true"></div>
-      <div class="jm-footer-grain" aria-hidden="true"></div>
-
-      <!-- Content -->
-      <div class="jm-footer-container">
-        <div class="jm-footer-top">
-          <div class="jm-footer-brand">
-            <span class="jm-fb-name">Rishi</span><span class="jm-fb-dot">&middot;</span><span class="jm-fb-name">Shah</span>
-          </div>
-          <div class="jm-footer-socials">
-            <a href="mailto:shahrishi2020@gmail.com">Email</a>
-            <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">Behance</a>
-          </div>
-        </div>
-
-        <div class="jm-footer-giant-name">
-          <span>Rishi</span>
-          <span>Shah</span>
-        </div>
-
-        <div class="jm-footer-bottom-bar">
-          <span>Student &amp; UI/UX Designer 2026</span>
-          <span>Based in Pune &middot; Open to Internships</span>
+  <!-- Red Architectural Full-Bleed Footer -->
+  <footer class="ly-footer">
+    <div class="ly-footer__grid">
+      <div class="ly-footer__col">
+        <div class="ly-footer__col-head"><span>SITEMAP</span><i class="ly-footer__sq" aria-hidden="true"></i></div>
+        <div class="ly-footer__links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="work.html">Work</a>
+          <a href="index.html#focus">Practice</a>
+          <a href="index.html#contact">Contact</a>
+          <a href="index.html#values">Values</a>
         </div>
       </div>
-    </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="js/about-page.js"></script>
-  <script src="js/emailjs-config.js"></script>
-  <script src="js/emailjs-contact.js"></script>
+      <div class="ly-footer__col">
+        <div class="ly-footer__col-head"><span>DETAILS</span><i class="ly-footer__sq" aria-hidden="true"></i></div>
+        <div class="ly-footer__links ly-footer__links--single">
+          <a href="mailto:shahrishi2020@gmail.com">shahrishi2020@gmail.com</a>
+          <a href="assets/Rishi-Shah-CV.pdf" target="_blank" rel="noreferrer">Download Resume (CV) &nearr;</a>
+          <span>Based in Pune, working globally</span>
+          <a href="index.html#contact">Open to internships &amp; projects</a>
+        </div>
+      </div>
+
+      <div class="ly-footer__col">
+        <div class="ly-footer__col-head"><span>SOCIALS</span><i class="ly-footer__sq" aria-hidden="true"></i></div>
+        <div class="ly-footer__links ly-footer__links--single">
+          <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">Behance</a>
+          <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="mailto:shahrishi2020@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ly-footer__wordmark">RISHI SHAH</div>
+
+    <div class="ly-footer__bottom">
+      <span>&copy;2026 RISHI SHAH</span>
+      <span>UI / UX &amp; BRAND DESIGNER</span>
+      <span>OPEN TO INTERNSHIPS</span>
+      <span>DESIGNED &amp; BUILT BY RISHI</span>
+    </div>
+  </footer>
+  </div>
+
+  <!-- Red Slide-Over Navigation Drawer -->
+  <div class="ly-drawer-backdrop" id="lyDrawerBackdrop"></div>
+  <aside class="ly-drawer" id="lyDrawer" aria-hidden="true" aria-label="Site navigation">
+    <div>
+      <div class="ly-drawer__top">
+        <button class="ly-close-btn" id="lyCloseBtn" type="button" aria-label="Close menu">
+          <span>CLOSE</span>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <nav class="ly-drawer__links" aria-label="Primary pages">
+        <a href="index.html">Home</a>
+        <a href="work.html">Work</a>
+        <a href="about.html" class="is-current" aria-current="page">About</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="ly-drawer__pill">&#10022; OPEN TO INTERNSHIPS</div>
+    </div>
+
+    <div class="ly-drawer__meta">
+      <div>
+        <p class="ly-drawer__label">BUSINESS ENQUIRY</p>
+        <div class="ly-drawer__contact">
+          <a href="mailto:shahrishi2020@gmail.com">E. shahrishi2020@gmail.com</a>
+          <a href="assets/Rishi-Shah-CV.pdf" target="_blank" rel="noreferrer">CV. Download Resume &nearr;</a>
+        </div>
+      </div>
+
+      <div>
+        <p class="ly-drawer__label">SOCIAL</p>
+        <div class="ly-drawer__socials">
+          <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">Behance</a>
+          <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="mailto:shahrishi2020@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js"></script>
+  <script src="js/lanyard-nav.js"></script>
+  <script src="js/lanyard-scroll.js"></script>
 </body>
+
 </html>

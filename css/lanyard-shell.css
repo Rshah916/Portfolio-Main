@@ -1,0 +1,765 @@
+/* ─────────────────────────────────────────────
+   Lanyard Design System — Original Rishi Palette Shell
+   Paper (#f4f1ea) + Ink (#191919) + Acid (#c7f380) + Forest (#2d6a4f)
+   ───────────────────────────────────────────── */
+
+:root {
+  --ly-bg: #0b0b0b;
+  --ly-surface: #131315;
+  --ly-paper: #f4f1ea;
+  --ly-paper-card: #161618;
+  --ly-paper-bright: #1c1c1f;
+  --ly-ink: #0b0b0b;
+  --ly-ink-deep: #0b0b0b;
+  --ly-ink-soft: #111113;
+  --ly-acid: #c7f380;
+  --ly-forest: #2d6a4f;
+  --ly-forest-deep: #1b4332;
+  --ly-muted: rgba(244, 241, 234, 0.58);
+  --ly-line: rgba(244, 241, 234, 0.13);
+  --ly-line-light: rgba(244, 241, 234, 0.14);
+  --ly-font-display: 'League Gothic', Impact, sans-serif;
+  --ly-font-sans: 'Geist', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ly-font-mono: 'Geist Mono', 'DM Mono', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ly-bg);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--ly-bg);
+  color: var(--ly-paper);
+  font-family: var(--ly-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Native Chromium GPU MPA View Transitions — Zoom-In to Next Page (1.15s, [0.22, 1, 0.36, 1]) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(root) {
+  animation-duration: 1.15s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root) {
+  transform-origin: 50% 50vh;
+  animation: lyVtExit 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  transform-origin: 50% 50vh;
+  animation: lyVtEnter 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+  z-index: 2;
+}
+
+::view-transition-group(ly-avatar),
+::view-transition-group(ly-menu) {
+  z-index: 100;
+  animation-duration: 0.45s;
+}
+
+::view-transition-old(ly-avatar),
+::view-transition-new(ly-avatar),
+::view-transition-old(ly-menu),
+::view-transition-new(ly-menu) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@keyframes lyVtExit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes lyVtEnter {
+  from {
+    clip-path: inset(12% 12% round 28px);
+    opacity: 0;
+    transform: scale(0.66);
+  }
+  to {
+    clip-path: inset(0% 0% round 0px);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Fallback CSS route transition + preloader bypass on internal navigation */
+html.ly-page-entering #siteLoader,
+html.ly-skip-loader #siteLoader {
+  display: none !important;
+}
+
+.ly-page-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+html.ly-page-entering .ly-page-stage {
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  transform-origin: 50% 50%;
+  clip-path: inset(12% 12% round 28px);
+  opacity: 0;
+  transform: scale(0.66);
+  will-change: transform, clip-path, opacity;
+}
+
+html.ly-page-entering.ly-page-entering-active .ly-page-stage {
+  clip-path: inset(0% 0% round 0px);
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.ly-page-exiting .ly-page-stage {
+  transform-origin: 50% var(--ly-exit-y, 50vh);
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+/* Subtle GPU-promoted film grain */
+.ly-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  opacity: 0.03;
+  transform: translateZ(0);
+  background-size: 160px 160px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Shared Mono Eyebrow */
+.ly-eyebrow {
+  margin: 0;
+  font-family: var(--ly-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ly-acid);
+}
+
+.ly-eyebrow--acid {
+  color: var(--ly-acid);
+}
+
+.ly-crosshair-divider {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 48px 0;
+  color: rgba(244, 241, 234, 0.55);
+  font-family: var(--ly-font-mono);
+  font-size: 14px;
+}
+
+.ly-crosshair-divider::before,
+.ly-crosshair-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--ly-line-light);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+}
+
+.ly-crosshair-divider i {
+  display: inline-block;
+  font-style: normal;
+  transform: rotate(-90deg) scale(0.6);
+  opacity: 0;
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 240ms,
+    opacity 0.65s ease 240ms;
+}
+
+.ly-crosshair-divider.is-revealed::before,
+.ly-crosshair-divider.is-revealed::after {
+  transform: scaleX(1);
+}
+
+.ly-crosshair-divider.is-revealed i {
+  transform: rotate(0deg) scale(1);
+  opacity: 1;
+}
+
+/* Pure GPU-Composited Delayed Zoom-In & Scroll Reveal Choreography (Framer ease [0.22, 1, 0.36, 1]) */
+.ly-reveal.ly-animating {
+  opacity: 0;
+  transform: translate3d(var(--ly-rx, 0px), var(--ly-ry, 34px), 0) scale(var(--ly-rs, 0.93));
+  transition:
+    opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--ly-delay, 0ms),
+    transform 1.18s cubic-bezier(0.22, 1, 0.36, 1) var(--ly-delay, 0ms) !important;
+}
+
+.ly-reveal.ly-animating.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Inner card media counter-zoom settle (Framer bento zoom-in signature) */
+.ly-bento-card.ly-animating img,
+.ly-note-media.ly-animating img {
+  transform: scale(1.14);
+  transition:
+    transform 1.3s cubic-bezier(0.22, 1, 0.36, 1) var(--ly-delay, 0ms),
+    filter 0.35s ease !important;
+}
+
+.ly-bento-card.ly-animating.is-revealed img,
+.ly-note-media.ly-animating.is-revealed img {
+  transform: scale(1);
+}
+
+.ly-footer__wordmark.ly-reveal.ly-animating {
+  --ly-ry: 50px;
+  --ly-rs: 0.9;
+}
+
+/* Post-preloader Hero Entrance & Portrait Zoom Settle */
+.ly-hero-stag.ly-animating {
+  opacity: 0;
+  transform: translate3d(0, var(--ly-ry, 30px), 0) scale(var(--ly-rs, 0.94));
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--ly-delay, 0ms),
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--ly-delay, 0ms) !important;
+}
+
+.ly-hero-stag.ly-animating.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.ly-hero-zoom.ly-animating {
+  opacity: 0.25;
+  transform: scale(1.1);
+  transition:
+    opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--ly-delay, 0ms),
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--ly-delay, 0ms) !important;
+}
+
+.ly-hero-zoom.ly-animating.is-revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ly-hero-clip.ly-animating {
+  opacity: 0;
+  clip-path: inset(100% 0 var(--strip-bot, 0%) 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--ly-delay, 0ms),
+    clip-path 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--ly-delay, 0ms) !important;
+  will-change: opacity, clip-path;
+}
+
+.ly-hero-clip.ly-animating.is-revealed {
+  opacity: 1;
+  clip-path: inset(0% 0 var(--strip-bot, 0%) 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  html.ly-page-entering .ly-page-stage,
+  html.ly-page-entering.ly-page-entering-active .ly-page-stage,
+  html.ly-page-exiting .ly-page-stage {
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    transform: none;
+    opacity: 1;
+    transition: none !important;
+  }
+  .ly-reveal.ly-animating,
+  .ly-hero-stag.ly-animating,
+  .ly-hero-clip.ly-animating,
+  .ly-hero-zoom.ly-animating,
+  .ly-bento-card.ly-animating img,
+  .ly-note-media.ly-animating img {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+    transition: none !important;
+  }
+  .ly-crosshair-divider::before,
+  .ly-crosshair-divider::after,
+  .ly-crosshair-divider i {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* Top-left Persistent Illustrated Avatar Sticker */
+.ly-avatar-home {
+  view-transition-name: ly-avatar;
+  position: fixed;
+  top: 24px;
+  left: 34px;
+  z-index: 80;
+  width: 54px;
+  height: 54px;
+  border-radius: 0;
+  overflow: visible;
+  border: none;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  box-shadow: none;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ly-avatar-home img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 14px rgba(25, 25, 25, 0.38));
+}
+
+.ly-avatar-home:hover {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+/* Top-right Persistent MENU Pill (High contrast over both #191919 and #f4f1ea) */
+.ly-menu-btn {
+  view-transition-name: ly-menu;
+  position: fixed;
+  top: 26px;
+  right: 36px;
+  z-index: 90;
+  height: 44px;
+  padding: 0 22px 0 26px;
+  border-radius: 100px;
+  border: 1px solid var(--ly-acid);
+  background: rgba(11, 11, 11, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ly-acid);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  font-family: var(--ly-font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.ly-menu-btn:hover {
+  background: var(--ly-acid);
+  border-color: var(--ly-ink);
+  color: var(--ly-ink);
+  transform: translateY(-1px);
+}
+
+.ly-menu-btn__bars {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 18px;
+}
+
+.ly-menu-btn__bars i {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+}
+
+/* Slide-Over Acid-Lime Navigation Drawer */
+.ly-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(25, 25, 25, 0.52);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.ly-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ly-drawer {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 120;
+  width: min(444px, calc(100vw - 28px));
+  background: var(--ly-acid);
+  color: var(--ly-ink);
+  border: 1.5px solid var(--ly-ink);
+  border-radius: 10px;
+  padding: 28px 36px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: translateX(calc(100% + 28px));
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-y: auto;
+}
+
+.ly-drawer.is-open {
+  transform: translateX(0);
+}
+
+.ly-drawer.ly-drawer--instant,
+.ly-drawer-backdrop.ly-drawer--instant {
+  transition: none !important;
+}
+
+.ly-drawer__top {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.ly-close-btn {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 100px;
+  border: none;
+  background: var(--ly-ink);
+  color: var(--ly-acid);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-family: var(--ly-font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.ly-close-btn:hover {
+  transform: scale(1.03);
+  background: #000000;
+}
+
+.ly-drawer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 26px;
+}
+
+.ly-drawer__links a {
+  color: var(--ly-ink);
+  text-decoration: none;
+  font-family: var(--ly-font-sans);
+  font-size: clamp(38px, 5vw, 52px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ly-drawer.is-open .ly-drawer__links a {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.ly-drawer.is-open .ly-drawer__links a:nth-child(1) { transition-delay: 80ms; }
+.ly-drawer.is-open .ly-drawer__links a:nth-child(2) { transition-delay: 145ms; }
+.ly-drawer.is-open .ly-drawer__links a:nth-child(3) { transition-delay: 210ms; }
+.ly-drawer.is-open .ly-drawer__links a:nth-child(4) { transition-delay: 275ms; }
+
+.ly-drawer.is-open .ly-drawer__links a:hover,
+.ly-drawer.is-open .ly-drawer__links a.is-current {
+  transform: translate3d(8px, 0, 0);
+  opacity: 0.72;
+  transition-delay: 0ms;
+}
+
+.ly-drawer__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  padding: 8px 16px;
+  border-radius: 100px;
+  border: 1px solid rgba(25, 25, 25, 0.55);
+  font-family: var(--ly-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+.ly-drawer__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.ly-drawer__label {
+  margin: 0 0 10px;
+  font-family: var(--ly-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(25, 25, 25, 0.65);
+}
+
+.ly-drawer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ly-drawer__contact a {
+  color: var(--ly-ink);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.ly-drawer__contact a:hover {
+  text-decoration: underline;
+}
+
+.ly-drawer__socials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+}
+
+.ly-drawer__socials a {
+  color: var(--ly-ink);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.ly-drawer__socials a:hover {
+  text-decoration: underline;
+}
+
+/* Acid-Lime Full-Bleed Architectural Footer */
+.ly-footer {
+  background: var(--ly-acid);
+  color: var(--ly-ink);
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid var(--ly-ink);
+  position: relative;
+  z-index: 20;
+}
+
+.ly-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--ly-ink);
+}
+
+.ly-footer__col {
+  padding: 24px 28px 34px;
+  border-right: 1px solid var(--ly-ink);
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ly-footer__col:last-child {
+  border-right: none;
+}
+
+.ly-footer__col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--ly-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ly-footer__sq {
+  width: 7px;
+  height: 7px;
+  background: var(--ly-ink);
+  display: inline-block;
+}
+
+.ly-footer__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+  margin-top: 64px;
+}
+
+.ly-footer__links--single {
+  grid-template-columns: 1fr;
+}
+
+.ly-footer__links a,
+.ly-footer__links span {
+  color: var(--ly-ink);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.ly-footer__links a:hover {
+  text-decoration: underline;
+}
+
+.ly-footer__wordmark {
+  padding: 24px 24px 12px;
+  font-family: var(--ly-font-display);
+  font-size: clamp(86px, 21.8vw, 330px);
+  line-height: 0.82;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: var(--ly-ink);
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.ly-footer__bottom {
+  border-top: 1px solid var(--ly-ink);
+  padding: 18px 28px 22px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  font-family: var(--ly-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ly-footer__bottom span:nth-child(4) {
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .ly-avatar-home {
+    top: 18px;
+    left: 18px;
+    width: 44px;
+    height: 44px;
+  }
+  .ly-menu-btn {
+    top: 18px;
+    right: 18px;
+    height: 40px;
+    padding: 0 16px;
+    font-size: 12px;
+  }
+  .ly-footer__grid {
+    grid-template-columns: 1fr;
+  }
+  .ly-footer__col {
+    border-right: none;
+    border-bottom: 1px solid var(--ly-ink);
+    min-height: auto;
+    padding: 20px;
+  }
+  .ly-footer__col:last-child {
+    border-bottom: none;
+  }
+  .ly-footer__links {
+    margin-top: 28px;
+  }
+  .ly-footer__bottom {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 16px 20px;
+  }
+  .ly-footer__bottom span:nth-child(4) {
+    text-align: left;
+  }
+}
+
+@media (max-width: 540px) {
+  .ly-drawer {
+    top: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: calc(100vw - 20px);
+    padding: 20px 22px 28px;
+  }
+  .ly-drawer__socials {
+    grid-template-columns: 1fr;
+  }
+  .ly-footer__wordmark {
+    padding: 18px 12px 10px;
+    font-size: clamp(64px, 21vw, 130px);
+  }
+  .ly-footer__bottom {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}

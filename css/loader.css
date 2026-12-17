@@ -1,0 +1,116 @@
+/* ─────────────────────────────────────────────
+   Minimalist Project-Reel Preloader ("Welcome to my world")
+   Inspired by kaimarlow.framer.website — centered image stack reel,
+   editorial hairline progress + cubic curtain lift
+   ───────────────────────────────────────────── */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #0b0b0b;
+  color: #f4f1ea;
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  transform: translate3d(0, 0%, 0);
+  transition: transform 0.92s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+  pointer-events: all;
+}
+
+.loader.is-exiting {
+  transform: translate3d(0, -100%, 0);
+  pointer-events: none;
+}
+
+.loader.is-finished {
+  display: none;
+}
+
+.loader-stage {
+  width: clamp(270px, 34vw, 440px);
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.loader.is-content-exiting .loader-stage {
+  opacity: 0;
+  transform: translate3d(0, -12px, 0) scale(0.985);
+}
+
+.loader-reel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #101012;
+  border: 1px solid rgba(244, 241, 234, 0.14);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72);
+}
+
+.loader-reel img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.loader-meta {
+  margin-top: 11px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  font-family: 'Geist', sans-serif;
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: #f4f1ea;
+}
+
+.loader-welcome {
+  white-space: nowrap;
+}
+
+.loader-line {
+  position: relative;
+  height: 1px;
+  flex-grow: 1;
+  margin: 0 11px;
+  background: rgba(244, 241, 234, 0.22);
+  overflow: hidden;
+}
+
+.loader-line i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: #c7f380;
+  display: block;
+}
+
+.loader-percent {
+  font-family: 'Geist Mono', monospace;
+  font-size: clamp(11px, 0.92vw, 13px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: #c7f380;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    transition-duration: 0.25s;
+  }
+  .loader-stage {
+    transition-duration: 0.15s;
+  }
+}

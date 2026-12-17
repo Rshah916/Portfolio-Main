@@ -4,183 +4,149 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Rishi Shah — open Behance case studies, GitHub projects, and Figma experiments.">
-  <title>Open Work | Rishi Shah</title>
+  <meta name="description" content="Selected Work — Rishi Shah. Drag, scroll, or use the arrow keys to explore 18 UX case studies, web designs, and Figma prototypes.">
+  <title>Work — Rishi Shah</title>
   <link rel="icon" href="assets/rs-logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/footer-connect.css">
-  <link rel="stylesheet" href="css/juan-nav.css">
-  <link rel="stylesheet" href="css/work-archive.css">
-  <link rel="stylesheet" href="css/cta-banner.css">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&family=League+Gothic&display=swap" rel="stylesheet">
+  <script>if(sessionStorage.getItem('ly_nav_vt')==='1'){document.documentElement.classList.add('ly-skip-loader');}if(sessionStorage.getItem('ly_page_enter')==='1'){document.documentElement.classList.add('ly-page-entering');}</script>
+  <link rel="stylesheet" href="css/lanyard-shell.css">
+  <link rel="stylesheet" href="css/lanyard-work.css">
 </head>
 
-<body class="archive-body work-launch-body">
-  <div class="grain"></div>
+<body class="ly-work-body">
+  <div class="ly-grain" aria-hidden="true"></div>
+  <!-- Persistent Home Avatar + Header -->
+  <a class="ly-avatar-home" href="index.html" aria-label="Home">
+    <img src="assets/rishi-avatar.png" alt="Rishi Shah illustrated avatar">
+  </a>
 
-  <header class="nav">
-    <a class="wordmark magnetic" href="index.html"><span class="wm-text">Rishi</span><span class="wm-dot">·</span><span class="wm-text">Shah</span></a>
-    <nav class="jm-pill" aria-label="Main navigation">
-      <span class="jm-indicator" aria-hidden="true"></span>
-      <a href="about.html">About</a>
-      <a class="jm-home" href="index.html" aria-label="Home"><img src="assets/rs-logo.svg" alt=""></a>
-      <a href="work.html" class="is-current" aria-current="page">Work</a>
-    </nav>
-    <div class="jm-social">
-      <a href="assets/Rishi-Shah-CV.pdf" target="_blank" rel="noreferrer">Resume</a>
-      <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer">in</a>
-      <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">Gh</a>
-      <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">Be</a>
-    </div>
+  <div class="ly-page-stage" id="lyPageStage">
+  <header class="ly-work-header">
+    <h1>SELECTED WORK</h1>
+    <p>19 PROJECTS — 2024–2026</p>
+    <span class="ly-work-dot" aria-hidden="true"></span>
   </header>
 
-  <main class="launch-main">
-    <section class="launch-hero">
-      <p class="eyebrow">Work Selector / Dial A Project</p>
-      <h1>It’s time to call<br>for a work upgrade.</h1>
-      <p>Click or spin any slot on the rotary dial below to inspect case studies, personal projects, Figma prototypes, and code builds.</p>
-    </section>
+  <!-- Persistent Top-Right MENU Button -->
+  <button class="ly-menu-btn" id="lyMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lyDrawer">
+    <span>MENU</span>
+    <span class="ly-menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+  </button>
 
-    <!-- Rotary Phone Dialer Hero Section -->
-    <section class="rotary-section" aria-label="Rotary Phone Project Selector">
-      <div class="rotary-split-layout">
-        <!-- Cinematic Projector Light Beam -->
-        <div class="projector-light-beam" aria-hidden="true"></div>
+  <!-- Centered Moody Portrait Backdrop -->
+  <div class="ly-work-backdrop" aria-hidden="true">
+    <img class="ly-work-backdrop__img" src="assets/rishi-hero-bg.jpg" alt="">
+  </div>
 
-        <!-- Left Side: Rotary Phone Dialer Wheel -->
-        <div class="rotary-dial-stage">
-          <div class="rotary-wheel-outer">
-            <div class="rotary-wheel" id="rotaryWheel">
-              <!-- 12 Project Cutout Holes -->
-              <div class="rotary-hole is-active" data-index="0">
-                <span class="rotary-hole-num">01</span>
-                <img src="assets/case-saucer.png" alt="Saucer">
-              </div>
-              <div class="rotary-hole" data-index="1">
-                <span class="rotary-hole-num">02</span>
-                <img src="assets/case-fintech.png" alt="Fintech">
-              </div>
-              <div class="rotary-hole" data-index="2">
-                <span class="rotary-hole-num">03</span>
-                <img src="assets/case-nuccad.png" alt="Nuccad">
-              </div>
-              <div class="rotary-hole" data-index="3">
-                <span class="rotary-hole-num">04</span>
-                <img src="assets/case-pulse.png" alt="Pulse Watch">
-              </div>
-              <div class="rotary-hole" data-index="4">
-                <span class="rotary-hole-num">05</span>
-                <img src="assets/case-fitedge.png" alt="FitEdge">
-              </div>
-              <div class="rotary-hole" data-index="5">
-                <span class="rotary-hole-num">06</span>
-                <img src="assets/landing-tattoo.png" alt="Tattoo Saloon">
-              </div>
-              <div class="rotary-hole" data-index="6">
-                <span class="rotary-hole-num">07</span>
-                <img src="assets/landing-plant.png" alt="Plant Haven">
-              </div>
-              <div class="rotary-hole" data-index="7">
-                <span class="rotary-hole-num">08</span>
-                <img src="assets/landing-shoe.png" alt="Shoe Website">
-              </div>
-              <div class="rotary-hole" data-index="8">
-                <span class="rotary-hole-num">09</span>
-                <img src="assets/landing-02.png" alt="More Minimalist">
-              </div>
-              <div class="rotary-hole" data-index="9">
-                <span class="rotary-hole-num">10</span>
-                <img src="assets/landing-03.png" alt="Collect More">
-              </div>
-              <div class="rotary-hole" data-index="10">
-                <span class="rotary-hole-num">11</span>
-                <img src="assets/landing-02.png" alt="Parallax Website">
-              </div>
-              <div class="rotary-hole" data-index="11">
-                <span class="rotary-hole-num">12</span>
-                <img src="assets/case-pulse.png" alt="Stream Redesign">
-              </div>
-            </div>
-          </div>
-
-          <!-- Central Display Screen -->
-          <div class="rotary-center-display">
-            <h3 id="rotaryDisplayHeading">Saucer — Smarter Cooking Companion</h3>
-            <p id="rotaryDisplaySub">01 / UX Case Study</p>
-          </div>
-
-          <!-- Finger Stop Hook -->
-          <div class="rotary-stop-hook" aria-hidden="true"></div>
-        </div>
-
-        <!-- Right Side: Selected Project Details/Preview Card -->
-        <div id="rotaryActiveCard" class="rotary-active-container"></div>
-      </div>
-    </section>
-
-    <!-- Pre-Footer CTA Banner -->
-    <section class="cta-banner-wrapper" data-reveal>
-      <div class="cta-banner">
-        <div class="cta-banner__content">
-          <h2 class="cta-banner__heading">
-            Let’s build<br>something people<br>remember
-          </h2>
-          <div class="cta-banner__email-giant">
-            shahrishi2020<span class="at-symbol">@</span>gmail.com
-          </div>
-          <p class="cta-banner__sub">from early ideas to living interfaces.</p>
-        </div>
-        <div class="cta-banner__bottom">
-          <a href="mailto:shahrishi2020@gmail.com" class="cta-banner__arrow-btn" aria-label="Contact Rishi">
-            <span>&rarr;</span>
-          </a>
-          <a href="mailto:shahrishi2020@gmail.com" class="cta-banner__talk-link">
-            Let’s <u>talk</u>
-          </a>
-        </div>
-      </div>
-    </section>
+  <!-- Interactive Draggable 2D Spatial Canvas -->
+  <div class="ly-work-cursor" id="lyWorkCursor" aria-hidden="true"></div>
+  <main class="ly-canvas-viewport" id="lyCanvasViewport" aria-label="Project canvas. Drag, scroll or use the arrow keys to explore.">
+    <div class="ly-canvas-stage" id="lyCanvasStage"></div>
   </main>
 
-  <!-- Juan Mora Inspired Cinematic Footer -->
-  <footer id="contact" class="jm-site-footer">
-    <div class="jm-footer-bg" aria-hidden="true">
-      <img class="jm-footer-bg-img" src="assets/rishi-portrait.jpg" alt="">
+  <!-- Bottom HUD -->
+  <div class="ly-work-hud">
+    <div class="ly-work-filters" role="group" aria-label="Filter projects">
+      <button class="ly-filter-chip is-active" type="button" data-filter="all">All (19)</button>
+      <button class="ly-filter-chip" type="button" data-filter="ux">Case Studies</button>
+      <button class="ly-filter-chip" type="button" data-filter="web">Websites</button>
+      <button class="ly-filter-chip" type="button" data-filter="hero">Hero UI</button>
     </div>
-    <div class="jm-footer-vignette" aria-hidden="true"></div>
-    <div class="jm-footer-screen-glow" aria-hidden="true"></div>
-    <div class="jm-footer-lamp" aria-hidden="true"></div>
-    <div class="jm-footer-grain" aria-hidden="true"></div>
 
-    <div class="jm-footer-container">
-      <div class="jm-footer-top">
-        <div class="jm-footer-brand">
-          <span class="jm-fb-name">Rishi</span><span class="jm-fb-dot">&middot;</span><span class="jm-fb-name">Shah</span>
+    <span class="ly-drag-hint">DRAG TO EXPLORE</span>
+
+    <button class="ly-recenter-btn" id="lyRecenterBtn" type="button">Center Canvas</button>
+  </div>
+  </div>
+
+  <!-- Case Study Detail Modal -->
+  <section class="ly-case-modal" id="lyCaseModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lyCaseTitle">
+    <div class="ly-case-modal__top">
+      <button class="ly-case-back" id="lyCaseBack" type="button">&larr; ALL WORK</button>
+      <button class="ly-case-close-pill" id="lyCaseClose" type="button">CLOSE &times;</button>
+    </div>
+
+    <div class="ly-case-body">
+      <div class="ly-case-hero">
+        <p class="ly-eyebrow" id="lyCaseCategory"></p>
+        <h2 id="lyCaseTitle"></h2>
+        <p id="lyCaseSummary"></p>
+      </div>
+
+      <div class="ly-case-specs" id="lyCaseSpecs"></div>
+
+      <div class="ly-case-media" id="lyCaseMedia"></div>
+
+      <div class="ly-case-sections">
+        <div class="ly-case-row">
+          <p class="ly-eyebrow">(01) CHALLENGE</p>
+          <p id="lyCaseChallenge"></p>
         </div>
-        <div class="jm-footer-socials">
-          <a href="mailto:shahrishi2020@gmail.com">Email</a>
+        <div class="ly-case-row">
+          <p class="ly-eyebrow">(02) APPROACH</p>
+          <p id="lyCaseApproach"></p>
+        </div>
+        <div class="ly-case-row">
+          <p class="ly-eyebrow">(03) OUTCOME</p>
+          <p id="lyCaseOutcome"></p>
+        </div>
+      </div>
+
+      <div class="ly-case-actions" id="lyCaseActions"></div>
+
+      <div class="ly-case-next">
+        <p class="ly-eyebrow">(04) NEXT PROJECT</p>
+        <button class="ly-case-next__btn" id="lyCaseNextBtn" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Red Slide-Over Navigation Drawer -->
+  <div class="ly-drawer-backdrop" id="lyDrawerBackdrop"></div>
+  <aside class="ly-drawer" id="lyDrawer" aria-hidden="true" aria-label="Site navigation">
+    <div>
+      <div class="ly-drawer__top">
+        <button class="ly-close-btn" id="lyCloseBtn" type="button" aria-label="Close menu">
+          <span>CLOSE</span>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <nav class="ly-drawer__links" aria-label="Primary pages">
+        <a href="index.html">Home</a>
+        <a href="work.html" class="is-current" aria-current="page">Work</a>
+        <a href="about.html">About</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="ly-drawer__pill">&#10022; OPEN TO INTERNSHIPS</div>
+    </div>
+
+    <div class="ly-drawer__meta">
+      <div>
+        <p class="ly-drawer__label">BUSINESS ENQUIRY</p>
+        <div class="ly-drawer__contact">
+          <a href="mailto:shahrishi2020@gmail.com">E. shahrishi2020@gmail.com</a>
+          <a href="assets/Rishi-Shah-CV.pdf" target="_blank" rel="noreferrer">CV. Download Resume &nearr;</a>
+        </div>
+      </div>
+
+      <div>
+        <p class="ly-drawer__label">SOCIAL</p>
+        <div class="ly-drawer__socials">
           <a href="https://www.linkedin.com/in/rishi-shah-89b1b3341/" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">GitHub</a>
           <a href="https://www.behance.net/rishishah11" target="_blank" rel="noreferrer">Behance</a>
+          <a href="https://github.com/Rshah916" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="mailto:shahrishi2020@gmail.com">Email</a>
         </div>
       </div>
-
-      <div class="jm-footer-giant-name">
-        <span>Rishi</span>
-        <span>Shah</span>
-      </div>
-
-      <div class="jm-footer-bottom-bar">
-        <span>Student &amp; UI/UX Designer 2026</span>
-        <span>Based in Pune &middot; Open to Internships</span>
-      </div>
     </div>
-  </footer>
+  </aside>
 
-  <script src="js/about-page.js"></script>
-  <script src="js/rotary-dial.js"></script>
+  <script src="js/lanyard-nav.js"></script>
+  <script src="js/lanyard-work.js"></script>
 </body>
 
 </html>
