@@ -74,6 +74,7 @@ body.ly-work-body {
   display: grid;
   place-items: center;
   overflow: hidden;
+  contain: strict;
 }
 
 .ly-work-backdrop__img {
@@ -83,6 +84,7 @@ body.ly-work-body {
   object-position: center 22%;
   opacity: 0.48;
   filter: blur(2px) contrast(1.12);
+  transform: translateZ(0);
 }
 
 .ly-work-backdrop::before {
@@ -149,6 +151,7 @@ body.ly-work-body {
   overflow: hidden;
   cursor: grab;
   touch-action: none;
+  contain: strict;
 }
 
 .ly-canvas-viewport.is-dragging {
@@ -162,6 +165,7 @@ body.ly-work-body {
   width: 4360px;
   height: 2920px;
   transform-origin: 0 0;
+  backface-visibility: hidden;
   will-change: transform;
 }
 
@@ -172,22 +176,27 @@ body.ly-work-body {
   overflow: hidden;
   background: var(--ly-surface);
   border: 1px solid rgba(244, 241, 234, 0.1);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.46);
   cursor: pointer;
   text-decoration: none;
   display: block;
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--edge-scale, 1));
+  contain: layout style paint;
+  backface-visibility: hidden;
+  transform: translateZ(0) scale(var(--edge-scale, 1));
   opacity: 0;
   transition:
-    left 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    top 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease,
-    box-shadow 0.25s ease,
-    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.25s ease;
-  will-change: transform, filter, box-shadow;
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ly-canvas-stage.is-rearranging .ly-project-tile {
+  transition:
+    left 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .ly-project-tile.is-entered {
@@ -198,17 +207,13 @@ body.ly-work-body {
   display: none !important;
 }
 
-/* Velocity chromatic optical dispersion layer (from video 00:13-00:16) */
 .ly-project-tile img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   pointer-events: none;
   transform: scale(1);
-  filter:
-    drop-shadow(calc(var(--rgb-shift, 0px) * -1) 0 0 rgba(0, 210, 255, 0.48))
-    drop-shadow(var(--rgb-shift, 0px) 0 0 rgba(255, 50, 80, 0.42));
-  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.18s ease-out;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ly-project-tile::after {

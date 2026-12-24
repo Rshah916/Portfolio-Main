@@ -20,7 +20,7 @@
   const HERO_DARK_SRC = 'assets/rishi-hero-bg.jpg';
   const HERO_LIGHT_SRC = 'assets/rishi-hero-bg-light.jpg';
 
-  [HERO_DARK_SRC, HERO_LIGHT_SRC].forEach((src) => {
+  [HERO_DARK_SRC, HERO_LIGHT_SRC, 'assets/lanyard-silk-coffee.jpg'].forEach((src) => {
     const preload = new Image();
     preload.src = src;
   });

@@ -451,13 +451,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  function thumbSrc(imgPath) {
+    const file = imgPath.split('/').pop().replace(/\.png$/i, '.webp');
+    return `assets/thumbs/${file}`;
+  }
+
+  let vw = window.innerWidth;
+  let vh = window.innerHeight;
+
   function isGridMode() {
-    return window.innerWidth <= 768;
+    return vw <= 768;
   }
 
   function getScale() {
-    if (window.innerWidth <= 960) return 0.66;
-    if (window.innerWidth <= 1280) return 0.84;
+    if (vw <= 960) return 0.66;
+    if (vw <= 1280) return 0.84;
     return 1;
   }
 
@@ -467,7 +475,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let stageW = activeConfig.w * canvasScale;
   let stageH = activeConfig.h * canvasScale;
 
-  // Render project tiles
+  // Render project tiles with lightweight GPU-friendly WebP thumbnails
   stage.innerHTML = projects.map((p, idx) => `
     <article
       class="ly-project-tile"
@@ -478,7 +486,7 @@ document.addEventListener('DOMContentLoaded', () => {
       role="button"
       aria-label="Open ${p.title} case study"
     >
-      <img src="${p.img}" alt="${p.title}" loading="lazy">
+      <img src="${thumbSrc(p.img)}" alt="${p.title}" decoding="async">
       <div class="ly-project-tile__meta">
         <div>
           <small>${p.num} · ${p.category}</small>
@@ -490,6 +498,7 @@ document.addEventListener('DOMContentLoaded', () => {
   `).join('');
 
   const tiles = Array.from(stage.querySelectorAll('.ly-project-tile'));
+  const tileCache = projects.map(() => ({ scale: '', opacity: '', hidden: false, cx: 0, cy: 0 }));
   const cursorDot = document.getElementById('lyWorkCursor');
   const headerSub = document.querySelector('.ly-work-header p');
   const zoomOutBtn = document.getElementById('lyZoomOutBtn');
@@ -498,12 +507,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Reveal tiles fast so zoomed-in page transitions show large cards immediately
   tiles.forEach((tile, idx) => {
-    setTimeout(() => tile.classList.add('is-entered'), Math.min(160, idx * 10));
+    setTimeout(() => tile.classList.add('is-entered'), Math.min(120, idx * 8));
   });
 
-  // Custom trailing cursor dot (from video)
+  // Custom trailing cursor dot — wakes on pointermove, sleeps when settled
   if (cursorDot && window.matchMedia('(pointer: fine)').matches) {
     let cx = -100, cy = -100, tx = -100, ty = -100;
+    let cursorRaf = 0;
+
+    function moveCursor() {
+      cx += (tx - cx) * 0.28;
+      cy += (ty - cy) * 0.28;
+      cursorDot.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      if (Math.abs(tx - cx) > 0.25 || Math.abs(ty - cy) > 0.25) {
+        cursorRaf = requestAnimationFrame(moveCursor);
+      } else {
+        cursorRaf = 0;
+      }
+    }
+
     document.addEventListener('pointermove', (e) => {
       tx = e.clientX;
       ty = e.clientY;
@@ -511,20 +533,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const overTile = e.target && e.target.closest ? e.target.closest('.ly-project-tile') : null;
       if (overTile && !overTile.classList.contains('is-filtered-out')) {
         cursorDot.classList.add('is-hovering');
-        cursorDot.textContent = 'VIEW';
+        if (cursorDot.textContent !== 'VIEW') cursorDot.textContent = 'VIEW';
       } else {
         cursorDot.classList.remove('is-hovering');
-        cursorDot.textContent = '';
+        if (cursorDot.textContent !== '') cursorDot.textContent = '';
       }
-    });
+      if (!cursorRaf) cursorRaf = requestAnimationFrame(moveCursor);
+    }, { passive: true });
     document.addEventListener('pointerleave', () => cursorDot.classList.remove('is-active'));
-
-    (function moveCursor() {
-      cx += (tx - cx) * 0.22;
-      cy += (ty - cy) * 0.22;
-      cursorDot.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
-      requestAnimationFrame(moveCursor);
-    })();
   }
 
   function getTileCoords(p) {
@@ -548,6 +564,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tiles.forEach((tile, idx) => {
         const p = projects[idx];
         const matches = activeFilter === 'all' || p.filter === activeFilter;
+        tileCache[idx].hidden = !matches;
         tile.classList.toggle('is-filtered-out', !matches);
         tile.style.left = '';
         tile.style.top = '';
@@ -555,9 +572,8 @@ document.addEventListener('DOMContentLoaded', () => {
         tile.style.height = '';
         tile.style.removeProperty('--edge-scale');
         tile.style.removeProperty('--edge-opacity');
-        tile.style.removeProperty('--rx');
-        tile.style.removeProperty('--ry');
-        tile.style.removeProperty('--rgb-shift');
+        tileCache[idx].scale = '';
+        tileCache[idx].opacity = '';
       });
       return;
     }
@@ -569,12 +585,15 @@ document.addEventListener('DOMContentLoaded', () => {
     tiles.forEach((tile, idx) => {
       const p = projects[idx];
       const matches = activeFilter === 'all' || p.filter === activeFilter;
+      tileCache[idx].hidden = !matches;
       if (!matches) {
         tile.classList.add('is-filtered-out');
         return;
       }
       tile.classList.remove('is-filtered-out');
       const coords = getTileCoords(p);
+      tileCache[idx].cx = (coords.x + p.w * 0.5) * canvasScale;
+      tileCache[idx].cy = (coords.y + p.h * 0.5) * canvasScale;
       tile.style.left = `${Math.round(coords.x * canvasScale)}px`;
       tile.style.top = `${Math.round(coords.y * canvasScale)}px`;
       tile.style.width = `${Math.round(p.w * canvasScale)}px`;
@@ -664,7 +683,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function setZoom(nextZoom, anchorX = window.innerWidth * 0.5, anchorY = window.innerHeight * 0.5) {
+  function setZoom(nextZoom, anchorX = vw * 0.5, anchorY = vh * 0.5) {
     const minZoom = Math.max(0.2, getFitState().zoom * 0.88);
     const clampedZoom = Math.max(minZoom, Math.min(1.45, nextZoom));
     const ratio = clampedZoom / targetZoom;
@@ -676,6 +695,7 @@ document.addEventListener('DOMContentLoaded', () => {
     velocity.y = 0;
     clampTarget();
     syncZoomUI();
+    wakeAnimate();
   }
 
   function toggleFitAll(forceState) {
@@ -694,12 +714,30 @@ document.addEventListener('DOMContentLoaded', () => {
       isFitMode = false;
     }
     syncZoomUI();
+    wakeAnimate();
+  }
+
+  const keysHeld = new Set();
+  let animRaf = 0;
+  let forceTileSync = true;
+
+  function wakeAnimate() {
+    if (!animRaf) {
+      animRaf = requestAnimationFrame(animate);
+    }
   }
 
   function animate() {
-    if (isGridMode()) {
-      requestAnimationFrame(animate);
-      return;
+    animRaf = 0;
+    if (isGridMode()) return;
+
+    if (keysHeld.size > 0 && !(modal && modal.classList.contains('is-open'))) {
+      const keySpeed = 18;
+      if (keysHeld.has('ArrowLeft')) target.x += keySpeed;
+      if (keysHeld.has('ArrowRight')) target.x -= keySpeed;
+      if (keysHeld.has('ArrowUp')) target.y += keySpeed;
+      if (keysHeld.has('ArrowDown')) target.y -= keySpeed;
+      clampTarget();
     }
 
     if (!isDragging) {
@@ -712,50 +750,63 @@ document.addEventListener('DOMContentLoaded', () => {
       clampTarget();
     }
 
-    const prevX = current.x;
-    const prevY = current.y;
-    current.x += (target.x - current.x) * 0.16;
-    current.y += (target.y - current.y) * 0.16;
-    currentZoom += (targetZoom - currentZoom) * 0.16;
+    const lerp = isDragging ? 0.42 : 0.16;
+    const dxTarget = target.x - current.x;
+    const dyTarget = target.y - current.y;
+    const dzTarget = targetZoom - currentZoom;
 
-    const frameVx = current.x - prevX;
-    const frameVy = current.y - prevY;
-    const speed = Math.hypot(frameVx, frameVy);
-    const rgbShift = Math.min(7.5, speed * 0.26);
-    const tiltY = Math.max(-7, Math.min(7, frameVx * 0.22));
-    const tiltX = Math.max(-7, Math.min(7, -frameVy * 0.22));
+    current.x += dxTarget * lerp;
+    current.y += dyTarget * lerp;
+    currentZoom += dzTarget * 0.18;
 
-    stage.style.transform = `translate3d(${current.x.toFixed(2)}px, ${current.y.toFixed(2)}px, 0) scale(${currentZoom.toFixed(4)})`;
+    stage.style.transform = `translate3d(${current.x.toFixed(1)}px, ${current.y.toFixed(1)}px, 0) scale(${currentZoom.toFixed(4)})`;
 
-    // Apply edge scale falloff + velocity dispersion (soften falloff when zoomed out to show all cards brightly)
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
+    // Lightweight GPU compositor falloff — skip DOM writes unless quantized value actually changed
     const maxDist = Math.hypot(vw * 0.65, vh * 0.65);
     const overviewMix = Math.max(0, Math.min(1, (0.78 - currentZoom) / 0.35));
 
     for (let i = 0; i < tiles.length; i++) {
+      const cache = tileCache[i];
+      if (cache.hidden) continue;
       const tile = tiles[i];
-      if (tile.classList.contains('is-filtered-out')) continue;
-      const p = projects[i];
-      const coords = getTileCoords(p);
-      const cx = current.x + (coords.x + p.w * 0.5) * canvasScale * currentZoom;
-      const cy = current.y + (coords.y + p.h * 0.5) * canvasScale * currentZoom;
+      const cx = current.x + cache.cx * currentZoom;
+      const cy = current.y + cache.cy * currentZoom;
       const dist = Math.hypot(cx - vw * 0.5, cy - vh * 0.5);
       const ratio = Math.min(1, dist / maxDist);
-      const edgeScale = 1 - (ratio * 0.08 * (1 - overviewMix)) - Math.min(0.05, speed * 0.0014);
-      const baseOpacity = Math.max(0.32, 1 - Math.pow(ratio, 2.2) * 0.65);
-      const edgeOpacity = baseOpacity + (0.96 - baseOpacity) * overviewMix;
+      const edgeScale = (1 - ratio * 0.06 * (1 - overviewMix)).toFixed(2);
+      const baseOpacity = Math.max(0.38, 1 - ratio * ratio * 0.6);
+      const edgeOpacity = (baseOpacity + (0.96 - baseOpacity) * overviewMix).toFixed(2);
 
-      tile.style.setProperty('--edge-scale', edgeScale.toFixed(3));
-      tile.style.setProperty('--edge-opacity', edgeOpacity.toFixed(3));
-      tile.style.setProperty('--ry', `${tiltY.toFixed(2)}deg`);
-      tile.style.setProperty('--rx', `${tiltX.toFixed(2)}deg`);
-      tile.style.setProperty('--rgb-shift', `${(rgbShift * (0.4 + ratio * 0.8)).toFixed(2)}px`);
+      if (forceTileSync || cache.scale !== edgeScale) {
+        cache.scale = edgeScale;
+        tile.style.setProperty('--edge-scale', edgeScale);
+      }
+      if (forceTileSync || cache.opacity !== edgeOpacity) {
+        cache.opacity = edgeOpacity;
+        tile.style.setProperty('--edge-opacity', edgeOpacity);
+      }
     }
+    forceTileSync = false;
 
-    requestAnimationFrame(animate);
+    const stillMoving =
+      isDragging ||
+      keysHeld.size > 0 ||
+      Math.abs(velocity.x) > 0.05 ||
+      Math.abs(velocity.y) > 0.05 ||
+      Math.abs(dxTarget) > 0.15 ||
+      Math.abs(dyTarget) > 0.15 ||
+      Math.abs(dzTarget) > 0.0005;
+
+    if (stillMoving) {
+      animRaf = requestAnimationFrame(animate);
+    } else {
+      current.x = target.x;
+      current.y = target.y;
+      currentZoom = targetZoom;
+      stage.style.transform = `translate3d(${current.x.toFixed(1)}px, ${current.y.toFixed(1)}px, 0) scale(${currentZoom.toFixed(4)})`;
+    }
   }
-  requestAnimationFrame(animate);
+  wakeAnimate();
 
   // Pointer drag interaction (desktop & tablet canvas mode) + tap-to-open in phone grid mode
   viewport.addEventListener('pointerdown', (e) => {
@@ -771,6 +822,7 @@ document.addEventListener('DOMContentLoaded', () => {
     viewport.classList.add('is-dragging');
     if (cursorDot) cursorDot.classList.add('is-dragging');
     viewport.setPointerCapture(e.pointerId);
+    wakeAnimate();
   });
 
   viewport.addEventListener('pointermove', (e) => {
@@ -783,6 +835,7 @@ document.addEventListener('DOMContentLoaded', () => {
     target.y = nextY;
     totalDragDist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
     clampTarget();
+    wakeAnimate();
   });
 
   function endDrag(e) {
@@ -791,6 +844,7 @@ document.addEventListener('DOMContentLoaded', () => {
     viewport.classList.remove('is-dragging');
     if (cursorDot) cursorDot.classList.remove('is-dragging');
     try { viewport.releasePointerCapture(e.pointerId); } catch (_) {}
+    wakeAnimate();
 
     if (totalDragDist < 7) {
       const targetEl = document.elementFromPoint(e.clientX, e.clientY);
@@ -804,7 +858,6 @@ document.addEventListener('DOMContentLoaded', () => {
   viewport.addEventListener('pointerup', endDrag);
   viewport.addEventListener('pointercancel', endDrag);
 
-  // Wheel / trackpad scrolling
   // Wheel / trackpad scrolling & pinch-to-zoom (Ctrl + wheel)
   viewport.addEventListener('wheel', (e) => {
     if (isGridMode() || (modal && modal.classList.contains('is-open'))) return;
@@ -819,10 +872,10 @@ document.addEventListener('DOMContentLoaded', () => {
     target.x -= dx * 1.1;
     target.y -= dy * 1.1;
     clampTarget();
+    wakeAnimate();
   }, { passive: false });
 
   // Arrow key navigation + keyboard zoom (+ / - / 0)
-  const keysHeld = new Set();
   document.addEventListener('keydown', (e) => {
     if (modal && modal.classList.contains('is-open')) {
       if (e.key === 'Escape') closeCaseModal();
@@ -846,23 +899,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
       keysHeld.add(e.key);
+      wakeAnimate();
     }
   });
 
   document.addEventListener('keyup', (e) => keysHeld.delete(e.key));
-
-  function handleKeys() {
-    if (keysHeld.size > 0 && !(modal && modal.classList.contains('is-open'))) {
-      const speed = 18;
-      if (keysHeld.has('ArrowLeft')) target.x += speed;
-      if (keysHeld.has('ArrowRight')) target.x -= speed;
-      if (keysHeld.has('ArrowUp')) target.y += speed;
-      if (keysHeld.has('ArrowDown')) target.y -= speed;
-      clampTarget();
-    }
-    requestAnimationFrame(handleKeys);
-  }
-  requestAnimationFrame(handleKeys);
 
   // Keyboard + mobile tap accessibility on tiles
   tiles.forEach((tile) => {
@@ -880,6 +921,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Filter chips — hide non-matching projects and rearrange remaining tiles cleanly
+  let rearrangeTimer = 0;
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const nextFilter = btn.dataset.filter || 'all';
@@ -891,7 +933,11 @@ document.addEventListener('DOMContentLoaded', () => {
       activeFilter = nextFilter;
       velocity.x = 0;
       velocity.y = 0;
+      stage.classList.add('is-rearranging');
+      clearTimeout(rearrangeTimer);
+      rearrangeTimer = setTimeout(() => stage.classList.remove('is-rearranging'), 620);
       applyStageLayout();
+      forceTileSync = true;
       if (!isGridMode()) {
         if (isFitMode) {
           toggleFitAll(true);
@@ -899,6 +945,7 @@ document.addEventListener('DOMContentLoaded', () => {
           target = centeredOffset();
           clampTarget();
         }
+        wakeAnimate();
       }
     });
   });
@@ -923,9 +970,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let prevGrid = isGridMode();
   window.addEventListener('resize', () => {
+    vw = window.innerWidth;
+    vh = window.innerHeight;
     const prevScale = canvasScale;
     const nowGrid = isGridMode();
     applyStageLayout();
+    forceTileSync = true;
     if (!nowGrid && (prevScale !== canvasScale || prevGrid !== nowGrid)) {
       if (isFitMode) {
         const fit = getFitState();
@@ -938,8 +988,10 @@ document.addEventListener('DOMContentLoaded', () => {
         current = { ...target };
       }
       syncZoomUI();
+      wakeAnimate();
     } else if (!nowGrid) {
       clampTarget();
+      wakeAnimate();
     }
     prevGrid = nowGrid;
   });

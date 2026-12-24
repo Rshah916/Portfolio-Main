@@ -1862,7 +1862,66 @@ html[data-theme="light"] .ly-hero__lighting {
 }
 
 html[data-theme="light"] .ly-lanyard-name {
-  color: #f4f1ea;
+  color: #fffaf3;
+  text-shadow: 0 2px 10px rgba(20, 10, 5, 0.38);
+}
+
+html[data-theme="light"] .ly-strap-rib-base {
+  fill: #9e4418;
+}
+
+html[data-theme="light"] #lyStrapBack {
+  stroke: #54220a;
+}
+
+html[data-theme="light"] .ly-strap-label {
+  fill: #fffaf3;
+}
+
+html[data-theme="light"] .ly-lanyard-face {
+  border-color: rgba(255, 250, 243, 0.28);
+  box-shadow:
+    0 26px 54px rgba(36, 22, 14, 0.36),
+    inset 0 1px 1.5px rgba(255, 250, 243, 0.45),
+    inset 0 -1px 1px rgba(20, 10, 5, 0.55),
+    inset 0 0 0 1px rgba(255, 250, 243, 0.12);
+}
+
+html[data-theme="light"] .ly-lanyard-face--front,
+html[data-theme="light"] .ly-lanyard-face--back {
+  background-color: #1c100a;
+  background-image: url('../assets/lanyard-silk-coffee.jpg');
+}
+
+html[data-theme="light"] .ly-lanyard-face--front::before {
+  background:
+    linear-gradient(180deg, rgba(28, 16, 10, 0.72) 0%, rgba(28, 16, 10, 0.06) 30%, rgba(28, 16, 10, 0.28) 65%, rgba(24, 14, 8, 0.88) 100%);
+}
+
+html[data-theme="light"] .ly-lanyard-face--back::before {
+  background:
+    radial-gradient(ellipse 94% 78% at 50% 50%, rgba(28, 16, 10, 0.72) 0%, rgba(28, 16, 10, 0.56) 64%, rgba(24, 13, 8, 0.88) 100%);
+}
+
+html[data-theme="light"] .ly-lanyard-photo {
+  background: radial-gradient(circle at 50% 90%, rgba(226, 181, 126, 0.22) 0%, rgba(158, 68, 24, 0.2) 38%, #160c07 76%);
+}
+
+html[data-theme="light"] .ly-lanyard-photo::after {
+  background:
+    radial-gradient(ellipse 76% 78% at 46% 42%, rgba(24, 14, 8, 0) 42%, rgba(20, 11, 6, 0.68) 100%),
+    radial-gradient(circle at 50% 100%, rgba(226, 181, 126, 0.2) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(20, 11, 6, 0.14) 0%, rgba(20, 11, 6, 0) 24%, rgba(20, 11, 6, 0.58) 100%);
+}
+
+html[data-theme="light"] .ly-lanyard-slot {
+  background: #140b06;
+  border-color: #6b4e3d;
+}
+
+html[data-theme="light"] .ly-lanyard-badge {
+  background: #e2b57e;
+  color: #24160e;
 }
 
 html[data-theme="light"] .ly-hero__first {
