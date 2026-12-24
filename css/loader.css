@@ -33,6 +33,20 @@
   opacity: 1;
 }
 
+html[data-theme="light"] .loader {
+  --loader-fg: #24160e;
+  --loader-muted: rgba(36, 22, 14, 0.58);
+  --loader-accent: #9e4418;
+}
+
+html[data-theme="light"] .loader-backdrop {
+  background: #f5ebe0;
+}
+
+html[data-theme="light"] .loader-track {
+  background: rgba(36, 22, 14, 0.16);
+}
+
 .loader-fade {
   font-size: 12px;
   line-height: 1.4em;

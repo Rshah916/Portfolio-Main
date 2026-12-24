@@ -7,12 +7,44 @@
 (function initLanyardNav() {
   const menuBtn = document.getElementById('lyMenuBtn');
   const closeBtn = document.getElementById('lyCloseBtn');
+  const themeBtn = document.getElementById('lyThemeBtn');
+  const drawerThemeBtn = document.getElementById('lyDrawerThemeBtn');
   const drawer = document.getElementById('lyDrawer');
   const backdrop = document.getElementById('lyDrawerBackdrop');
   const stage = document.getElementById('lyPageStage');
   const root = document.documentElement;
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const supportsMpaVt = typeof window.CSSViewTransitionRule !== 'undefined' && window.location.protocol !== 'file:';
+
+  // 0. Dark / Light Theme Persistence & Controls
+  function applyTheme(theme) {
+    const next = theme === 'light' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ly_theme', next); } catch (_) {}
+
+    if (themeBtn) {
+      const label = themeBtn.querySelector('.ly-theme-btn__label');
+      if (label) label.textContent = next === 'light' ? 'DARK' : 'LIGHT';
+      themeBtn.setAttribute('aria-label', next === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+    }
+    if (drawerThemeBtn) {
+      drawerThemeBtn.textContent = next === 'light' ? 'THEME: LIGHT · SWITCH' : 'THEME: DARK · SWITCH';
+    }
+
+    // Swap dark vs light studio backdrop portraits smoothly
+    const portraitSrc = next === 'light' ? 'assets/rishi-hero-light.jpg' : 'assets/rishi-hero-bg.jpg';
+    document.querySelectorAll('.ly-hero__portrait, .ly-work-backdrop__img').forEach((img) => {
+      if (img.getAttribute('src') !== portraitSrc) img.src = portraitSrc;
+    });
+  }
+
+  let initialTheme = 'dark';
+  try { initialTheme = localStorage.getItem('ly_theme') || root.dataset.theme || 'dark'; } catch (_) {}
+  applyTheme(initialTheme);
+
+  const toggleTheme = () => applyTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+  if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+  if (drawerThemeBtn) drawerThemeBtn.addEventListener('click', toggleTheme);
 
   // Clear one-shot View Transition flag so normal F5 refreshes still show preloader
   try { sessionStorage.removeItem('ly_nav_vt'); } catch (_) {}

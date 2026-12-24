@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&family=League+Gothic&display=swap" rel="stylesheet">
-  <script>if(sessionStorage.getItem('ly_nav_vt')==='1'){document.documentElement.classList.add('ly-skip-loader');}if(sessionStorage.getItem('ly_page_enter')==='1'){document.documentElement.classList.add('ly-page-entering');}</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ly_theme')||'dark';}catch(e){document.documentElement.dataset.theme='dark';}if(sessionStorage.getItem('ly_nav_vt')==='1'){document.documentElement.classList.add('ly-skip-loader');}if(sessionStorage.getItem('ly_page_enter')==='1'){document.documentElement.classList.add('ly-page-entering');}</script>
   <link rel="stylesheet" href="css/lanyard-shell.css">
   <link rel="stylesheet" href="css/lanyard-about.css">
 </head>
@@ -23,10 +23,21 @@
     <img src="assets/rishi-avatar.png" alt="Rishi Shah illustrated avatar">
   </a>
 
-  <button class="ly-menu-btn" id="lyMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lyDrawer">
-    <span>MENU</span>
-    <span class="ly-menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
-  </button>
+  <div class="ly-top-controls">
+    <button class="ly-theme-btn" id="lyThemeBtn" type="button" aria-label="Switch to light mode" title="Toggle Dark / Light mode">
+      <svg class="ly-theme-ico ly-theme-ico--sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </svg>
+      <svg class="ly-theme-ico ly-theme-ico--moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+      </svg>
+      <span class="ly-theme-btn__label">LIGHT</span>
+    </button>
+    <button class="ly-menu-btn" id="lyMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lyDrawer">
+      <span>MENU</span>
+      <span class="ly-menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
 
   <div class="ly-page-stage" id="lyPageStage">
   <main>
@@ -256,6 +267,7 @@
   <aside class="ly-drawer" id="lyDrawer" aria-hidden="true" aria-label="Site navigation">
     <div>
       <div class="ly-drawer__top">
+        <button class="ly-drawer-theme" id="lyDrawerThemeBtn" type="button" aria-label="Toggle theme">THEME: DARK</button>
         <button class="ly-close-btn" id="lyCloseBtn" type="button" aria-label="Close menu">
           <span>CLOSE</span>
           <span aria-hidden="true">&times;</span>
