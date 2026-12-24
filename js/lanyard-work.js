@@ -394,25 +394,85 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!viewport || !stage) return;
 
-  const BASE_STAGE_W = 4360;
-  const BASE_STAGE_H = 2920;
+  const STAGE_CONFIGS = {
+    all: {
+      w: 4360,
+      h: 2920,
+      cx: 2300,
+      cy: 1465,
+      subtitle: '19 PROJECTS — 2024–2026',
+      pos: null
+    },
+    ux: {
+      w: 2720,
+      h: 1960,
+      cx: 1350,
+      cy: 975,
+      subtitle: '8 CASE STUDIES — 2024–2026',
+      pos: {
+        nuccad:        { x: 220,  y: 160 },
+        saucer:        { x: 1060, y: 120 },
+        'coffee-case': { x: 1840, y: 170 },
+        nexgrip:       { x: 640,  y: 730 },
+        pulse:         { x: 1435, y: 780 },
+        fitedge:       { x: 200,  y: 1340 },
+        fintech:       { x: 1060, y: 1280 },
+        posturx:       { x: 1780, y: 1310 }
+      }
+    },
+    web: {
+      w: 2580,
+      h: 1820,
+      cx: 1295,
+      cy: 910,
+      subtitle: '6 WEBSITES — 2024–2026',
+      pos: {
+        minimalist:      { x: 580,  y: 140 },
+        'collect-more':  { x: 1380, y: 150 },
+        'tattoo-saloon': { x: 590,  y: 695 },
+        'shoe-store':    { x: 1380, y: 705 },
+        parallax:        { x: 540,  y: 1260 },
+        stream:          { x: 1390, y: 1230 }
+      }
+    },
+    hero: {
+      w: 2560,
+      h: 1660,
+      cx: 1280,
+      cy: 825,
+      subtitle: '5 HERO UI CONCEPTS — 2024–2026',
+      pos: {
+        'hero-spring':   { x: 520,  y: 160 },
+        'hero-cloche':   { x: 1360, y: 160 },
+        'hero-eqt':      { x: 520,  y: 630 },
+        'hero-nomos':    { x: 1370, y: 630 },
+        'hero-demobaza': { x: 945,  y: 1110 }
+      }
+    }
+  };
+
+  function isGridMode() {
+    return window.innerWidth <= 768;
+  }
 
   function getScale() {
-    if (window.innerWidth <= 600) return 0.48;
-    if (window.innerWidth <= 960) return 0.64;
+    if (window.innerWidth <= 960) return 0.66;
     if (window.innerWidth <= 1280) return 0.84;
     return 1;
   }
 
+  let activeFilter = 'all';
   let canvasScale = getScale();
-  let stageW = BASE_STAGE_W * canvasScale;
-  let stageH = BASE_STAGE_H * canvasScale;
+  let activeConfig = STAGE_CONFIGS[activeFilter];
+  let stageW = activeConfig.w * canvasScale;
+  let stageH = activeConfig.h * canvasScale;
 
   // Render project tiles
   stage.innerHTML = projects.map((p, idx) => `
     <article
       class="ly-project-tile"
       data-index="${idx}"
+      data-id="${p.id}"
       data-filter="${p.filter}"
       tabindex="0"
       role="button"
@@ -431,6 +491,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const tiles = Array.from(stage.querySelectorAll('.ly-project-tile'));
   const cursorDot = document.getElementById('lyWorkCursor');
+  const headerSub = document.querySelector('.ly-work-header p');
+  const zoomOutBtn = document.getElementById('lyZoomOutBtn');
+  const zoomInBtn = document.getElementById('lyZoomInBtn');
+  const zoomFitBtn = document.getElementById('lyZoomFitBtn');
 
   // Reveal tiles fast so zoomed-in page transitions show large cards immediately
   tiles.forEach((tile, idx) => {
@@ -445,7 +509,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ty = e.clientY;
       cursorDot.classList.add('is-active');
       const overTile = e.target && e.target.closest ? e.target.closest('.ly-project-tile') : null;
-      if (overTile && !overTile.classList.contains('is-dimmed')) {
+      if (overTile && !overTile.classList.contains('is-filtered-out')) {
         cursorDot.classList.add('is-hovering');
         cursorDot.textContent = 'VIEW';
       } else {
@@ -463,31 +527,110 @@ document.addEventListener('DOMContentLoaded', () => {
     })();
   }
 
+  function getTileCoords(p) {
+    if (activeFilter !== 'all' && activeConfig.pos && activeConfig.pos[p.id]) {
+      return activeConfig.pos[p.id];
+    }
+    return { x: p.x, y: p.y };
+  }
+
   function applyStageLayout() {
     canvasScale = getScale();
-    stageW = BASE_STAGE_W * canvasScale;
-    stageH = BASE_STAGE_H * canvasScale;
+    activeConfig = STAGE_CONFIGS[activeFilter] || STAGE_CONFIGS.all;
+    if (headerSub && activeConfig.subtitle) {
+      headerSub.textContent = activeConfig.subtitle;
+    }
+
+    if (isGridMode()) {
+      stage.style.width = '';
+      stage.style.height = '';
+      stage.style.transform = '';
+      tiles.forEach((tile, idx) => {
+        const p = projects[idx];
+        const matches = activeFilter === 'all' || p.filter === activeFilter;
+        tile.classList.toggle('is-filtered-out', !matches);
+        tile.style.left = '';
+        tile.style.top = '';
+        tile.style.width = '';
+        tile.style.height = '';
+        tile.style.removeProperty('--edge-scale');
+        tile.style.removeProperty('--edge-opacity');
+        tile.style.removeProperty('--rx');
+        tile.style.removeProperty('--ry');
+        tile.style.removeProperty('--rgb-shift');
+      });
+      return;
+    }
+
+    stageW = activeConfig.w * canvasScale;
+    stageH = activeConfig.h * canvasScale;
     stage.style.width = `${stageW}px`;
     stage.style.height = `${stageH}px`;
     tiles.forEach((tile, idx) => {
       const p = projects[idx];
-      tile.style.left = `${Math.round(p.x * canvasScale)}px`;
-      tile.style.top = `${Math.round(p.y * canvasScale)}px`;
+      const matches = activeFilter === 'all' || p.filter === activeFilter;
+      if (!matches) {
+        tile.classList.add('is-filtered-out');
+        return;
+      }
+      tile.classList.remove('is-filtered-out');
+      const coords = getTileCoords(p);
+      tile.style.left = `${Math.round(coords.x * canvasScale)}px`;
+      tile.style.top = `${Math.round(coords.y * canvasScale)}px`;
       tile.style.width = `${Math.round(p.w * canvasScale)}px`;
       tile.style.height = `${Math.round(p.h * canvasScale)}px`;
     });
   }
   applyStageLayout();
 
-  // Panning physics state — center view directly on focal duo framing the portrait
-  function centeredOffset() {
+  // Panning + Zooming physics state — center view directly on focal duo framing the portrait
+  let targetZoom = 1;
+  let currentZoom = 1;
+  let isFitMode = false;
+
+  function centeredOffset(zoom = targetZoom) {
     return {
-      x: window.innerWidth / 2 - 2300 * canvasScale,
-      y: window.innerHeight / 2 - 1465 * canvasScale
+      x: window.innerWidth / 2 - activeConfig.cx * canvasScale * zoom,
+      y: window.innerHeight / 2 - activeConfig.cy * canvasScale * zoom
     };
   }
 
-  let target = centeredOffset();
+  function getFitState() {
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (let i = 0; i < projects.length; i++) {
+      const p = projects[i];
+      if (activeFilter !== 'all' && p.filter !== activeFilter) continue;
+      const coords = getTileCoords(p);
+      minX = Math.min(minX, coords.x * canvasScale);
+      minY = Math.min(minY, coords.y * canvasScale);
+      maxX = Math.max(maxX, (coords.x + p.w) * canvasScale);
+      maxY = Math.max(maxY, (coords.y + p.h) * canvasScale);
+    }
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const padX = vw <= 1024 ? 36 : 72;
+    const padTop = 112;
+    const padBot = 92;
+    const boxW = Math.max(1, maxX - minX);
+    const boxH = Math.max(1, maxY - minY);
+    const zoom = Math.max(0.2, Math.min(0.95, Math.min((vw - padX * 2) / boxW, (vh - padTop - padBot) / boxH)));
+    const centerX = (minX + maxX) * 0.5;
+    const centerY = (minY + maxY) * 0.5;
+    return {
+      zoom,
+      x: vw * 0.5 - centerX * zoom,
+      y: padTop + (vh - padTop - padBot) * 0.5 - centerY * zoom
+    };
+  }
+
+  function syncZoomUI() {
+    if (!zoomFitBtn) return;
+    const pct = Math.round(targetZoom * 100);
+    zoomFitBtn.classList.toggle('is-active', isFitMode);
+    zoomFitBtn.textContent = isFitMode ? `${pct}% · 100%` : 'FIT ALL';
+  }
+
+  let target = centeredOffset(1);
   let current = { ...target };
   let velocity = { x: 0, y: 0 };
   let isDragging = false;
@@ -499,15 +642,66 @@ document.addEventListener('DOMContentLoaded', () => {
   function clampTarget() {
     const padX = window.innerWidth <= 600 ? 48 : 120;
     const padY = window.innerWidth <= 600 ? 64 : 120;
-    const minX = Math.min(0, window.innerWidth - stageW - padX);
-    const maxX = padX;
-    const minY = Math.min(0, window.innerHeight - stageH - padY);
-    const maxY = padY;
-    target.x = Math.max(minX, Math.min(maxX, target.x));
-    target.y = Math.max(minY, Math.min(maxY, target.y));
+    const scaledW = stageW * targetZoom;
+    const scaledH = stageH * targetZoom;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    if (scaledW <= vw - 40) {
+      const cx = (vw - scaledW) * 0.5;
+      target.x = Math.max(cx - 120, Math.min(cx + 120, target.x));
+    } else {
+      const minX = vw - scaledW - padX;
+      target.x = Math.max(minX, Math.min(padX, target.x));
+    }
+
+    if (scaledH <= vh - 40) {
+      const cy = (vh - scaledH) * 0.5;
+      target.y = Math.max(cy - 100, Math.min(cy + 100, target.y));
+    } else {
+      const minY = vh - scaledH - padY;
+      target.y = Math.max(minY, Math.min(padY, target.y));
+    }
+  }
+
+  function setZoom(nextZoom, anchorX = window.innerWidth * 0.5, anchorY = window.innerHeight * 0.5) {
+    const minZoom = Math.max(0.2, getFitState().zoom * 0.88);
+    const clampedZoom = Math.max(minZoom, Math.min(1.45, nextZoom));
+    const ratio = clampedZoom / targetZoom;
+    target.x = anchorX - (anchorX - target.x) * ratio;
+    target.y = anchorY - (anchorY - target.y) * ratio;
+    targetZoom = clampedZoom;
+    isFitMode = Math.abs(clampedZoom - getFitState().zoom) < 0.04;
+    velocity.x = 0;
+    velocity.y = 0;
+    clampTarget();
+    syncZoomUI();
+  }
+
+  function toggleFitAll(forceState) {
+    const nextFit = typeof forceState === 'boolean' ? forceState : !isFitMode;
+    velocity.x = 0;
+    velocity.y = 0;
+    if (nextFit) {
+      const fit = getFitState();
+      targetZoom = fit.zoom;
+      target.x = fit.x;
+      target.y = fit.y;
+      isFitMode = true;
+    } else {
+      targetZoom = 1;
+      target = centeredOffset(1);
+      isFitMode = false;
+    }
+    syncZoomUI();
   }
 
   function animate() {
+    if (isGridMode()) {
+      requestAnimationFrame(animate);
+      return;
+    }
+
     if (!isDragging) {
       target.x += velocity.x;
       target.y += velocity.y;
@@ -522,6 +716,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const prevY = current.y;
     current.x += (target.x - current.x) * 0.16;
     current.y += (target.y - current.y) * 0.16;
+    currentZoom += (targetZoom - currentZoom) * 0.16;
 
     const frameVx = current.x - prevX;
     const frameVy = current.y - prevY;
@@ -530,22 +725,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const tiltY = Math.max(-7, Math.min(7, frameVx * 0.22));
     const tiltX = Math.max(-7, Math.min(7, -frameVy * 0.22));
 
-    stage.style.transform = `translate3d(${current.x.toFixed(2)}px, ${current.y.toFixed(2)}px, 0)`;
+    stage.style.transform = `translate3d(${current.x.toFixed(2)}px, ${current.y.toFixed(2)}px, 0) scale(${currentZoom.toFixed(4)})`;
 
-    // Apply edge scale falloff + velocity dispersion (from video 00:13-00:16)
+    // Apply edge scale falloff + velocity dispersion (soften falloff when zoomed out to show all cards brightly)
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const maxDist = Math.hypot(vw * 0.65, vh * 0.65);
+    const overviewMix = Math.max(0, Math.min(1, (0.78 - currentZoom) / 0.35));
 
     for (let i = 0; i < tiles.length; i++) {
       const tile = tiles[i];
+      if (tile.classList.contains('is-filtered-out')) continue;
       const p = projects[i];
-      const cx = current.x + (p.x + p.w * 0.5) * canvasScale;
-      const cy = current.y + (p.y + p.h * 0.5) * canvasScale;
+      const coords = getTileCoords(p);
+      const cx = current.x + (coords.x + p.w * 0.5) * canvasScale * currentZoom;
+      const cy = current.y + (coords.y + p.h * 0.5) * canvasScale * currentZoom;
       const dist = Math.hypot(cx - vw * 0.5, cy - vh * 0.5);
       const ratio = Math.min(1, dist / maxDist);
-      const edgeScale = 1 - ratio * 0.08 - Math.min(0.05, speed * 0.0014);
-      const edgeOpacity = Math.max(0.32, 1 - Math.pow(ratio, 2.2) * 0.65);
+      const edgeScale = 1 - (ratio * 0.08 * (1 - overviewMix)) - Math.min(0.05, speed * 0.0014);
+      const baseOpacity = Math.max(0.32, 1 - Math.pow(ratio, 2.2) * 0.65);
+      const edgeOpacity = baseOpacity + (0.96 - baseOpacity) * overviewMix;
 
       tile.style.setProperty('--edge-scale', edgeScale.toFixed(3));
       tile.style.setProperty('--edge-opacity', edgeOpacity.toFixed(3));
@@ -558,8 +757,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   requestAnimationFrame(animate);
 
-  // Pointer drag interaction
+  // Pointer drag interaction (desktop & tablet canvas mode) + tap-to-open in phone grid mode
   viewport.addEventListener('pointerdown', (e) => {
+    if (isGridMode()) return;
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     isDragging = true;
     totalDragDist = 0;
@@ -595,7 +795,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (totalDragDist < 7) {
       const targetEl = document.elementFromPoint(e.clientX, e.clientY);
       const tile = targetEl ? targetEl.closest('.ly-project-tile') : null;
-      if (tile && !tile.classList.contains('is-dimmed')) {
+      if (tile && !tile.classList.contains('is-filtered-out')) {
         openCaseModal(Number(tile.dataset.index));
       }
     }
@@ -605,9 +805,15 @@ document.addEventListener('DOMContentLoaded', () => {
   viewport.addEventListener('pointercancel', endDrag);
 
   // Wheel / trackpad scrolling
+  // Wheel / trackpad scrolling & pinch-to-zoom (Ctrl + wheel)
   viewport.addEventListener('wheel', (e) => {
-    if (modal && modal.classList.contains('is-open')) return;
+    if (isGridMode() || (modal && modal.classList.contains('is-open'))) return;
     e.preventDefault();
+    if (e.ctrlKey || e.metaKey) {
+      const zoomFactor = Math.exp(-e.deltaY * 0.0045);
+      setZoom(targetZoom * zoomFactor, e.clientX, e.clientY);
+      return;
+    }
     const dx = e.shiftKey && e.deltaX === 0 ? e.deltaY : e.deltaX;
     const dy = e.shiftKey && e.deltaX === 0 ? 0 : e.deltaY;
     target.x -= dx * 1.1;
@@ -615,11 +821,27 @@ document.addEventListener('DOMContentLoaded', () => {
     clampTarget();
   }, { passive: false });
 
-  // Arrow key navigation
+  // Arrow key navigation + keyboard zoom (+ / - / 0)
   const keysHeld = new Set();
   document.addEventListener('keydown', (e) => {
     if (modal && modal.classList.contains('is-open')) {
       if (e.key === 'Escape') closeCaseModal();
+      return;
+    }
+    if (isGridMode()) return;
+    if (e.key === '+' || e.key === '=') {
+      e.preventDefault();
+      setZoom(targetZoom * 1.28);
+      return;
+    }
+    if (e.key === '-' || e.key === '_') {
+      e.preventDefault();
+      setZoom(targetZoom / 1.28);
+      return;
+    }
+    if (e.key === '0') {
+      e.preventDefault();
+      toggleFitAll();
       return;
     }
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
@@ -642,8 +864,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   requestAnimationFrame(handleKeys);
 
-  // Keyboard accessibility on tiles
+  // Keyboard + mobile tap accessibility on tiles
   tiles.forEach((tile) => {
+    tile.addEventListener('click', () => {
+      if (isGridMode() && !tile.classList.contains('is-filtered-out')) {
+        openCaseModal(Number(tile.dataset.index));
+      }
+    });
     tile.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -652,40 +879,69 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Filter chips
+  // Filter chips — hide non-matching projects and rearrange remaining tiles cleanly
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
+      const nextFilter = btn.dataset.filter || 'all';
+      if (nextFilter === activeFilter) return;
+
       filterBtns.forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
-      const filter = btn.dataset.filter;
-      tiles.forEach((tile) => {
-        if (filter === 'all' || tile.dataset.filter === filter) {
-          tile.classList.remove('is-dimmed');
+
+      activeFilter = nextFilter;
+      velocity.x = 0;
+      velocity.y = 0;
+      applyStageLayout();
+      if (!isGridMode()) {
+        if (isFitMode) {
+          toggleFitAll(true);
         } else {
-          tile.classList.add('is-dimmed');
+          target = centeredOffset();
+          clampTarget();
         }
-      });
+      }
     });
   });
 
-  // Recenter canvas
+  // Zoom controls (+ / - / FIT ALL)
+  if (zoomInBtn) {
+    zoomInBtn.addEventListener('click', () => setZoom(targetZoom * 1.32));
+  }
+  if (zoomOutBtn) {
+    zoomOutBtn.addEventListener('click', () => setZoom(targetZoom / 1.32));
+  }
+  if (zoomFitBtn) {
+    zoomFitBtn.addEventListener('click', () => toggleFitAll());
+  }
+
+  // Recenter canvas (resets back to 100% centered view)
   if (recenterBtn) {
     recenterBtn.addEventListener('click', () => {
-      velocity.x = 0;
-      velocity.y = 0;
-      target = centeredOffset();
+      toggleFitAll(false);
     });
   }
 
+  let prevGrid = isGridMode();
   window.addEventListener('resize', () => {
     const prevScale = canvasScale;
+    const nowGrid = isGridMode();
     applyStageLayout();
-    if (prevScale !== canvasScale) {
-      target = centeredOffset();
-      current = { ...target };
-    } else {
+    if (!nowGrid && (prevScale !== canvasScale || prevGrid !== nowGrid)) {
+      if (isFitMode) {
+        const fit = getFitState();
+        targetZoom = currentZoom = fit.zoom;
+        target = { x: fit.x, y: fit.y };
+        current = { ...target };
+      } else {
+        targetZoom = currentZoom = 1;
+        target = centeredOffset(1);
+        current = { ...target };
+      }
+      syncZoomUI();
+    } else if (!nowGrid) {
       clampTarget();
     }
+    prevGrid = nowGrid;
   });
 
   // Case Study Modal logic
@@ -719,7 +975,13 @@ document.addEventListener('DOMContentLoaded', () => {
       <a class="ly-case-btn ${l.primary ? '' : 'ly-case-btn--ghost'}" href="${l.url}" target="_blank" rel="noreferrer">${l.label}</a>
     `).join('');
 
-    const nextIndex = (index + 1) % projects.length;
+    const visibleIndices = projects
+      .map((proj, idx) => (activeFilter === 'all' || proj.filter === activeFilter ? idx : -1))
+      .filter((idx) => idx !== -1);
+    const posInVisible = visibleIndices.indexOf(index);
+    const nextIndex = visibleIndices.length
+      ? visibleIndices[(posInVisible + 1) % visibleIndices.length]
+      : (index + 1) % projects.length;
     modalNextBtn.textContent = `${projects[nextIndex].title} →`;
     modalNextBtn.dataset.nextIndex = String(nextIndex);
 

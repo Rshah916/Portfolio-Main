@@ -161,6 +161,7 @@ body.ly-work-body {
   left: 0;
   width: 4360px;
   height: 2920px;
+  transform-origin: 0 0;
   will-change: transform;
 }
 
@@ -178,6 +179,10 @@ body.ly-work-body {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--edge-scale, 1));
   opacity: 0;
   transition:
+    left 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.55s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.3s ease,
     box-shadow 0.25s ease,
     opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
@@ -189,10 +194,8 @@ body.ly-work-body {
   opacity: var(--edge-opacity, 1);
 }
 
-.ly-project-tile.is-dimmed {
-  opacity: 0.14 !important;
-  filter: grayscale(100%);
-  pointer-events: none;
+.ly-project-tile.is-filtered-out {
+  display: none !important;
 }
 
 /* Velocity chromatic optical dispersion layer (from video 00:13-00:16) */
@@ -351,6 +354,66 @@ body.ly-work-body {
   white-space: nowrap;
 }
 
+.ly-work-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.ly-zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 100px;
+  background: rgba(16, 16, 18, 0.82);
+  border: 1px solid rgba(244, 241, 234, 0.16);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.ly-zoom-btn,
+.ly-zoom-fit-btn {
+  border: none;
+  background: transparent;
+  color: var(--ly-paper);
+  font-family: var(--ly-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 100px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ly-zoom-btn {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.ly-zoom-fit-btn {
+  padding: 7px 11px;
+  color: var(--ly-muted);
+  white-space: nowrap;
+}
+
+.ly-zoom-btn:hover,
+.ly-zoom-fit-btn:hover {
+  color: var(--ly-paper);
+  background: rgba(244, 241, 234, 0.1);
+}
+
+.ly-zoom-fit-btn.is-active {
+  background: var(--ly-acid);
+  color: var(--ly-ink);
+  font-weight: 500;
+}
+
 .ly-recenter-btn {
   pointer-events: auto;
   border: 1px solid rgba(244, 241, 234, 0.18);
@@ -361,7 +424,7 @@ body.ly-work-body {
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 9px 15px;
+  padding: 10px 15px;
   border-radius: 100px;
   cursor: pointer;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
@@ -697,30 +760,124 @@ body.ly-work-body {
   }
 }
 
-@media (max-width: 560px) {
+/* Mobile & Small Tablet Responsive Gallery Mode (replaces tiny offscreen pan canvas with crisp scrollable grid) */
+@media (max-width: 768px) {
+  body.ly-work-body {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: clip;
+  }
+  .ly-work-backdrop {
+    opacity: 0.55;
+  }
   .ly-work-header {
-    left: 68px;
-    right: 108px;
-    top: 18px;
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    padding: 84px 18px 14px;
+    z-index: 20;
   }
   .ly-work-header h1 {
-    font-size: 26px;
+    font-size: clamp(42px, 11vw, 56px);
   }
-  .ly-work-header p {
-    font-size: 10px;
+  .ly-work-hud {
+    position: sticky;
+    top: 14px;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    z-index: 85;
+    padding: 0 18px 18px;
+    justify-content: flex-start;
+  }
+  .ly-work-filters {
+    width: auto;
+    max-width: 100%;
+  }
+  .ly-work-actions,
+  .ly-recenter-btn,
+  .ly-drag-hint {
+    display: none;
+  }
+  .ly-canvas-viewport {
+    position: relative;
+    inset: auto;
+    overflow: visible;
+    cursor: default;
+    touch-action: auto;
+    z-index: 15;
+  }
+  .ly-canvas-stage {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 4px 18px 68px;
+  }
+  .ly-project-tile {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10;
+    transform: none !important;
+    opacity: 1 !important;
+    border-radius: 10px;
+  }
+  .ly-project-tile img {
+    filter: none;
+  }
+  .ly-project-tile::after {
+    opacity: 1;
+    background: linear-gradient(180deg, rgba(11, 11, 11, 0.08) 28%, rgba(11, 11, 11, 0.9) 100%);
   }
   .ly-project-tile__meta {
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
+    inset: 14px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    text-align: left;
+    gap: 10px;
+    opacity: 1;
+    transform: none;
+  }
+  .ly-project-tile__meta small {
+    font-size: 9px;
+    padding: 3px 8px;
+    margin-bottom: 6px;
   }
   .ly-project-tile__meta strong {
-    font-size: 14px;
+    font-size: clamp(20px, 4.8vw, 28px);
+    line-height: 0.92;
   }
   .ly-project-tile__arrow {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     font-size: 13px;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .ly-canvas-stage {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .ly-project-tile {
+    aspect-ratio: 16 / 10;
+  }
+  .ly-case-hero h2 {
+    font-size: clamp(46px, 14vw, 72px);
   }
   .ly-case-specs {
     grid-template-columns: 1fr;

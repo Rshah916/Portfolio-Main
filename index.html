@@ -19,17 +19,29 @@
 
 <body>
   <div class="ly-grain" aria-hidden="true"></div>
-  <!-- Minimalist Reel Preloader ("Welcome to my world") -->
+  <!-- Minimalist Odometer Preloader (Mila Stone rhythm & corner choreography) -->
   <div class="loader" id="siteLoader" role="status" aria-live="polite" aria-label="Loading Rishi Shah portfolio">
-    <div class="loader-stage">
-      <div class="loader-reel">
-        <img id="loaderReelImg" src="assets/case-saucer.png" alt="Rishi Shah project preview">
-      </div>
-      <div class="loader-meta">
-        <span class="loader-welcome">Welcome to my world</span>
-        <span class="loader-line" aria-hidden="true"><i id="loaderTrackFill"></i></span>
-        <span class="loader-percent"><span id="loaderCount">00</span>%</span>
-      </div>
+    <div class="loader-backdrop" id="loaderBackdrop"></div>
+
+    <div class="loader-top loader-fade">
+      <span class="loader-bright">Rishi Shah</span>
+      <span>Selected work, 2024 to 2026</span>
+    </div>
+
+    <div class="loader-role loader-fade">
+      <span class="loader-role__sq" aria-hidden="true"></span>
+      <span class="loader-bright">UI/UX &amp; Brand Designer</span><br>
+      <span class="loader-role__loc">Pune, IN</span>
+    </div>
+
+    <div class="loader-counter" id="loaderCounter" aria-hidden="true">
+      <div class="loader-digit-col" data-col="0"><span>0</span></div>
+      <div class="loader-digit-col" data-col="1"><span>0</span></div>
+      <div class="loader-digit-col" data-col="2"><span>0</span></div>
+    </div>
+
+    <div class="loader-track" aria-hidden="true">
+      <div class="loader-track__fill" id="loaderTrackFill"></div>
     </div>
   </div>
 

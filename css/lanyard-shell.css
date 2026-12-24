@@ -46,6 +46,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Native Chromium GPU MPA View Transitions — Zoom-In to Next Page (1.15s, [0.22, 1, 0.36, 1]) */
@@ -119,6 +120,7 @@ html.ly-skip-loader #siteLoader {
   width: 100%;
   min-height: 100vh;
   min-height: 100svh;
+  overflow-x: clip;
 }
 
 html.ly-page-entering .ly-page-stage {
@@ -751,12 +753,21 @@ textarea {
     width: calc(100vw - 20px);
     padding: 20px 22px 28px;
   }
+  .ly-drawer__links a {
+    font-size: clamp(32px, 9.5vw, 42px);
+  }
+  .ly-drawer__contact a,
+  .ly-drawer__socials a {
+    font-size: 16px;
+    word-break: break-word;
+  }
   .ly-drawer__socials {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
   }
   .ly-footer__wordmark {
     padding: 18px 12px 10px;
-    font-size: clamp(64px, 21vw, 130px);
+    font-size: clamp(58px, 20vw, 124px);
   }
   .ly-footer__bottom {
     grid-template-columns: 1fr;

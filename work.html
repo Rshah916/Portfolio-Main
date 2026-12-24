@@ -58,7 +58,14 @@
 
     <span class="ly-drag-hint">DRAG TO EXPLORE</span>
 
-    <button class="ly-recenter-btn" id="lyRecenterBtn" type="button">Center Canvas</button>
+    <div class="ly-work-actions">
+      <div class="ly-zoom-controls" role="group" aria-label="Zoom canvas controls">
+        <button class="ly-zoom-btn" id="lyZoomOutBtn" type="button" aria-label="Zoom out" title="Zoom out (-)">&minus;</button>
+        <button class="ly-zoom-fit-btn" id="lyZoomFitBtn" type="button" aria-label="Toggle fit all projects" title="Show all projects at once (0)">FIT ALL</button>
+        <button class="ly-zoom-btn" id="lyZoomInBtn" type="button" aria-label="Zoom in" title="Zoom in (+)">+</button>
+      </div>
+      <button class="ly-recenter-btn" id="lyRecenterBtn" type="button">Center</button>
+    </div>
   </div>
   </div>
 

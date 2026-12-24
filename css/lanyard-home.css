@@ -273,10 +273,15 @@
 .ly-lanyard-face--back {
   transform: rotateY(180deg) translateZ(1px);
   background: #09100e url('../assets/lanyard-silk-bg.jpg') center / cover no-repeat;
-  padding: 20px 22px 22px;
+  padding: 20px 18px 22px;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0s 0.3s;
+}
+
+.ly-lanyard-face--back::before {
+  background:
+    radial-gradient(ellipse 94% 78% at 50% 50%, rgba(6, 11, 9, 0.76) 0%, rgba(6, 11, 9, 0.62) 64%, rgba(6, 11, 9, 0.9) 100%);
 }
 
 .ly-lanyard-card.is-flipped .ly-lanyard-face--back {
@@ -300,20 +305,23 @@
   margin: 0;
   font-family: var(--ly-font-sans);
   font-size: clamp(24px, 2vw, 30px);
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.05;
-  color: rgba(255, 255, 255, 0.96);
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
 }
 
 .ly-lanyard-back-note {
   margin: 0;
   font-family: var(--ly-font-mono);
-  font-size: 8.5px;
-  line-height: 1.55;
-  letter-spacing: 0.09em;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(244, 241, 234, 0.72);
+  color: #f4f1ea;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
 }
 
 .ly-lanyard-back-foot {
@@ -324,10 +332,12 @@
   align-items: center;
   gap: 10px;
   font-family: var(--ly-font-mono);
-  font-size: 8.5px;
-  letter-spacing: 0.14em;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(244, 241, 234, 0.8);
+  color: #f4f1ea;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
 }
 
 .ly-lanyard-barcode--lg {
@@ -1586,16 +1596,12 @@
     grid-template-columns: repeat(2, 1fr);
     margin-top: 40px;
   }
-  .ly-mosaic-col--edge,
-  .ly-mosaic-col--mid {
-    margin-top: 0;
+  .ly-mosaic-col {
+    display: contents;
   }
-  .ly-mosaic-col--deep {
-    margin-top: 28px;
-  }
-  .ly-bento-card--tall { aspect-ratio: 0.78 / 1; }
+  .ly-bento-card--tall { aspect-ratio: 0.92 / 1; }
   .ly-bento-card--sq   { aspect-ratio: 0.92 / 1; }
-  .ly-bento-card--wide { aspect-ratio: 1.24 / 1; }
+  .ly-bento-card--wide { aspect-ratio: 0.92 / 1; }
   .ly-about-columns,
   .ly-services-wrap,
   .ly-values-grid,
@@ -1603,6 +1609,9 @@
   .ly-toolkit-grid,
   .ly-award-dark-card {
     grid-template-columns: 1fr;
+  }
+  .ly-award-dark-card {
+    padding: 30px 26px;
   }
   .ly-award-dark-card__note {
     text-align: left;
@@ -1613,10 +1622,22 @@
   .ly-services-head {
     position: static;
   }
+  .ly-services-sub {
+    max-width: none;
+  }
+  .ly-services-list {
+    width: 100%;
+  }
+  .ly-service-item {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: clamp(26px, 5vw, 38px);
+    border-bottom: 1px solid rgba(244, 241, 234, 0.08);
+  }
   .ly-services-preview {
     justify-self: start;
     width: 100%;
-    max-width: 340px;
+    max-width: 480px;
   }
   .ly-services-preview:not(.is-visible) {
     display: none;
@@ -1636,20 +1657,20 @@
 
 @media (max-width: 640px) {
   .ly-hero {
-    padding: 84px 18px 34px;
+    padding: 82px 18px 26px;
   }
   .ly-lanyard-card-wrap {
-    width: 236px;
-    height: 342px;
+    width: clamp(208px, 56vw, 240px);
+    height: clamp(300px, 80vw, 344px);
     transform-origin: 50% 17px;
   }
   .ly-lanyard-face--front {
-    padding: 14px 15px 12px;
+    padding: 13px 14px 11px;
   }
   .ly-lanyard-slot {
     top: 7px;
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
   }
   .ly-lanyard-top {
     font-size: 9px;
@@ -1658,60 +1679,76 @@
     max-width: 84px;
   }
   .ly-lanyard-top span:last-child {
-    font-size: 8.5px;
+    font-size: 8px;
   }
   .ly-lanyard-photo {
-    height: 138px;
+    height: clamp(122px, 32vw, 142px);
   }
   .ly-lanyard-badge {
     font-size: 7.5px;
     padding: 3px 8px;
   }
   .ly-lanyard-name {
-    font-size: 26px;
+    font-size: 24px;
   }
   .ly-lanyard-role {
-    font-size: 8.5px;
+    font-size: 8px;
   }
   .ly-lanyard-foot {
     font-size: 7.5px;
-    padding-top: 8px;
+    padding-top: 6px;
+  }
+  .ly-lanyard-face--back {
+    padding: 16px 14px;
+  }
+  .ly-lanyard-back-title {
+    font-size: 22px;
+  }
+  .ly-lanyard-back-note {
+    font-size: 8.5px;
+    letter-spacing: 0.04em;
   }
   .ly-lanyard-hint {
     display: none;
   }
   .ly-hero__mid {
-    margin-top: 340px;
+    margin-top: clamp(290px, 44svh, 355px);
     gap: 14px;
+    margin-bottom: 14px;
   }
   .ly-location-pill__icon {
-    width: 44px;
+    width: 42px;
   }
   .ly-location-pill__text {
-    padding: 9px 14px;
+    padding: 9px 12px;
     font-size: 10px;
   }
   .ly-hero__bio {
-    font-size: 16px;
+    font-size: 15.5px;
+    line-height: 1.32;
   }
   .ly-hero__wordmark {
-    font-size: clamp(64px, 23.5vw, 128px);
+    font-size: clamp(62px, 23vw, 128px);
     gap: 8px;
-    margin-top: 8px;
+    margin-top: 4px;
   }
   .ly-section {
-    padding: 58px 18px;
+    padding: 52px 18px;
   }
   #work.ly-section {
-    padding-top: clamp(130px, 22vh, 200px);
+    padding-top: clamp(92px, 14vh, 148px);
+  }
+  #focus.ly-section {
+    padding-top: 68px;
+    padding-bottom: 68px;
   }
   .ly-statement-row {
-    font-size: clamp(42px, 12.5vw, 68px);
+    font-size: clamp(40px, 12.2vw, 66px);
     gap: 8px 10px;
   }
   .ly-inline-pill {
-    width: 64px;
-    height: 38px;
+    width: 62px;
+    height: 36px;
   }
   .ly-mosaic-grid {
     width: 100%;
@@ -1719,18 +1756,15 @@
     padding-left: 18px;
     padding-right: 18px;
     grid-template-columns: 1fr;
-    margin-top: 32px;
+    gap: 14px;
+    margin-top: 28px;
     padding-bottom: 0;
-  }
-  .ly-mosaic-col--deep,
-  .ly-mosaic-col--mid,
-  .ly-mosaic-col--edge {
-    margin-top: 0;
   }
   .ly-bento-card--tall,
   .ly-bento-card--sq,
   .ly-bento-card--wide {
     min-height: 0;
+    aspect-ratio: 4 / 3;
   }
   .ly-pill-cta {
     width: 100%;
@@ -1738,24 +1772,30 @@
     padding: 14px 18px;
     font-size: 11px;
   }
+  .ly-about-lead {
+    font-size: clamp(24px, 6.8vw, 32px);
+  }
+  .ly-about-sub {
+    font-size: 16px;
+  }
   .ly-est-card {
     width: 100%;
   }
   .ly-est-card__left {
-    width: 96px;
-    padding: 16px 10px;
+    width: 92px;
+    padding: 14px 10px;
   }
   .ly-est-card__right {
     flex: 1;
-    padding: 16px 14px;
+    padding: 14px 12px;
     font-size: 11px;
   }
   .ly-underlined-cta {
     width: 100%;
   }
   .ly-service-item {
-    font-size: clamp(24px, 7.2vw, 38px);
-    padding: 6px 14px;
+    font-size: clamp(22px, 6.5vw, 34px);
+    padding: 10px 12px;
     white-space: normal;
   }
   .ly-services-preview {
@@ -1763,26 +1803,33 @@
     height: auto;
   }
   .ly-award-dark-card {
-    padding: 26px 20px;
-    gap: 14px;
+    padding: 24px 18px;
+    gap: 12px;
   }
   .ly-value-card {
-    padding: 24px 20px;
-    gap: 12px;
+    padding: 22px 18px;
+    gap: 10px;
   }
   .ly-black-cta-inner {
     padding: 0 18px;
   }
   .ly-next-banner--full {
     padding: 24px 20px;
-    min-height: 185px;
+    min-height: 176px;
     border-radius: 18px;
     flex-direction: column;
     align-items: flex-start;
   }
   .ly-next-banner__circle {
-    width: 50px;
-    height: 50px;
+    width: 48px;
+    height: 48px;
+  }
+  .ly-contact-form {
+    gap: 20px;
+  }
+  .ly-field input,
+  .ly-field textarea {
+    font-size: 16px;
   }
   .ly-contact-submit-row {
     flex-direction: column;

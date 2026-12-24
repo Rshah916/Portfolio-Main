@@ -91,7 +91,7 @@
   background-color: var(--ly-bg);
   background-image:
     linear-gradient(180deg, rgba(11, 11, 11, 0.35) 0%, rgba(11, 11, 11, 0) 22%, rgba(11, 11, 11, 0) 76%, rgba(11, 11, 11, 0.92) 100%),
-    url('../assets/rishi-hero-bg.jpg');
+    url('../assets/rishi-hero-illust.jpg');
   background-size: 1088% auto;
   background-repeat: no-repeat;
   clip-path: inset(0% 0 var(--strip-bot, 0%) 0);
@@ -142,7 +142,7 @@
 
 .ly-about-band--dark .ly-note-media {
   border-color: rgba(244, 241, 234, 0.22);
-  background: #1f1f21;
+  background: radial-gradient(circle at 50% 62%, rgba(199, 243, 128, 0.14) 0%, rgba(45, 106, 79, 0.12) 44%, #141416 86%);
 }
 
 .ly-about-band--dark .ly-note-caption {
@@ -216,15 +216,18 @@
 
 .ly-note-media img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  filter: contrast(1.06);
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  object-position: center bottom;
+  padding: 16px 14px 0;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
+  transform-origin: center bottom;
   transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
 }
 
 .ly-note-media:hover img {
-  transform: scale(1.05);
-  filter: contrast(1.1);
+  transform: scale(1.04);
+  filter: drop-shadow(0 22px 40px rgba(0, 0, 0, 0.68));
 }
 
 .ly-note-caption {
@@ -258,19 +261,22 @@
   color: var(--ly-muted);
 }
 
-/* Principles 3-col */
+/* UX/UI Design Process 3-col */
 .ly-principles-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
   margin-top: 32px;
+  align-items: stretch;
 }
 
 .ly-principle-card {
   border: 1px solid var(--ly-line);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--ly-surface);
-  padding: 30px 26px;
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
   transition:
     transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.35s ease,
@@ -285,6 +291,20 @@
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.48);
 }
 
+.ly-principle-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.ly-principle-card__step {
+  font-family: var(--ly-font-mono);
+  font-size: 11px;
+  color: rgba(244, 241, 234, 0.28);
+  letter-spacing: 0.06em;
+}
+
 .ly-principle-card small {
   font-family: var(--ly-font-mono);
   font-size: 11px;
@@ -296,19 +316,44 @@
 
 .ly-principle-card h3 {
   margin: 18px 0 12px;
-  font-size: 28px;
+  font-size: clamp(24px, 2.1vw, 28px);
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.12;
   letter-spacing: -0.025em;
   color: var(--ly-paper);
 }
 
 .ly-principle-card p {
-  margin: 0;
+  margin: 0 0 24px;
   font-size: 15px;
   font-weight: 300;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--ly-muted);
+}
+
+.ly-principle-tags {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(244, 241, 234, 0.09);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ly-principle-tags span {
+  font-family: var(--ly-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 241, 234, 0.14);
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(244, 241, 234, 0.8);
+}
+
+.ly-principle-card:hover .ly-principle-tags span {
+  border-color: rgba(199, 243, 128, 0.32);
 }
 
 /* Toolkit tags */
@@ -623,48 +668,55 @@
 
 @media (max-width: 600px) {
   .ly-about-hero {
-    padding: 86px 18px 20px;
-    gap: 28px;
+    padding: 84px 18px 20px;
+    gap: 22px;
   }
   .ly-about-hero__intro {
-    margin: 16px 0 26px;
-    font-size: 17px;
+    margin: 14px 0 22px;
+    font-size: 16px;
   }
   .ly-about-hero__title {
-    font-size: clamp(62px, 18vw, 108px);
+    font-size: clamp(58px, 17.5vw, 102px);
   }
   .ly-portrait-strips {
-    height: 280px;
+    height: clamp(240px, 64vw, 310px);
     gap: 5px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .ly-about-hero__foot {
     flex-wrap: wrap;
     gap: 8px 16px;
-    padding-top: 18px;
+    padding-top: 16px;
     font-size: 10px;
   }
   .ly-about-sec {
-    padding: 52px 18px;
+    padding: 48px 18px;
   }
   .ly-principle-card {
-    padding: 24px 20px;
+    padding: 22px 18px;
   }
   .ly-skill-pill {
-    padding: 10px 15px;
+    padding: 10px 14px;
     font-size: 11px;
   }
   .ly-journey-row {
-    padding: 22px 0;
-    gap: 12px;
+    padding: 20px 0;
+    gap: 10px;
+  }
+  .ly-journey-row:hover {
+    padding-left: 0;
+    background: transparent;
   }
   .ly-award-banner {
-    padding: 26px 20px;
-    gap: 16px;
-    margin-top: 28px;
+    padding: 24px 18px;
+    gap: 14px;
+    margin-top: 24px;
+  }
+  .ly-award-banner h3 {
+    font-size: 22px;
   }
   .ly-whats-next {
-    padding: 68px 18px;
+    padding: 64px 18px;
   }
   .ly-whats-next__actions {
     flex-direction: column;

@@ -285,11 +285,11 @@
     let cachedVh = window.innerHeight || 900;
     let cachedMosaicTop = 0;
     let cachedMosaicH = 600;
-    let mosaicDesktop = window.innerWidth > 640;
+    let mosaicDesktop = window.innerWidth > 1024;
 
     function measureParallaxLayout() {
       cachedVh = window.innerHeight || 900;
-      mosaicDesktop = window.innerWidth > 640;
+      mosaicDesktop = window.innerWidth > 1024;
       if (hero) cachedHeroH = hero.offsetHeight || cachedVh;
       else if (aboutHero) cachedHeroH = aboutHero.offsetHeight || cachedVh;
       if (mosaicGrid) {

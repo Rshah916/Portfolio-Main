@@ -6,7 +6,7 @@
    - Contact form + Copy email
    ───────────────────────────────────────────── */
 
-/* ── Loader ("Welcome to my world" project-reel counter + curtain lift; bypassed on in-site Framer 3D transitions) ── */
+/* ── Loader (Mila Stone–style rolling 000–100 odometer + hairline collapse + backdrop dissolve; bypassed on in-site transitions) ── */
 (function initPreloader() {
   const loader = document.querySelector('#siteLoader') || document.querySelector('.loader');
   if (!loader) return;
@@ -17,89 +17,160 @@
     return;
   }
 
-  const countEl = document.getElementById('loaderCount');
+  const backdrop = document.getElementById('loaderBackdrop');
+  const counterEl = document.getElementById('loaderCounter');
   const fillEl = document.getElementById('loaderTrackFill');
-  const reelImg = document.getElementById('loaderReelImg');
+  const fadeEls = Array.from(loader.querySelectorAll('.loader-fade'));
+  const digitCols = Array.from(loader.querySelectorAll('.loader-digit-col'));
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const reelSources = [
-    'assets/case-nexgrip.png',
-    'assets/case-posturx.png',
-    'assets/case-saucer.png',
-    'assets/case-fitedge.png',
-    'assets/landing-tattoo.png',
-    'assets/hero-eqt.png',
-    'assets/case-pulse.png',
-    'assets/landing-02.png',
-    'assets/hero-cloche.png',
-    'assets/case-fintech.png'
-  ];
-
-  // Preload all reel frames so rapid frame switching stays crisp with zero flash
-  reelSources.forEach((src) => {
-    const img = new Image();
-    img.src = src;
-  });
+  const EASE_OUT_EXPO = 'cubic-bezier(0.19, 1, 0.22, 1)';
+  const EASE_IN_EXPO = 'cubic-bezier(0.7, 0, 0.84, 0)';
 
   let pageLoaded = document.readyState === 'complete';
   window.addEventListener('load', () => { pageLoaded = true; });
   setTimeout(() => { pageLoaded = true; }, 3200);
 
-  const duration = prefersReduced ? 350 : 2500;
-  const start = performance.now();
-  let reelIndex = 0;
-  let reelTimer = null;
-  let finished = false;
-
-  if (reelImg && !prefersReduced) {
-    reelTimer = setInterval(() => {
-      reelIndex = (reelIndex + 1) % reelSources.length;
-      reelImg.src = reelSources[reelIndex];
-    }, 200);
-  }
-
-  function easeOutCubic(t) {
-    return 1 - Math.pow(1 - t, 3);
-  }
-
-  function finishLoader() {
-    if (finished) return;
-    finished = true;
-    if (reelTimer) {
-      clearInterval(reelTimer);
-      reelTimer = null;
-    }
-
+  if (prefersReduced) {
+    fadeEls.forEach((el) => { el.style.opacity = '1'; });
+    digitCols.forEach((col, idx) => {
+      col.firstElementChild.textContent = idx === 0 ? '1' : '0';
+    });
+    if (fillEl) fillEl.style.transform = 'scaleX(1)';
     setTimeout(() => {
-      loader.classList.add('is-content-exiting');
-      setTimeout(() => {
-        loader.classList.add('is-exiting');
-        window.dispatchEvent(new CustomEvent('ly:loader-exit'));
-        setTimeout(() => {
-          loader.classList.add('is-finished');
-        }, prefersReduced ? 280 : 940);
-      }, prefersReduced ? 60 : 230);
-    }, prefersReduced ? 40 : 220);
+      loader.classList.add('is-exiting');
+      window.dispatchEvent(new CustomEvent('ly:loader-exit'));
+      setTimeout(() => loader.classList.add('is-finished'), 220);
+    }, 300);
+    return;
   }
 
-  function tick(now) {
-    const elapsed = now - start;
-    const rawProgress = Math.min(elapsed / duration, 1);
-    let value = Math.min(100, Math.round(easeOutCubic(rawProgress) * 100));
+  const timers = [];
+  const anims = [];
+  const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const animate = (el, keyframes, opts) => {
+    const a = el.animate(keyframes, { fill: 'forwards', ...opts });
+    anims.push(a);
+    return a;
+  };
 
-    if (!pageLoaded && value > 94) value = 94;
+  function rollDigit(col, nextChar, delayMs) {
+    const prevSpan = col.lastElementChild;
+    const nextSpan = document.createElement('span');
+    nextSpan.textContent = nextChar;
+    nextSpan.style.display = 'block';
 
-    if (countEl) countEl.textContent = String(value).padStart(2, '0');
-    if (fillEl) fillEl.style.width = `${value}%`;
-
-    if (value >= 100 && pageLoaded) {
-      finishLoader();
-    } else {
-      requestAnimationFrame(tick);
+    if (prevSpan) {
+      Object.assign(prevSpan.style, { position: 'absolute', left: '0px', top: '0px' });
+      const outAnim = prevSpan.animate(
+        [{ transform: 'translateY(0%)' }, { transform: 'translateY(-110%)' }],
+        { duration: 520, delay: delayMs, easing: EASE_OUT_EXPO, fill: 'both' }
+      );
+      outAnim.onfinish = () => prevSpan.remove();
+      anims.push(outAnim);
     }
+
+    col.appendChild(nextSpan);
+    animate(
+      nextSpan,
+      [{ transform: 'translateY(110%)' }, { transform: 'translateY(0%)' }],
+      { duration: 520, delay: delayMs, easing: EASE_OUT_EXPO, fill: 'both' }
+    );
   }
 
-  requestAnimationFrame(tick);
+  let currentValue = 0;
+  function setValue(nextValue) {
+    const prevStr = String(currentValue).padStart(3, '0');
+    const nextStr = String(nextValue).padStart(3, '0');
+    digitCols.forEach((col, colIndex) => {
+      if (prevStr[colIndex] !== nextStr[colIndex]) {
+        rollDigit(col, nextStr[colIndex], (2 - colIndex) * 45);
+      }
+    });
+    if (fillEl) {
+      fillEl.style.transform = `scaleX(${nextValue / 100})`;
+    }
+    currentValue = nextValue;
+  }
+
+  function exitLoader() {
+    digitCols.forEach((col, idx) => {
+      const activeSpan = col.lastElementChild;
+      if (activeSpan) {
+        animate(
+          activeSpan,
+          [{ transform: 'translateY(0%)' }, { transform: 'translateY(-110%)' }],
+          { duration: 650, delay: idx * 60, easing: EASE_IN_EXPO }
+        );
+      }
+    });
+
+    if (counterEl) {
+      animate(counterEl, [{ opacity: 1 }, { opacity: 0 }], {
+        duration: 450,
+        delay: 250,
+        easing: 'ease'
+      });
+    }
+
+    if (fillEl) {
+      fillEl.style.transition = 'none';
+      fillEl.style.transformOrigin = 'center';
+      animate(
+        fillEl,
+        [{ transform: fillEl.style.transform || 'scaleX(1)' }, { transform: 'scaleX(0)' }],
+        { duration: 650, easing: EASE_OUT_EXPO }
+      );
+    }
+
+    fadeEls.forEach((el) => {
+      animate(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 350, easing: 'ease' });
+    });
+
+    later(720, () => {
+      loader.classList.add('is-exiting');
+      if (backdrop) {
+        animate(backdrop, [{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease' });
+      }
+      window.dispatchEvent(new CustomEvent('ly:loader-exit'));
+      later(960, () => {
+        loader.classList.add('is-finished');
+      });
+    });
+  }
+
+  // Fade in corner captions + metadata
+  fadeEls.forEach((el) => {
+    animate(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 100, easing: 'ease' });
+  });
+
+  // Mila Stone milestone cadence (000 -> 096 over ~2.26s, then smoothly to 100 once loaded)
+  const milestones = [
+    [300, 7],
+    [560, 18],
+    [800, 26],
+    [1080, 41],
+    [1320, 53],
+    [1560, 68],
+    [1780, 74],
+    [2020, 89],
+    [2260, 96]
+  ];
+  milestones.forEach(([ms, val]) => later(ms, () => setValue(val)));
+
+  later(2560, () => {
+    let holdVal = 96;
+    const checkFinish = () => {
+      if (pageLoaded || holdVal >= 99) {
+        setValue(100);
+        later(480, exitLoader);
+        return;
+      }
+      holdVal += 1;
+      setValue(holdVal);
+      later(380, checkFinish);
+    };
+    checkFinish();
+  });
 })();
 
 /* ── Studio Focus Hover Switcher (Muted at rest, aligned preview + related project links on hover) ── */
@@ -214,6 +285,12 @@
       }
     });
   });
+
+  // On mobile/tablet touch viewports, keep first Studio Focus topic selected by default so related project cards are immediately visible
+  if (window.innerWidth <= 1024 && items.length) {
+    pinnedBtn = items[0];
+    showItem(items[0]);
+  }
 
   // Allow moving cursor over the preview card to click its related project links cleanly
   previewBox.addEventListener('mouseenter', () => {
