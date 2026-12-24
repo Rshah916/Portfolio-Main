@@ -82,7 +82,7 @@ body.ly-work-body {
   object-fit: cover;
   object-position: center 22%;
   opacity: 0.48;
-  filter: contrast(1.14);
+  filter: blur(2px) contrast(1.12);
 }
 
 .ly-work-backdrop::before {
@@ -901,6 +901,11 @@ body.ly-work-body {
    ───────────────────────────────────────────── */
 html[data-theme="light"] .ly-work-backdrop::before {
   background: radial-gradient(circle at 50% 45%, rgba(245, 235, 224, 0) 22%, rgba(245, 235, 224, 0.94) 76%);
+}
+
+html[data-theme="light"] .ly-work-backdrop__img {
+  opacity: 0.58;
+  filter: blur(1.6px) contrast(1.04);
 }
 
 html[data-theme="light"] .ly-work-dot {

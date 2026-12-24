@@ -16,33 +16,87 @@
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const supportsMpaVt = typeof window.CSSViewTransitionRule !== 'undefined' && window.location.protocol !== 'file:';
 
-  // 0. Dark / Light Theme Persistence & Controls
+  // 0. Dark / Light Theme Persistence, Preload & Radial Iris Switch
+  const HERO_DARK_SRC = 'assets/rishi-hero-bg.jpg';
+  const HERO_LIGHT_SRC = 'assets/rishi-hero-bg-light.jpg';
+
+  [HERO_DARK_SRC, HERO_LIGHT_SRC].forEach((src) => {
+    const preload = new Image();
+    preload.src = src;
+  });
+
   function applyTheme(theme) {
     const next = theme === 'light' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('ly_theme', next); } catch (_) {}
 
     if (themeBtn) {
-      const label = themeBtn.querySelector('.ly-theme-btn__label');
-      if (label) label.textContent = next === 'light' ? 'DARK' : 'LIGHT';
+      themeBtn.setAttribute('aria-checked', next === 'light' ? 'true' : 'false');
       themeBtn.setAttribute('aria-label', next === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
     }
     if (drawerThemeBtn) {
-      drawerThemeBtn.textContent = next === 'light' ? 'THEME: LIGHT · SWITCH' : 'THEME: DARK · SWITCH';
+      drawerThemeBtn.textContent = next === 'light' ? 'COFFEE LIGHT · SWITCH DARK' : 'ESPRESSO DARK · SWITCH LIGHT';
     }
 
-    // Swap dark vs light studio backdrop portraits smoothly
-    const portraitSrc = next === 'light' ? 'assets/rishi-hero-light.jpg' : 'assets/rishi-hero-bg.jpg';
+    // Swap pixel-aligned dark vs light illustrated backdrop portraits
+    const portraitSrc = next === 'light' ? HERO_LIGHT_SRC : HERO_DARK_SRC;
+    const decodeJobs = [];
     document.querySelectorAll('.ly-hero__portrait, .ly-work-backdrop__img').forEach((img) => {
-      if (img.getAttribute('src') !== portraitSrc) img.src = portraitSrc;
+      if (img.getAttribute('src') !== portraitSrc) {
+        img.src = portraitSrc;
+        if (typeof img.decode === 'function') {
+          decodeJobs.push(img.decode().catch(() => {}));
+        }
+      }
     });
+    return decodeJobs;
   }
 
   let initialTheme = 'dark';
   try { initialTheme = localStorage.getItem('ly_theme') || root.dataset.theme || 'dark'; } catch (_) {}
   applyTheme(initialTheme);
 
-  const toggleTheme = () => applyTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+  let themeSwitchBusy = false;
+  function toggleTheme(event) {
+    if (themeSwitchBusy) return;
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    const trigger = (event && event.currentTarget) || themeBtn;
+
+    if (trigger && typeof trigger.getBoundingClientRect === 'function') {
+      const rect = trigger.getBoundingClientRect();
+      root.style.setProperty('--theme-tx', `${Math.round(rect.left + rect.width / 2)}px`);
+      root.style.setProperty('--theme-ty', `${Math.round(rect.top + rect.height / 2)}px`);
+    }
+
+    if (typeof document.startViewTransition === 'function' && !prefersReduced) {
+      themeSwitchBusy = true;
+      root.classList.add('ly-vt-theme');
+      try {
+        const vt = document.startViewTransition(async () => {
+          const jobs = applyTheme(next);
+          if (jobs.length) {
+            await Promise.race([
+              Promise.all(jobs),
+              new Promise((resolve) => setTimeout(resolve, 90))
+            ]);
+          }
+        });
+        vt.finished.finally(() => {
+          root.classList.remove('ly-vt-theme');
+          themeSwitchBusy = false;
+        });
+        return;
+      } catch (_) {
+        root.classList.remove('ly-vt-theme');
+        themeSwitchBusy = false;
+      }
+    }
+
+    root.classList.add('ly-theme-animating');
+    applyTheme(next);
+    setTimeout(() => root.classList.remove('ly-theme-animating'), 650);
+  }
+
   if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
   if (drawerThemeBtn) drawerThemeBtn.addEventListener('click', toggleTheme);
 
